@@ -172,7 +172,7 @@ footer .sig { letter-spacing: 0.1em; font-size: 0.82rem; }
 @media (max-width: 520px) { .btn--ghost { margin: 12px 0 0; } .bar { padding: 12px 18px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .reveal { opacity: 1; transform: none; transition: none; } .path, .path-img img, .btn { transition: none; } }
 </style>
-</head>
+<!--fx--><link rel="stylesheet" href="/fx.css"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -333,5 +333,7 @@ footer .sig { letter-spacing: 0.1em; font-size: 0.82rem; }
 })();
 </script>
 
-</body>
+<script>/*v3*/(function(){try{var k='mm_last',here=location.pathname.replace(/^\//,'')||'index.html';var skip=/^(index|contents|search|404|privacy)\.html$/.test(here)||here==='';
+if(!skip&&!/^h-/.test(here)){var t=document.title.replace(/ \| The Mindful Map.*$/,'');localStorage.setItem(k,JSON.stringify({p:location.pathname,t:t}))}
+var box=document.getElementById('resume');if(box){var v=JSON.parse(localStorage.getItem(k)||'null');if(v&&v.p&&v.p!==location.pathname){box.innerHTML='Continue where you left off: <a href="'+v.p+'"></a><button type="button" id="rf">Forget</button>';box.querySelector('a').textContent=v.t;box.hidden=false;document.getElementById('rf').onclick=function(){try{localStorage.removeItem(k)}catch(e){}box.hidden=true}}}}catch(e){}})();</script><script defer src="/fx.js"></script></body>
 </html>

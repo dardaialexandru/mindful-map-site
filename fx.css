@@ -1,0 +1,11 @@
+/* Mindful Map motion layer - safe without JS, off for reduced-motion and print */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+#fxbar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8A6420,#D9B45A);z-index:99;pointer-events:none}
+.fx-pre{opacity:0;transform:translateY(22px)}
+.fx-in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--fx-d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--fx-d,0s)}
+.fx-tilt{transition:transform .25s ease,box-shadow .25s ease;will-change:transform}
+.fx-tilt.fx-on{transition:transform .08s linear;box-shadow:0 14px 30px -14px rgba(46,42,34,.35)}
+svg[data-fx-h] *{opacity:0}
+@media (prefers-reduced-motion:reduce){#fxbar{display:none}.fx-pre{opacity:1;transform:none}svg[data-fx-h] *{opacity:1}}
+@media print{#fxbar{display:none}.fx-pre,.fx-in{opacity:1!important;transform:none!important}svg[data-fx-h] *{opacity:1!important}}
