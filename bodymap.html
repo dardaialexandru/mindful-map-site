@@ -267,19 +267,33 @@ nav.main a.sos{border:1px solid #B4553F;border-radius:999px;padding:2px 11px;col
 .opts{display:flex;flex-wrap:wrap;gap:8px}.zoomrow>span{min-width:48px}.lead2{margin:0;color:var(--soft);font-size:.92rem}#feelsec{display:grid;gap:10px}
 
 #feelsec[hidden]{display:none}
-.bmw .pill,.bmw .tool,.bmw button{text-transform:none;letter-spacing:0}.bmsrc{max-width:760px;padding-top:28px;padding-bottom:28px}.bmsrc h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 8px}.bmsrc h3{font-family:var(--serif);font-size:1.2rem;margin:18px 0 6px}.bmsrc p{color:#5C5545;line-height:1.6}.bmw{margin-top:0}</style><main class="bmw" id="main"><div class="stagewrap"><div id="stage" role="region" aria-label="Interactive 3D human body">
+
+.modes{max-width:1000px;margin:0 auto;padding:14px 16px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modeb{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px 18px;cursor:pointer;color:var(--ink);font-family:var(--sans)}
+.modeb b{display:block;font:700 1.35rem/1.15 var(--serif);margin-bottom:3px}.modeb span{display:block;color:var(--soft);font-size:.92rem;line-height:1.4}
+.modeb:hover{border-color:var(--gold);background:var(--gold-tint)}
+.modes:not([data-mode=none]) .modeb span{display:none}.modes:not([data-mode=none]) .modeb{padding:9px 16px}.modes:not([data-mode=none]) .modeb b{font-size:1.1rem;margin:0}
+.ctrls[data-mode=none]{display:none}.ctrls[data-mode=mind] .m-edu,.ctrls[data-mode=edu] .m-mind{display:none}
+.sysbox h3{font:700 1.5rem var(--serif);margin:0 0 4px;color:var(--ink)}.sysbox .k,.pairbox .k{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}.sysbox p,.pairbox p{margin:4px 0;color:var(--ink)}.pairbox b{color:var(--gold)}
+.sysbox .gk{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:12px 0 3px}.sysb,.sysc{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:700 .88rem var(--sans);cursor:pointer}.sysb:hover,.sysc:hover{border-color:var(--gold);background:var(--gold-tint)}
+@media (max-width:720px){.modes{grid-template-columns:1fr}}
+.ctrls[data-mode=edu] #feelsec{display:none}.ctrls[data-mode=mind] #feelsec{display:grid}
+.bmw .pill,.bmw .tool,.bmw button{text-transform:none;letter-spacing:0}.bmsrc{max-width:760px;padding-top:28px;padding-bottom:28px}.bmsrc h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 8px}.bmsrc h3{font-family:var(--serif);font-size:1.2rem;margin:18px 0 6px}.bmsrc p{color:#5C5545;line-height:1.6}.bmw{margin-top:0}</style><main class="bmw" id="main"><div class="modes" id="modes" data-mode="none"><button type="button" class="modeb" data-m="mind" aria-pressed="false"><b>Mind and body</b><span>See how the gut, hormones and feelings link with the mind, sketched on the body.</span></button><button type="button" class="modeb" data-m="edu" aria-pressed="false"><b>Learn the body</b><span>The complete body. Pick a system and see what it does and how it connects with every other.</span></button></div>
+<div class="stagewrap"><div id="stage" role="region" aria-label="Interactive 3D human body">
 <canvas id="gl" aria-hidden="true"></canvas><div id="pills"></div>
 <div class="sovl"><div class="eyebrow">Part II · Chapter 6</div><h1>Where you feel it</h1><p>Pick a system, search for a part, or tap the body. Each part says what it does and how it links to how you feel.</p></div>
 <button type="button" class="tool" id="whole">Whole body</button>
 <div id="panel" role="status" aria-live="polite" hidden></div><div id="tip" class="tip" hidden></div>
 <div class="hintx">Drag to turn · scroll to zoom</div>
 </div>
-<div class="ctrls">
-<div class="tabs" role="tablist" aria-label="Choose a system of the body"><button type="button" class="pchip" data-p="skel" aria-pressed="false">Skeleton</button><button type="button" class="pchip" data-p="musc" aria-pressed="false">Muscles</button><button type="button" class="pchip" data-p="nerv" aria-pressed="false">Nerves</button><button type="button" class="pchip" data-p="circ" aria-pressed="false">Blood</button><button type="button" class="pchip" data-p="org" aria-pressed="false">Organs</button><button type="button" class="pchip" data-p="feel" aria-pressed="false">Feelings</button></div>
-<div class="bar"><div class="srch"><input id="q" type="search" placeholder="Find any part: femur, biceps, sciatic nerve…" aria-label="Search for a body part" autocomplete="off"><div id="qres" class="qres" hidden></div></div>
+<div class="ctrls" data-mode="none">
+<div class="syspick m-edu"><div class="lead2">Start with a system, or use the views below.</div><div class="row" id="syschips"></div><div id="sysbox" class="feelbox sysbox" hidden></div><div id="pairbox" class="feelbox pairbox" hidden></div></div>
+<div class="tabs m-edu" role="tablist" aria-label="Choose a system of the body"><button type="button" class="pchip" data-p="skel" aria-pressed="false">Skeleton</button><button type="button" class="pchip" data-p="musc" aria-pressed="false">Muscles</button><button type="button" class="pchip" data-p="nerv" aria-pressed="false">Nerves</button><button type="button" class="pchip" data-p="circ" aria-pressed="false">Blood</button><button type="button" class="pchip" data-p="org" aria-pressed="false">Organs</button><button type="button" class="pchip" data-p="feel" hidden></button></div>
+<div class="bar m-edu"><div class="srch"><input id="q" type="search" placeholder="Find any part: femur, biceps, sciatic nerve…" aria-label="Search for a body part" autocomplete="off"><div id="qres" class="qres" hidden></div></div>
 <div class="opts"><button type="button" class="lchip" data-l="skin" aria-pressed="false"><i class="kd" data-l="skin"></i>Skin</button><button type="button" class="lchip" data-l="bones" aria-pressed="false"><i class="kd" data-l="bones"></i>Bones behind</button><button type="button" class="pchip" id="xray" aria-pressed="false">See-through</button></div></div>
-<div class="row zoomrow"><span>Go to</span><button type="button" class="rchip" data-r="whole" aria-pressed="false">Whole body</button><button type="button" class="rchip" data-r="head" aria-pressed="false">Head and neck</button><button type="button" class="rchip" data-r="chest" aria-pressed="false">Chest</button><button type="button" class="rchip" data-r="belly" aria-pressed="false">Belly</button><button type="button" class="rchip" data-r="arms" aria-pressed="false">Arms and hands</button><button type="button" class="rchip" data-r="legs" aria-pressed="false">Legs</button><button type="button" class="rchip" data-r="feet" aria-pressed="false">Feet</button></div>
-<div id="feelsec" hidden>
+<div class="row zoomrow m-edu"><span>Go to</span><button type="button" class="rchip" data-r="whole" aria-pressed="false">Whole body</button><button type="button" class="rchip" data-r="head" aria-pressed="false">Head and neck</button><button type="button" class="rchip" data-r="chest" aria-pressed="false">Chest</button><button type="button" class="rchip" data-r="belly" aria-pressed="false">Belly</button><button type="button" class="rchip" data-r="arms" aria-pressed="false">Arms and hands</button><button type="button" class="rchip" data-r="legs" aria-pressed="false">Legs</button><button type="button" class="rchip" data-r="feet" aria-pressed="false">Feet</button></div>
+<div id="feelsec" class="m-mind">
+<div class="row"><span>Explore</span><button type="button" class="zchip" data-z="gut" aria-pressed="false">Gut and mind</button><button type="button" class="zchip" data-z="hormones" aria-pressed="false">Hormones</button><button type="button" class="zchip" data-z="vagus" aria-pressed="false">Vagus nerve</button><button type="button" class="zchip" data-z="brain" aria-pressed="false">Brain</button><button type="button" class="zchip" data-z="heart" aria-pressed="false">Heart</button><button type="button" class="zchip" data-z="lungs" aria-pressed="false">Breathing</button><button type="button" class="zchip" data-z="stress" aria-pressed="false">Stress glands</button></div>
 <p class="lead2">People across many countries marked where on a body outline they feel each emotion. These maps are averages of what people report, not scans.</p>
 <div class="row"><span>Feeling</span><button type="button" class="fchip" data-f="anger" aria-pressed="false">Anger</button><button type="button" class="fchip" data-f="fear" aria-pressed="false">Fear</button><button type="button" class="fchip" data-f="anx" aria-pressed="false">Anxiety</button><button type="button" class="fchip" data-f="sad" aria-pressed="false">Sadness</button><button type="button" class="fchip" data-f="joy" aria-pressed="false">Happiness</button><button type="button" class="fchip" data-f="love" aria-pressed="false">Love</button><button type="button" class="fchip" data-f="disgust" aria-pressed="false">Disgust</button><button type="button" class="fchip" data-f="shame" aria-pressed="false">Shame</button><button type="button" class="fchip" data-f="jeal" aria-pressed="false">Jealousy</button></div>
 <div id="feelbox" class="feelbox" hidden></div>
@@ -287,728 +301,66 @@ nav.main a.sos{border:1px solid #B4553F;border-radius:999px;padding:2px 11px;col
 <div id="checkbox" class="feelbox" hidden></div></div>
 </div></div></main><section class="wrap bmsrc"><h2>What this map is based on</h2><p>The coloured areas for emotions come from large studies in which people coloured a body outline to show where they feel each emotion. <a href="https://emotion.utu.fi/wp-content/uploads/2016/11/Nummenmaa_et_al_PNAS_2014.pdf" rel="noopener">Nummenmaa and colleagues (2014)</a> asked people in Finland, Sweden and Taiwan. <a href="https://emotion.utu.fi/wp-content/uploads/2019/04/Volynets_et_al_Emotion_19.pdf" rel="noopener">Volynets and colleagues (2020)</a> repeated it with almost 4,000 people from 101 countries and found similar maps across cultures.</p><p>These are the sensations people <em>report</em>, as averages. They are not scans of the body, and your own body may differ.</p><h3>About the anatomy</h3><p>The bones, muscles, nerves, vessels and organs are a simplified teaching model so you can find your way around. Every bone of the trunk, arms, hands, legs and feet is drawn on its own. The skull is simplified, and the small bones of the ear are left out. Muscles and vessels show the main ones only, and nerves show the main trunks and their best-known branches. Tap any part to see its name and what it does. This page is not a diagnosis or a treatment.</p></section>
 <noscript><section class="wrap"><p>This map needs JavaScript. Without it, here are the parts and their pages:</p><ul><li><a href="mindbody/regulation.html">Brain</a></li><li><a href="mindbody/hormones.html">Hormones</a></li><li><a href="mindbody/vagus.html">Vagus nerve and heart</a></li><li><a href="mindbody/breathing.html">Breathing</a></li><li><a href="mindbody/stress.html">Stress glands</a></li><li><a href="mindbody/gut.html">Gut</a></li><li><a href="mindbody/relaxation.html">Muscles</a></li><li><a href="mindbody/inflammation.html">Inflammation</a></li></ul></section></noscript><script src="/media/js/three.min.js"></script><script src="/media/js/MarchingCubes.js"></script><script src="/media/js/gsap.min.js"></script><script>(function(){
-var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var stage=document.getElementById('stage'),cv=document.getElementById('gl');
-var ZONES={"brain": {"t": "Brain", "kind": "Where feelings are made sense of", "d": "What you do with a feeling matters about as much as the feeling itself. Going over it again and again goes with more distress; seeing it from another angle helps a little more.", "h": "mindbody/regulation.html", "y": 0.935, "zoom": 2.6, "pill": [-0.04, 0.95, 0]}, "hormones": {"t": "Hormones", "kind": "Chemical messengers", "d": "Hormones carry messages between body and mind. Some popular stories about them, like oxytocin as the love hormone, do not hold up well.", "h": "mindbody/hormones.html", "y": 0.842, "zoom": 2.8, "pill": [-0.02, 0.842, 0.02]}, "vagus": {"t": "Vagus nerve", "kind": "The long nerve between brain, heart and gut", "d": "A calm heart does not beat like a clock. It speeds up a little when you breathe in and slows when you breathe out. This swing is linked to the vagus nerve.", "h": "mindbody/vagus.html", "y": 0.78, "zoom": 3.0, "pill": [0.04, 0.8, 0.022]}, "lungs": {"t": "Breathing", "kind": "The one route you can steer", "d": "Slow, steady breathing is one of the few things that link body and mind in both directions. Your heartbeat settles and your body gets the message that it is safe.", "h": "mindbody/breathing.html", "y": 0.725, "zoom": 3.1, "pill": [-0.07, 0.74, 0.0]}, "heart": {"t": "Heart", "kind": "Beat-to-beat rhythm", "d": "The rhythm of your heart carries a message about how settled your body is. In studies, people with anxiety disorders had a lower heart-rate variability than people without.", "h": "mindbody/vagus.html", "y": 0.72, "zoom": 2.8, "pill": [0.03, 0.715, 0.04]}, "stress": {"t": "Stress glands", "kind": "The body's alarm system", "d": "Short stress prepares the body. Stress that never ends wears it down. Across 293 studies, short stress boosted defences while longer stress gradually weakened them.", "h": "mindbody/stress.html", "y": 0.655, "zoom": 3.0, "pill": [0.05, 0.645, -0.04]}, "gut": {"t": "Gut", "kind": "A second network of nerves", "d": "The gut and the brain talk to each other. For mood, the evidence is still early: so far the answer is a cautious maybe.", "h": "mindbody/gut.html", "y": 0.58, "zoom": 3.1, "pill": [-0.06, 0.57, 0.04]}, "relax": {"t": "Muscles", "kind": "Where tension is held", "d": "Relaxation training teaches the body to let go of tension step by step. When the body is loose, the mind finds it harder to stay on edge.", "h": "mindbody/relaxation.html", "y": 0.62, "zoom": 3.6, "pill": [0.12, 0.77, 0]}, "inflammation": {"t": "Inflammation", "kind": "The body's slow alarm", "d": "For some people, a body in low-grade inflammation and a low mood travel together. It is one possible route between body and mind, not the cause in everyone.", "h": "mindbody/inflammation.html", "y": 0.5, "zoom": 5.0}};
-var renderer,ok=true;
-try{if(!window.THREE)throw 0;renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'});}catch(e){ok=false;}
-if(!ok){stage.classList.add('nogl');return;}
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-var scene=new THREE.Scene();scene.background=new THREE.Color(0xF7F1E3);
-var camera=new THREE.PerspectiveCamera(34,1,.1,100);
-function V(x,y,z){return new THREE.Vector3(x,y,z)}
-var U=2.1; /* body height in world units; feet at -U/2 */
-function B(x,h,z){return V(x*U,(h-.5)*U,(z||0)*U)}
-function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-var R=rng(11);
-var root=new THREE.Group();scene.add(root);
-scene.add(new THREE.AmbientLight(0xfff3dc,.75));
-var key=new THREE.DirectionalLight(0xffffff,.7);key.position.set(3,4,5);scene.add(key);
-var rim=new THREE.DirectionalLight(0xffe6b0,.35);rim.position.set(-4,2,-4);scene.add(rim);
-var tAll=0;
-/* ---------- skin: a smooth shell from metaballs ---------- */
-var SC=1.15,RES=130;
-var mc=new THREE.MarchingCubes(RES,new THREE.MeshBasicMaterial(),false,false,700000);
-mc.isolation=80;
-function N(x,h,z){return [.5+x*U/(2*SC),.5+(h-.5)*U/(2*SC),.5+(z||0)*U/(2*SC)]}
-function ball(x,h,z,r){var p=N(x,h,z),rn=r*U/(2*SC);rn=Math.max(rn,2.6/RES);mc.addBall(p[0],p[1],p[2],92*rn*rn,12);}
-function cap(a,b,r0,r1){var d=Math.hypot(b[0]-a[0],(b[1]-a[1]),(b[2]||0)-(a[2]||0));var n=Math.max(2,Math.ceil(d/(Math.min(r0,r1)*.45)));for(var i=0;i<=n;i++){var t=i/n;ball(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,(a[2]||0)+((b[2]||0)-(a[2]||0))*t,(r0+(r1-r0)*t)*.5);}}
-var skinSD=null;
-function build(){
-  var P=[],T=[[.835,.05,.032],[.81,.105,.042],[.785,.14,.055],[.75,.135,.06],[.71,.125,.062],[.67,.112,.058],[.63,.1,.05],[.59,.098,.048],[.55,.105,.05],[.51,.12,.058],[.475,.125,.062],[.445,.115,.06]].reverse();
-  function C(a,b,r0,r1){P.push([a[0],a[1],a[2]||0,b[0],b[1],b[2]||0,r0*.5*1.25,r1*.5*1.25]);}
-  C([0,.935,.004],[0,.92,.014],.1,.085);C([0,.895,0],[0,.835,0],.064,.072);
-  [-1,1].forEach(function(s){
-    C([s*.15,.795,0],[s*.185,.615,-.004],.07,.058);C([s*.185,.615,-.004],[s*.205,.465,.004],.058,.044);C([s*.205,.465,.004],[s*.215,.385,.01],.046,.034);
-    C([s*.055,.46,0],[s*.07,.27,.004],.115,.078);C([s*.07,.27,.004],[s*.075,.075,0],.078,.05);C([s*.075,.06,0],[s*.078,.03,.06],.05,.04);
-  });
-  function sd(x,h,z){
-    var m=1e9,i,q,dx,dy,dz,bx,by,bz,t,l,d;
-    for(i=0;i<P.length;i++){q=P[i];bx=q[3]-q[0];by=q[4]-q[1];bz=q[5]-q[2];dx=x-q[0];dy=h-q[1];dz=z-q[2];
-      l=bx*bx+by*by+bz*bz;t=l?Math.max(0,Math.min(1,(dx*bx+dy*by+dz*bz)/l)):0;
-      d=Math.hypot(dx-bx*t,dy-by*t,dz-bz*t)-(q[6]+(q[7]-q[6])*t);m=sm(m,d,.022);}
-    /* trunk */
-    var hh=Math.max(.445,Math.min(.835,h)),k=0;while(k<T.length-2&&T[k+1][0]<hh)k++;
-    var A=T[k],B=T[k+1],u=(hh-A[0])/((B[0]-A[0])||1);u=Math.max(0,Math.min(1,u));
-    var hw=A[1]+(B[1]-A[1])*u,hd=A[2]+(B[2]-A[2])*u;
-    var e=(Math.hypot(x/hw,z/hd)-1)*Math.min(hw,hd)*.9,v=Math.max(h-.835,.445-h);
-    var tr=Math.max(e,v)+ (v>0? 0:0);
-    /* shoulders / pelvis softened */
-    return sm(m,tr,.03);
-  }
-  skinSD=sd;
-  function sm(a,b,k){var hh=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-hh*hh*k*.25;}
-  var F=mc.field,R=RES,k2=2*SC/U,i,j,l,x,h,z,sv;
-  for(l=0;l<R;l++){z=(l/R-.5)*k2;for(j=0;j<R;j++){h=.5+(j/R-.5)*k2;
-    if(h<-.02||h>1.02){for(i=0;i<R;i++)F[i+j*R+l*R*R]=0;continue;}
-    for(i=0;i<R;i++){x=(i/R-.5)*k2;
-      if(Math.abs(x)>.3||Math.abs(z)>.16){F[i+j*R+l*R*R]=0;continue;}
-      sv=80-sd(x,h,z)/(k2/R)*8;F[i+j*R+l*R*R]=Math.max(0,sv);}}}
-  SK.p=[];SK.n=[];mc.render(function(o){var n=o.count;SK.p.push(new Float32Array(o.positionArray.subarray(0,n*3)));SK.n.push(new Float32Array(o.normalArray.subarray(0,n*3)));o.count=0;});
-}
-var SK={};
-build();
-var skinGeo;window.__bc=mc.count;window.__mc=mc;
-/* the generated attributes are re-used per frame by MC; copy exactly the used part */
-(function(){function cat(L){var t=0,i;L.forEach(function(a){t+=a.length});var o=new Float32Array(t),k=0;L.forEach(function(a){o.set(a,k);k+=a.length});return o}
-  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(cat(SK.p),3));g.setAttribute('normal',new THREE.BufferAttribute(cat(SK.n),3));
-  g.scale(SC,SC,SC);skinGeo=g;window.__sg=g;})();
-/* heat blobs used when a feeling is selected */
-var heat={u:{uBlob:{value:[]},uSign:{value:[]},uMix:{value:0},uT:{value:0},uOp:{value:.3}}};
-for(var i=0;i<10;i++){heat.u.uBlob.value.push(new THREE.Vector4(0,0,0,.001));heat.u.uSign.value.push(0);}
-var skinMat=new THREE.ShaderMaterial({
-  uniforms:heat.u,transparent:true,depthWrite:false,side:THREE.DoubleSide,
-  vertexShader:'varying vec3 vN;varying vec3 vP;varying vec3 vW;void main(){vN=normalize(normalMatrix*normal);vP=position;vec4 mv=modelViewMatrix*vec4(position,1.0);vW=mv.xyz;gl_Position=projectionMatrix*mv;}',
-  fragmentShader:'uniform vec4 uBlob[10];uniform float uSign[10];uniform float uMix;uniform float uT;uniform float uOp;varying vec3 vN;varying vec3 vP;varying vec3 vW;'+
-  'void main(){vec3 n=normalize(vN);float f=pow(1.0-abs(dot(n,normalize(-vW))),2.2);'+
-  'vec3 base=mix(vec3(.88,.74,.46),vec3(.62,.44,.14),f);'+
-  'float h=0.0;for(int i=0;i<10;i++){float d=distance(vP,uBlob[i].xyz);float g=exp(-d*d/(uBlob[i].w*uBlob[i].w));h+=g*uSign[i];}'+
-  'vec3 warm=vec3(.86,.36,.12);vec3 cool=vec3(.18,.42,.72);vec3 c=base;float a=uOp+f*.5;'+
-  'if(uMix>0.01){float k=clamp(abs(h),0.0,1.0)*uMix;vec3 hc=h>0.0?mix(vec3(.98,.82,.35),warm,clamp(h,0.0,1.0)):mix(vec3(.75,.85,.95),cool,clamp(-h,0.0,1.0));c=mix(base,hc,k);a=mix(a,.82,k);}'+
-  'float scan=.04*sin(vP.y*70.0-uT*1.2);gl_FragColor=vec4(c+scan,a);}'
-});
-var skin=new THREE.Mesh(skinGeo,skinMat);skin.renderOrder=5;root.add(skin);
-/* fine contour lines (edges) so the glass reads as a figure */
-var edge=new THREE.LineSegments(new THREE.EdgesGeometry(skinGeo,38),new THREE.LineBasicMaterial({color:0x8A6420,transparent:true,opacity:.0}));root.add(edge);
-/* ---------- organs and systems ---------- */
-var groups={organs:new THREE.Group(),nerves:new THREE.Group(),glands:new THREE.Group(),muscles:new THREE.Group(),bones:new THREE.Group(),vessels:new THREE.Group()};
-Object.keys(groups).forEach(function(k){root.add(groups[k]);});
-var pick=[];
-function mat(c,o){return new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:o==null?1:o});}
-function reg(mesh,key,grp){mesh.userData.key=key;groups[grp].add(mesh);pick.push(mesh);return mesh;}
-function tube(pts,r,m,seg){return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),seg||40,r,6,false),m);}
-/* brain */
-var brain=new THREE.Group();(function(){
-  var bm=mat(0xD9A0A6,1);
-  [-1,1].forEach(function(s){var g=new THREE.SphereGeometry(.058,28,22);var p=g.attributes.position;
-    for(var i=0;i<p.count;i++){var x=p.getX(i),y=p.getY(i),z=p.getZ(i);var k=1+Math.sin(x*130+y*90)*.045+Math.sin(z*150-y*110)*.04+Math.sin(y*210+x*70)*.025;p.setXYZ(i,x*k*.82,y*k*.88,z*k*1.12);}
-    g.computeVertexNormals();var m=new THREE.Mesh(g,bm);m.position.set(s*.036,0,0);brain.add(m);});
-  var cb=new THREE.Mesh(new THREE.SphereGeometry(.036,16,12),mat(0xC98C94,1));cb.scale.set(1.3,.75,.9);cb.position.set(0,-.045,-.04);brain.add(cb);
-  var st=new THREE.Mesh(new THREE.CylinderGeometry(.012,.016,.07,10),mat(0xC98C94,1));st.position.set(0,-.075,-.012);brain.add(st);
-  brain.position.copy(B(0,.934,.0));brain.position.y+=.01;brain.children.forEach(function(c){c.userData.key='brain';pick.push(c)});groups.organs.add(brain);})();
-/* lungs */
-var lungs=[];(function(){[-1,1].forEach(function(s){
-  var g=new THREE.SphereGeometry(.05,22,18);var p=g.attributes.position;for(var i=0;i<p.count;i++){var y=p.getY(i);var k=1+(y>0?-.0:0);p.setXYZ(i,p.getX(i)*.9,y*1.9,p.getZ(i)*.9);}g.computeVertexNormals();
-  var m=new THREE.Mesh(g,mat(0xE7A9A1,.88));m.position.copy(B(s*.052,.725,-.004));m.userData.base=m.position.clone();reg(m,'lungs','organs');lungs.push(m);});
-  var tr=tube([B(0,.86,.0),B(0,.80,.006),B(0,.765,.004)],.0075,mat(0xDDC9B0,1),12);groups.organs.add(tr);
-  [-1,1].forEach(function(s){groups.organs.add(tube([B(0,.765,.004),B(s*.025,.745,.004),B(s*.044,.73,.0)],.005,mat(0xDDC9B0,1),8));});
-})();
-/* heart */
-var heart=new THREE.Group();(function(){
-  var hm=mat(0xB5383B,1);var a=new THREE.Mesh(new THREE.SphereGeometry(.031,20,16),hm);a.scale.set(.95,1.2,.9);var b=new THREE.Mesh(new THREE.SphereGeometry(.026,20,16),hm);b.position.set(-.02,.016,.008);b.scale.set(.9,1,.9);
-  var c=new THREE.Mesh(new THREE.ConeGeometry(.028,.05,16),hm);c.position.set(.011,-.034,0);c.rotation.z=.4;
-  heart.add(a,b,c);heart.position.copy(B(.016,.72,.022));heart.children.forEach(function(m){m.userData.key='heart';pick.push(m)});groups.organs.add(heart);heart.userData.base=heart.position.clone();})();
-/* diaphragm, liver, stomach, intestines, kidneys */
-var diaph;(function(){
-  var g=new THREE.SphereGeometry(.1,28,10,0,Math.PI*2,0,Math.PI/2);diaph=new THREE.Mesh(g,mat(0xD99B7C,.55));diaph.scale.set(1.15,.38,.6);diaph.position.copy(B(0,.683,0));diaph.userData.base=diaph.position.clone();reg(diaph,'lungs','organs');
-  var liv=new THREE.Mesh(new THREE.SphereGeometry(.058,20,14),mat(0x9C4B3A,1));liv.scale.set(1.35,.78,.8);liv.position.copy(B(-.045,.655,.012));liv.rotation.z=.2;reg(liv,'gut','organs');
-  var stm=new THREE.Mesh(new THREE.SphereGeometry(.038,18,14),mat(0xD98A78,1));stm.scale.set(1.15,1.2,.8);stm.position.copy(B(.04,.628,.022));stm.rotation.z=-.7;reg(stm,'gut','organs');
-  /* intestines: a coiled tube */
-  var pts=[];for(var i=0;i<=120;i++){var t=i/120,row=Math.floor(t*6),u=(t*6)%1,dir=row%2?-1:1,xx=(dir>0?u:1-u)-.5;pts.push(B(xx*.12,.585-t*.1+Math.sin(u*Math.PI*2)*.006,.03+Math.sin(t*40)*.004));}
-  var sm=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),240,.0095,8,false),mat(0xE6B28F,1));reg(sm,'gut','organs');
-  var col=[B(-.07,.5,.02),B(-.075,.585,.02),B(.0,.605,.02),B(.075,.585,.02),B(.07,.5,.02)];var cm=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(col),50,.012,8,false),mat(0xD39B78,1));reg(cm,'gut','organs');
-  [-1,1].forEach(function(s){});
-})();
-/* glands: adrenals, thyroid, pituitary (hormones) */
-(function(){
-  [-1,1].forEach(function(s){var a=new THREE.Mesh(new THREE.ConeGeometry(.011,.018,8),mat(0x2E9C8F,1));a.position.copy(B(s*.045,.655,-.04));reg(a,'stress','glands');
-    var th=new THREE.Mesh(new THREE.SphereGeometry(.0105,12,10),mat(0x2E9C8F,1));th.scale.set(.8,1.5,.8);th.position.copy(B(s*.0125,.842,.017));reg(th,'hormones','glands');});
-  var pit=new THREE.Mesh(new THREE.SphereGeometry(.0075,12,10),mat(0x2E9C8F,1));pit.position.copy(B(0,.915,.018));reg(pit,'hormones','glands');
-})();
-/* vagus nerve: from the brainstem down both sides to heart, lungs and gut */
-var vagusPaths=[];
-[-1,1].forEach(function(s){
-  var p=[B(s*.012,.895,-.002),B(s*.026,.86,.008),B(s*.03,.82,.012),B(s*.03,.78,.02),B(s*.028,.74,.026),B(s*.022,.70,.03),B(s*.02,.66,.034),B(s*.018,.62,.036),B(s*.014,.57,.036)];
-  var cur=new THREE.CatmullRomCurve3(p);vagusPaths.push(cur);var m=new THREE.Mesh(new THREE.TubeGeometry(cur,80,.0032,6,false),mat(0xF2C75C,1));reg(m,'vagus','nerves');
-  [[.72,.038],[.68,.03]].forEach(function(br){});
-});
-/* ===== anatomy v2: shared helpers ===== */
-var PART={},PN=0,UPV=new THREE.Vector3(0,1,0);
-var LAYN={bones:'Bone',muscles:'Muscle',nerves:'Nerve',vessels:'Blood vessel',organs:'Organ',glands:'Gland'};
-var COL={bone:0xD6C9A6,cart:0xCFE0DA,disc:0xB9D4CE,mus:0xB8473B,tend:0xE9D8BC,nerve:0xF5B800,art:0xC62828,vein:0x2F5FA8,gland:0x2E9C8F};
-var MUSMATS=[],BONEMATS=[];
-function M(c,o,em){var m=new THREE.MeshLambertMaterial({color:c,transparent:o!=null&&o<1,opacity:o==null?1:o});if(em){m.emissive=new THREE.Color(em);m.userData.em=new THREE.Color(em);}return m;}
-function Wp(p){return B(p[0],p[1],p[2]||0)}
-function mk(geo,mat,layer,name,desc){var me=new THREE.Mesh(geo,mat),k='p'+(PN++);me.userData.key=k;PART[k]={n:name,d:desc||'',l:layer};groups[layer].add(me);pick.push(me);if(layer==='bones')BONEMATS.push(mat);if(layer==='muscles')MUSMATS.push(mat);return me;}
-/* geometry builders (all return geometry already in world space) */
-function gCyl(A,Bp,r0,r1,seg){var a=Wp(A),b=Wp(Bp),L=a.distanceTo(b),g=new THREE.CylinderGeometry(r1*U,r0*U,L,seg||8,1),m=new THREE.Matrix4(),q=new THREE.Quaternion().setFromUnitVectors(UPV,b.clone().sub(a).normalize());m.compose(a.clone().add(b).multiplyScalar(.5),q,new THREE.Vector3(1,1,1));g.applyMatrix4(m);return g;}
-function gEll(c,rx,ry,rz,rot){var g=new THREE.SphereGeometry(1,16,12),m=new THREE.Matrix4();m.compose(Wp(c),new THREE.Quaternion().setFromEuler(new THREE.Euler(rot&&rot[0]||0,rot&&rot[1]||0,rot&&rot[2]||0)),new THREE.Vector3(rx*U,ry*U,rz*U));g.applyMatrix4(m);return g;}
-function gTube(pts,r,seg,rad){return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(Wp)),seg||Math.max(8,pts.length*8),r*U,rad||6,false);}
-function gTor(c,R,r,rot){var g=new THREE.TorusGeometry(R*U,r*U,6,18),m=new THREE.Matrix4();m.compose(Wp(c),new THREE.Quaternion().setFromEuler(new THREE.Euler(rot[0],rot[1],rot[2])),new THREE.Vector3(1,1,1));g.applyMatrix4(m);return g;}
-function merge(list){var ps=[],ns=[],cs=[],hasC=false;list.forEach(function(g){var n=g.index?g.toNonIndexed():g;ps.push(n.attributes.position.array);ns.push(n.attributes.normal.array);if(n.attributes.color){hasC=true;cs.push(n.attributes.color.array);}else cs.push(null);});
-  function cat(a){var t=0;a.forEach(function(x){t+=x.length});var o=new Float32Array(t),k=0;a.forEach(function(x){o.set(x,k);k+=x.length});return o;}
-  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(cat(ps),3));g.setAttribute('normal',new THREE.BufferAttribute(cat(ns),3));
-  if(hasC){var arr=cs.map(function(c,i){return c||new Float32Array(ps[i].length).fill(1)});g.setAttribute('color',new THREE.BufferAttribute(cat(arr),3));}return g;}
-function bone(geo,name,desc,col){return mk(geo,M(col||COL.bone),'bones',name,desc);}
-/* flat bone plate from a 2D outline: origin, u axis, v axis (body coords) */
-function gPlate(poly,O,u,v,depth){var sh=new THREE.Shape(poly.map(function(p){return new THREE.Vector2(p[0]*U,p[1]*U)}));var g=new THREE.ExtrudeGeometry(sh,{depth:depth*U,bevelEnabled:true,bevelThickness:.0015*U,bevelSize:.0015*U,bevelSegments:1,curveSegments:6});
-  var o=Wp(O),uu=Wp([u[0],u[1],u[2]]).sub(Wp([0,.5,0])).normalize(),vv=Wp([v[0],v[1],v[2]]).sub(Wp([0,.5,0])).normalize(),nn=new THREE.Vector3().crossVectors(uu,vv).normalize();
-  var m=new THREE.Matrix4().makeBasis(uu,vv,nn);m.setPosition(o);g.applyMatrix4(m);g.computeVertexNormals();return g;}
-/* loft: a muscle body along a path with changing width/thickness. wax = width direction (body vector) */
-function ssm(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
-function gLoft(pts,w,t,wax,peak,opt){opt=opt||{};var curve=new THREE.CatmullRomCurve3(pts.map(Wp)),n=Math.max(14,pts.length*8),ring=10,P=[],C=[],I=[],wv=new THREE.Vector3(wax[0],wax[1],wax[2]).normalize(),pk=peak==null?.45:peak;
-  for(var i=0;i<=n;i++){var u=i/n,pos=curve.getPoint(u),tan=curve.getTangent(u),wd=wv.clone().sub(tan.clone().multiplyScalar(wv.dot(tan)));if(wd.lengthSq()<1e-6)wd.set(1,0,0);wd.normalize();var td=new THREE.Vector3().crossVectors(tan,wd).normalize();
-    var uu=u<pk?u/pk*.5:.5+(u-pk)/(1-pk)*.5,pr=opt.flat?(.35+.65*Math.pow(Math.sin(Math.PI*uu),.5)):(.04+.96*Math.pow(Math.sin(Math.PI*uu),.62));
-    var wend=(i===0||i===n)?.12:1;
-    var tend=ssm(0,opt.tl==null?.16:opt.tl,u)*ssm(0,opt.tl==null?.16:opt.tl,1-u);
-    var tc=opt.nt?0:1-tend;
-    for(var k=0;k<ring;k++){var a=k/ring*Math.PI*2,st=.5+.5*Math.sin(u*38+k*.7);
-      P.push(pos.x+(wd.x*Math.cos(a)*w+td.x*Math.sin(a)*t)*U*pr*wend,pos.y+(wd.y*Math.cos(a)*w+td.y*Math.sin(a)*t)*U*pr*wend,pos.z+(wd.z*Math.cos(a)*w+td.z*Math.sin(a)*t)*U*pr*wend);
-      var r0=.69+.04*st,g0=.25+.05*st,b0=.2+.03*st,rr=r0+(.9-r0)*tc,gg=g0+(.82-g0)*tc,bb=b0+(.68-b0)*tc;C.push(rr,gg,bb);}}
-  for(var i2=0;i2<n;i2++)for(var k2=0;k2<ring;k2++){var a1=i2*ring+k2,b1=i2*ring+(k2+1)%ring,c1=(i2+1)*ring+k2,d1=(i2+1)*ring+(k2+1)%ring;I.push(a1,c1,b1,b1,c1,d1);}
-  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(C),3));g.setIndex(I);g.computeVertexNormals();return g;}
-function muscle(name,desc,pts,w,t,wax,peak,opt){var mm=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true,transparent:true,opacity:.94});var me=mk(gLoft(pts,w,t,wax,peak,opt),mm,'muscles',name,desc);return me;}
-/* flat muscles on the body surface */
-function surfZ(x,h,sg,off){var lo=0,hi=sg*.16;if(skinSD(x,h,0)>0)return sg*.01;for(var i=0;i<20;i++){var mid=(lo+hi)/2;if(skinSD(x,h,mid)<0)lo=mid;else hi=mid;}return lo-sg*off;}
-function gSheet(poly,sg,off,ang){var pts=poly.map(function(p){return new THREE.Vector2(p[0],p[1])}),tri=THREE.ShapeUtils.triangulateShape(pts,[]),V=pts.map(function(p){return [p.x,p.y]}),T=tri.map(function(t){return [t[0],t[1],t[2]]});
-  for(var lv=0;lv<3;lv++){var nt=[],cache={};function mid(a,b){var k=a<b?a+'_'+b:b+'_'+a;if(cache[k]!=null)return cache[k];V.push([(V[a][0]+V[b][0])/2,(V[a][1]+V[b][1])/2]);return cache[k]=V.length-1;}
-    T.forEach(function(t){var a=t[0],b=t[1],c=t[2],ab=mid(a,b),bc=mid(b,c),ca=mid(c,a);nt.push([a,ab,ca],[ab,b,bc],[ca,bc,c],[ab,bc,ca]);});T=nt;}
-  function dEdge(x,y){var m=1e9,n=poly.length,i,a,b,dx,dy,l,t,px,py;for(i=0;i<n;i++){a=poly[i];b=poly[(i+1)%n];dx=b[0]-a[0];dy=b[1]-a[1];l=dx*dx+dy*dy;t=l?Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l)):0;px=a[0]+dx*t;py=a[1]+dy*t;m=Math.min(m,Math.hypot(x-px,y-py));}return m;}
-  var P=[],C=[];V.forEach(function(v){var f=Math.min(1,dEdge(v[0],v[1])/.014),bl=Math.sin(f*Math.PI/2),z=surfZ(v[0],v[1],sg,off-.007*bl),p=Wp([v[0],v[1],z]);P.push(p.x,p.y,p.z);var s=.5+.5*Math.sin((v[0]*Math.cos(ang)+v[1]*Math.sin(ang))*U*70),dk=.55+.45*bl;C.push((.7+.05*s)*dk,(.25+.04*s)*dk,(.2+.03*s)*dk);});
-  var I=[];T.forEach(function(t){I.push(t[0],t[1],t[2]);});var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(C),3));g.setIndex(I);g.computeVertexNormals();return g;}
-function sheet(name,desc,poly,sg,off,ang){var mm=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true,transparent:true,opacity:.94,side:THREE.DoubleSide});return mk(gSheet(poly,sg,off||.006,ang||1.4),mm,'muscles',name,desc);}
-function nvt(pts,r,name,desc,em){var m=M(COL.nerve,1,em||0x6B4700);return mk(gTube(pts,r),m,'nerves',name,desc);}
-function mir(poly,s){return poly.map(function(p){return [p[0]*s,p[1]]});}
-/* ===== BONES (precise) ===== */
-var JT={sh:[.15,.795,0],el:[.185,.615,-.004],wr:[.205,.465,.004],hip:[.055,.462,0],kn:[.07,.272,.002],an:[.075,.07,0]};
-(function(){
-  var bn=COL.bone;
-  /* --- skull --- */
-  var cr=merge([gEll([0,.948,-.006],.05,.046,.058),gEll([0,.915,.032],.032,.03,.024),gCyl([0,.915,.0],[0,.905,-.004],.03,.02,10)]);
-  bone(cr,'Skull (cranium)','The bony case that protects the brain. It is made of several plates joined together.');
-  [-1,1].forEach(function(s){
-    bone(gTor([s*.02,.935,.048],.011,.0028,[0,0,0]),'Orbit (eye socket)','The bony socket that holds and protects the eye.');
-    bone(gTube([[s*.028,.925,.042],[s*.046,.93,.026],[s*.054,.932,.004]],.0035),'Zygomatic arch (cheekbone)','The cheekbone. The jaw muscle attaches to its underside.');
-  });
-  bone(gEll([0,.918,.056],.006,.011,.005),'Nasal bones','The bridge of the nose.');
-  bone(gTube([[-.02,.9,.04],[-.012,.895,.052],[0,.894,.055],[.012,.895,.052],[.02,.9,.04]],.003),'Upper teeth','The teeth are the hardest tissue in the body.',0xF3EEDC);
-  [-1,1].forEach(function(s){});
-  bone(merge([gTube([[.05,.944,-.002],[.052,.92,-.006],[.044,.898,.003],[.032,.884,.024],[.014,.878,.04],[0,.876,.044],[-.014,.878,.04],[-.032,.884,.024],[-.044,.898,.003],[-.052,.92,-.006],[-.05,.944,-.002]],.0055,40,6),
-    gTube([[-.018,.89,.04],[-.01,.884,.05],[0,.883,.052],[.01,.884,.05],[.018,.89,.04]],.003)]),'Mandible (lower jaw)','The only bone of the head that moves. It is why you can chew and speak.');
-  bone(gTube([[-.014,.866,.018],[0,.862,.022],[.014,.866,.018]],.0028),'Hyoid bone','A small U-shaped bone in the neck that holds the tongue and the larynx in place. It is the only bone that touches no other bone.');
-  /* --- spine --- */
-  var K=[[.905,-.016],[.85,-.03],[.8,-.04],[.75,-.047],[.65,-.052],[.55,-.045],[.485,-.038]];
-  function zs(h){for(var i=0;i<K.length-1;i++){if(h<=K[i][0]&&h>=K[i+1][0]){var u=(K[i][0]-h)/(K[i][0]-K[i+1][0]);return K[i][1]+(K[i+1][1]-K[i][1])*u;}}return K[K.length-1][1];}
-  window.SZ=[];var SZ=window.SZ,step=.01826;
-  for(var i=0;i<24;i++){var h=.905-i*step,z=zs(h),nm=i<7?'C'+(i+1):i<19?'T'+(i-6):'L'+(i-18),rad=.0108+i*.00036,g=[];SZ.push([h,z]);
-    var part=i<7?'cervical vertebra (neck)':i<19?'thoracic vertebra (chest, carries a pair of ribs)':'lumbar vertebra (lower back)';
-    g.push(gEll([0,h,z],rad,.0066,rad*.86));
-    g.push(gTor([0,h,z-rad*.9],.0085+i*.00008,.0024,[Math.PI/2,0,0]));
-    g.push(gCyl([0,h+.001,z-rad*1.7],[0,h-.006-(i>6&&i<19?.004:0),z-rad*1.7-.012-(i>6?.006:0)],.0035,.0018,6));
-    g.push(gCyl([-rad*1.9,h,z-rad*1.5],[rad*1.9,h,z-rad*1.5],.0026,.0026,5));
-    bone(merge(g),nm+' – '+part,'One of the 24 movable bones of the spine. Together they guard the spinal cord and let you bend and twist.');
-    if(i<23)bone(gCyl([0,h-.0062,z],[0,h-step+.0062,zs(h-step)],rad*.88,rad*.9,10),'Intervertebral disc '+(i+1),'A soft cushion between two vertebrae. It absorbs shock and lets the spine bend.',COL.disc);}
-  bone(merge([gCyl([0,.482,-.038],[0,.435,-.056],.029,.012,10),gEll([0,.482,-.046],.03,.012,.016)]),'Sacrum','Five fused vertebrae that form the back of the pelvis and carry the weight of the spine.');
-  bone(gCyl([0,.428,-.058],[0,.408,-.052],.008,.003,6),'Coccyx','The tailbone, the end of the spine.');
-  /* --- ribs: 12 pairs --- */
-  var HW=[.062,.082,.1,.11,.116,.12,.12,.117,.112,.106,.095,.085];
-  [-1,1].forEach(function(s){for(var r=0;r<12;r++){var h0=SZ[7+r][0],z0=SZ[7+r][1],zf=.04+Math.min(r,6)*.0012,hw=HW[r],full=r<10,n=12,th=full?.95:.64,drop=r<10?.03+r*.006:.02,pts=[];
-    for(var j=0;j<=n;j++){var t=j/n,a=t*Math.PI*th;pts.push([s*(.014+(hw-.014)*Math.sin(a)),h0-drop*(1-Math.cos(a))/2-(t>.1?0:0),z0+.006+(zf-z0-.006)*(1-Math.cos(a))/2]);}
-    var nm='Rib '+(r+1)+(r<7?' (true rib)':r<10?' (false rib)':' (floating rib)'),dd=r<7?'Joins the breastbone at the front through cartilage.':r<10?'Joins the rib above through cartilage, not the breastbone directly.':'Attached only at the back. It shields the kidneys.';
-    (window.RIBP=window.RIBP||{})[r+'_'+s]=pts;bone(gTube(pts,.0036,50,6),nm,dd);
-    if(full){var e=pts[pts.length-1],tg=r<7?[s*.012,e[1]-.012,.05]:[s*.03,.68+(r-7)*.004,.05];bone(gTube([e,[(e[0]+tg[0])/2,(e[1]+tg[1])/2-.003,(e[2]+tg[2])/2],tg],.0034,10),'Costal cartilage '+(r+1),'Flexible cartilage that lets the rib cage widen when you breathe.',COL.cart);}}});
-  bone(gEll([0,.78,.049],.017,.016,.006),'Manubrium (top of breastbone)','The upper part of the breastbone. The collarbones and first ribs join it.');
-  bone(gEll([0,.728,.052],.012,.042,.005),'Sternum (breastbone)','The flat bone in the middle of the chest. The true ribs attach to it.');
-  bone(gEll([0,.682,.05],.006,.013,.004),'Xiphoid process','The small pointed tip at the bottom of the breastbone.');
-  /* --- shoulder, arm, hand --- */
-  [-1,1].forEach(function(s){
-    var sh=[s*.15,.795,0],el=[s*.185,.615,-.004],wr=[s*.205,.465,.004];
-    bone(gTube([[s*.012,.778,.048],[s*.04,.789,.052],[s*.075,.795,.036],[s*.105,.797,.015],[s*.13,.795,-.008]],.0044,30),'Clavicle (collarbone)','Holds the shoulder out from the chest. It is the bone most often broken in a fall.');
-    bone(merge([gPlate([[-.03,.046],[0,.05],[.03,.038],[.032,.012],[.018,-.02],[.004,-.056],[-.016,-.03],[-.032,.002]],[s*.09,.742,-.062],[s,0,0],[0,1,0],.004),
-      gTube([[s*.05,.745,-.06],[s*.09,.768,-.058],[s*.125,.793,-.04]],.0034,10),gCyl([s*.125,.793,-.04],[s*.138,.79,-.008],.004,.003,6),gEll([s*.138,.775,-.012],.008,.012,.007),gCyl([s*.12,.796,.012],[s*.128,.78,.03],.0038,.003,6)]),'Scapula (shoulder blade)','The flat bone on your upper back. It lets the arm swing freely. Its socket holds the ball of the arm bone.');
-    bone(gEll([s*.147,.789,-.003],.0115,.0115,.0115),'Head of the humerus','The ball of the shoulder joint.');
-    bone(gTube([[s*.15,.78,-.003],[s*.166,.7,-.005],[s*.178,.64,-.003]],.0088,18),'Humerus (upper arm bone)','The long bone of the upper arm.');
-    bone(merge([gEll([s*.173,.622,-.004],.0145,.007,.009),gEll([s*.2,.62,-.004],.01,.009,.008)]),'Lower end of the humerus','The bumps at the elbow where the two forearm bones meet the upper arm.');
-    bone(gTube([[s*.186,.62,-.014],[s*.194,.54,-.008],[s*.205,.47,-.004]],.0056,16),'Ulna','The forearm bone on the little-finger side. Its upper end forms the point of the elbow.');
-    bone(gTube([[s*.18,.616,.008],[s*.192,.54,.012],[s*.208,.468,.014]],.0048,16),'Radius','The forearm bone on the thumb side. It rolls over the ulna when you turn your palm.');
-    /* carpals */
-    var wc=[s*.206,.455,.007];[[-.011,.006],[-.004,.0065],[.004,.0065],[.011,.006],[-.012,-.004],[-.004,-.004],[.004,-.004],[.011,-.004]].forEach(function(c,ci){bone(gEll([wc[0],wc[1]+c[1]*1.0,wc[2]+c[0]],.0052,.0044,.0046),'Carpal bone '+(ci+1),'One of 8 small wrist bones that make the wrist flexible.');});
-    var fz=[.026,.014,.003,-.008,-.018],fn=['Thumb','Index finger','Middle finger','Ring finger','Little finger'],fl=[[.016,.014],[.02,.014,.011],[.022,.016,.012],[.02,.015,.011],[.016,.012,.009]],splay=[.003,.001,0,-.001,-.003];
-    for(var f=0;f<5;f++){var xx=s*(.208+splay[f]),h0=f===0?.442:.437,mc=f===0?.024:.032,z=.007+fz[f],hh=h0-mc;
-      bone(gCyl([xx,h0,z],[xx+s*.002,hh,z],.0034,.0031,6),fn[f]+' metacarpal','A bone of the palm that carries the finger.');
-      var hy=hh;for(var p=0;p<fl[f].length;p++){var h2=hy-fl[f][p];bone(gCyl([xx+s*.002,hy-.001,z],[xx+s*.0025,h2,z],.003,.0025,6),fn[f]+' phalanx '+(p+1),'A finger bone (phalanx). Each finger has three, the thumb two.');hy=h2-.001;}}
-    /* --- pelvis --- */
-    bone(gPlate([[-.026,-.036],[.012,-.048],[.044,-.02],[.056,.016],[.04,.05],[.004,.054],[-.018,.02]],[s*.07,.505,-.016],[s*.8,0,.6],[0,1,0],.006),'Ilium (hip bone wing)','The wide upper wing of the hip bone, the part you feel at your waist.');
-    bone(gEll([s*.058,.458,.0],.017,.017,.016),'Acetabulum (hip socket)','The cup of the hip bone that holds the ball of the thigh bone.');
-    bone(gTube([[s*.056,.452,.012],[s*.03,.442,.036],[s*.012,.438,.044]],.0054,14),'Pubic bone','The front of the pelvis. The two sides meet at the pubic symphysis.');
-    bone(gTube([[s*.03,.43,.032],[s*.046,.418,.002],[s*.054,.424,-.024],[s*.056,.45,-.014]],.0058,18),'Ischium','The part of the hip bone you sit on.');
-    /* --- leg --- */
-    bone(gEll([s*.05,.468,0],.0125,.0125,.0125),'Head of the femur','The ball of the hip joint.');
-    bone(gTube([[s*.052,.466,0],[s*.066,.456,.0],[s*.078,.45,-.004]],.0082,10),'Neck of the femur','The short angled part of the thigh bone below its ball. Fractures here are common in older age.');
-    bone(gTube([[s*.076,.45,-.004],[s*.072,.37,.01],[s*.07,.288,.004]],.0105,22),'Femur (thigh bone)','The longest and strongest bone in the body.');
-    bone(merge([gEll([s*.06,.275,-.006],.0125,.012,.013),gEll([s*.082,.275,-.006],.0115,.012,.013)]),'Femoral condyles','The rounded lower end of the thigh bone that forms the top of the knee joint.');
-    bone(gEll([s*.07,.272,.028],.011,.013,.005),'Patella (kneecap)','A small bone that protects the knee and helps the thigh muscle pull.');
-    bone(merge([gEll([s*.069,.262,.002],.019,.005,.015),gTube([[s*.07,.258,.004],[s*.072,.17,.004],[s*.072,.09,.004]],.0085,20)]),'Tibia (shin bone)','The main bone of the lower leg. It carries your body weight.');
-    bone(gTube([[s*.09,.252,-.006],[s*.088,.16,-.004],[s*.086,.082,-.003]],.0042,18),'Fibula','The thin bone beside the shin. It steadies the ankle.');
-    bone(gEll([s*.07,.08,.004],.0095,.007,.009),'Medial malleolus','The bump on the inner side of your ankle.');
-    bone(gEll([s*.086,.076,-.002],.007,.007,.0065),'Lateral malleolus','The bump on the outer side of your ankle.');
-    bone(gEll([s*.077,.062,.0],.009,.0085,.009),'Talus','The ankle bone that passes your weight from the shin to the foot.');
-    bone(gEll([s*.077,.038,-.02],.0085,.01,.0115),'Calcaneus (heel bone)','The heel bone, the largest bone of the foot.');
-    [['Navicular',-.004,.044,.0],['Cuboid',.012,.034,.0],['Medial cuneiform',-.01,.032,.0],['Intermediate cuneiform',.0,.033,.0],['Lateral cuneiform',.008,.033,.0]].forEach(function(t,ti){var zz=ti===0?.006:ti===1?.002:.022;bone(gEll([s*(.077+t[1]),t[2],zz],.007,.005,.007),t[0],'One of the tarsal bones, the group of seven that make up the back half of the foot.');});
-    for(var j=0;j<5;j++){var xo=s*(.077+(j-2)*.0065+(j===0?-.004:0));bone(gCyl([xo,.031,.026],[xo,.027,.053],.0032,.0028,6),'Metatarsal '+(j+1),'One of 5 long bones in the middle of the foot.');
-      var zz=.054,nph=j===0?2:3;for(var p=0;p<nph;p++){var len=j===0?.012:.008;bone(gCyl([xo,.0265,zz],[xo,.0255,zz+len],.0028,.0024,6),(j===0?'Big toe':'Toe '+(j+1))+' phalanx '+(p+1),'A toe bone (phalanx). Each toe has three, the big toe two.');zz+=len+.001;}}
-  });
-})();
-
-/* ===== MUSCLES (precise: origins and insertions) ===== */
-(function(){
-  function lp(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
-  [-1,1].forEach(function(s){
-    var AX={th:[[s*.055,.462,0],[s*.07,.272,.002]],sh:[[s*.07,.272,.002],[s*.075,.07,0]],ua:[[s*.15,.795,0],[s*.185,.615,-.004]],fa:[[s*.185,.615,-.004],[s*.205,.465,.004]]};
-    function Q(a,t,ox,oz){var p=lp(AX[a][0],AX[a][1],t);return [p[0]+s*ox,p[1],p[2]+oz];}
-    function path(list){return list.map(function(l){return Q(l[0],l[1],l[2],l[3])});}
-    function mu(name,desc,list,w,t,wax,peak,opt){return muscle(name,desc,path(list),w,t,wax||[1,0,0],peak,opt);}
-    /* ---- thigh, front ---- */
-    mu('Rectus femoris (quadriceps)','Part of the quadriceps, the big muscle on the front of the thigh. It straightens the knee and also lifts the thigh.',[['th',-.1,.012,.04],['th',.25,.004,.037],['th',.7,.0,.035],['th',1.02,.0,.03]],.017,.014,[1,0,0],.45);
-    mu('Vastus lateralis (quadriceps)','The outer part of the quadriceps, the largest of its four heads.',[['th',.02,.034,.012],['th',.35,.032,.024],['th',.75,.024,.03],['th',1.0,.012,.03]],.019,.016,[1,0,0],.4);
-    mu('Vastus medialis (quadriceps)','The inner part of the quadriceps. It steadies the kneecap.',[['th',.3,-.022,.022],['th',.7,-.018,.028],['th',1.02,-.006,.028]],.014,.012,[1,0,0],.7);
-    mu('Vastus intermedius (quadriceps)','The deepest part of the quadriceps, lying under the rectus femoris.',[['th',.1,.0,.024],['th',.55,.0,.026],['th',1.0,.0,.025]],.014,.01,[1,0,0],.5);
-    mu('Sartorius','The longest muscle of the body. It crosses the thigh diagonally and helps you sit cross-legged.',[['th',-.14,.03,.034],['th',.3,.012,.036],['th',.7,-.02,.028],['th',1.1,-.034,.008]],.0075,.005,[1,0,0],.5,{tl:.1});
-    mu('Tensor fasciae latae','Steadies the hip and the outer thigh. It pulls on the iliotibial band.',[['th',-.16,.036,.018],['th',.08,.036,.024]],.011,.008,[1,0,0],.5);
-    muscle('Iliotibial band','A strong strip of connective tissue down the outside of the thigh. It helps stabilise the knee.',path([['th',.08,.04,.014],['th',.6,.04,.004],['sh',.02,.036,.0],['sh',.12,.032,.006]]),.007,.0026,[1,0,0],.5,{nt:1,tl:.5});
-    mu('Pectineus','A small muscle at the top of the inner thigh. It brings the thigh toward the middle.',[['th',-.14,.008,.028],['th',.2,-.014,.012]],.011,.006,[1,0,0],.5);
-    /* ---- thigh, inner ---- */
-    mu('Adductor longus','Pulls the thigh toward the middle of the body.',[['th',-.12,.01,.02],['th',.5,-.02,.006],['th',.62,-.022,.0]],.011,.008,[1,0,0],.4);
-    mu('Adductor magnus','The largest of the inner-thigh muscles. It pulls the leg inward and helps extend the hip.',[['th',-.1,-.002,-.01],['th',.5,-.026,-.012],['th',.95,-.028,-.006]],.021,.012,[1,0,0],.35);
-    mu('Gracilis','A thin strap on the inner thigh that helps bring the legs together.',[['th',-.14,-.004,.016],['th',.5,-.034,-.004],['th',1.0,-.036,-.008],['sh',.1,-.038,-.002]],.0065,.004,[1,0,0],.5,{tl:.2});
-    /* ---- thigh, back ---- */
-    mu('Biceps femoris (hamstring)','The outer hamstring. Hamstrings bend the knee and extend the hip.',[['th',-.14,.016,-.034],['th',.5,.026,-.03],['th',1.0,.034,-.018],['sh',.06,.038,-.002]],.015,.013,[1,0,0],.4);
-    mu('Semitendinosus (hamstring)','An inner hamstring muscle with a long thin tendon.',[['th',-.14,.004,-.036],['th',.5,-.01,-.034],['th',1.0,-.024,-.02],['sh',.1,-.028,.006]],.012,.011,[1,0,0],.35);
-    mu('Semimembranosus (hamstring)','An inner hamstring muscle lying under the semitendinosus.',[['th',-.1,.0,-.032],['th',.55,-.016,-.028],['th',1.0,-.022,-.016]],.014,.012,[1,0,0],.5);
-    /* ---- lower leg ---- */
-    mu('Gastrocnemius (medial head)','The inner part of the calf. It points the foot down for walking and jumping.',[['sh',-.04,-.018,-.016],['sh',.18,-.022,-.026],['sh',.45,-.014,-.02],['sh',.64,-.004,-.012]],.017,.014,[1,0,0],.32);
-    mu('Gastrocnemius (lateral head)','The outer part of the calf.',[['sh',-.04,.02,-.016],['sh',.18,.024,-.026],['sh',.45,.016,-.02],['sh',.64,.004,-.012]],.016,.013,[1,0,0],.32);
-    mu('Soleus','A deep calf muscle that works every time you stand. It also helps push blood back up the leg.',[['sh',.05,.006,-.01],['sh',.3,.004,-.016],['sh',.7,.0,-.012]],.019,.012,[1,0,0],.4);
-    muscle('Achilles tendon','The thickest tendon in the body. It joins the calf muscles to the heel bone.',[Q('sh',.62,.0,-.014),Q('sh',.85,.0,-.016),[s*.075,.042,-.026]],.0058,.0045,[1,0,0],.5,{nt:1});
-    mu('Tibialis anterior','Lifts the front of the foot so your toes clear the ground.',[['sh',.04,.016,.014],['sh',.4,.012,.02],['sh',.85,-.002,.016],['sh',1.05,-.01,.012]],.008,.007,[1,0,0],.35);
-    mu('Extensor digitorum longus','Lifts the toes.',[['sh',.05,.026,.012],['sh',.6,.02,.018],['sh',1.05,.008,.018]],.0075,.006,[1,0,0],.4);
-    mu('Peroneus longus','Runs down the outer shin and under the foot. It steadies the ankle sideways.',[['sh',.04,.032,.0],['sh',.6,.028,-.006],['sh',1.05,.026,-.012]],.008,.0065,[1,0,0],.4);
-    mu('Peroneus brevis','A small muscle on the outer shin that turns the foot outward.',[['sh',.3,.03,-.004],['sh',1.05,.03,-.01]],.0055,.0045,[1,0,0],.45);
-    mu('Tibialis posterior and toe flexors','Deep calf muscles that hold up the arch of the foot and curl the toes.',[['sh',.06,.002,-.002],['sh',.5,-.006,-.004],['sh',1.05,-.014,-.004]],.011,.007,[1,0,0],.4);
-    muscle('Foot muscles of the sole','Small muscles under the foot that hold up the arch and help you push off.',[[s*.077,.036,-.012],[s*.077,.03,.024],[s*.078,.028,.056]],.016,.0075,[1,0,0],.45);
-    muscle('Extensor digitorum brevis','A small muscle on the top of the foot that helps lift the toes.',[[s*.082,.048,.0],[s*.08,.044,.024]],.007,.004,[1,0,0],.5);
-    /* ---- hip and pelvis ---- */
-    mu('Iliopsoas (hip flexor)','Lifts the thigh. It links the lower back to the leg.',[[ 'th',-.28,-.02,-.026],['th',-.18,-.006,.004],['th',-.04,.004,.022],['th',.14,-.002,.0]],.013,.011,[1,0,0],.5,{tl:.12});
-    /* ---- arm ---- */
-    muscle('Deltoid (front part)','The rounded cap of the shoulder. This front part lifts the arm forward.',[[s*.11,.797,.034],[s*.14,.78,.034],[s*.163,.725,.015]],.014,.011,[1,0,0],.4);
-    muscle('Deltoid (middle part)','The middle part of the deltoid lifts the arm out to the side.',[[s*.14,.808,.0],[s*.17,.775,.0],[s*.172,.72,.0]],.016,.012,[0,0,1],.4);
-    muscle('Deltoid (back part)','The back part of the deltoid pulls the arm backward.',[[s*.11,.797,-.04],[s*.14,.78,-.034],[s*.163,.725,-.012]],.014,.011,[1,0,0],.4);
-    mu('Biceps brachii','Bends the elbow and turns the palm up. It has two heads, a long and a short one.',[['ua',-.06,-.014,.03],['ua',.3,-.006,.025],['ua',.75,.0,.02],['ua',1.0,.0,.012]],.0135,.012,[0,0,1],.4);
-    mu('Brachialis','A deeper muscle under the biceps that does most of the work of bending the elbow.',[['ua',.3,.004,.014],['ua',1.0,.002,.012]],.012,.008,[1,0,0],.55);
-    mu('Triceps brachii','Straightens the elbow. It has three heads and makes up most of the back of the upper arm.',[['ua',-.06,-.01,-.03],['ua',.3,.0,-.026],['ua',.75,.003,-.022],['ua',1.04,.0,-.014]],.0165,.013,[0,0,1],.4);
-    mu('Brachioradialis','A forearm muscle that helps bend the elbow, most when you lift with the thumb up.',[['fa',-.14,.022,.012],['fa',.2,.02,.016],['fa',.8,.014,.008]],.0085,.007,[1,0,0],.25);
-    mu('Pronator teres','Turns the palm to face down.',[['fa',-.04,-.006,.014],['fa',.35,.012,.014]],.007,.006,[1,0,0],.5);
-    mu('Flexor carpi radialis','Bends the wrist toward the thumb side.',[['fa',-.02,-.002,.016],['fa',.45,.004,.016],['fa',1.0,.002,.01]],.0065,.005,[1,0,0],.35);
-    mu('Flexor digitorum (finger flexors)','Curl the fingers, for gripping.',[['fa',0,-.012,.012],['fa',.5,-.008,.01],['fa',1.0,-.002,.004]],.01,.008,[1,0,0],.4);
-    mu('Flexor carpi ulnaris','Bends the wrist toward the little-finger side.',[['fa',0,-.02,.002],['fa',.55,-.016,.0],['fa',1.0,-.01,.0]],.0065,.005,[1,0,0],.4);
-    mu('Extensor carpi radialis','Lifts the wrist back.',[['fa',-.1,.016,.006],['fa',.4,.016,.0],['fa',1.0,.01,-.004]],.0075,.006,[1,0,0],.3);
-    mu('Extensor digitorum (finger extensors)','Straighten the fingers.',[['fa',-.02,-.002,-.014],['fa',.5,-.004,-.014],['fa',1.0,-.002,-.01]],.0095,.007,[1,0,0],.4);
-    mu('Extensor carpi ulnaris','Lifts and straightens the wrist on the little-finger side.',[['fa',0,-.018,-.01],['fa',.55,-.016,-.012],['fa',1.0,-.01,-.008]],.0065,.005,[1,0,0],.4);
-    muscle('Thenar muscles (base of the thumb)','Small muscles that move the thumb. They give the palm its fleshy pad.',[[s*.206,.45,.026],[s*.208,.43,.024],[s*.209,.412,.026]],.0095,.008,[1,0,0],.5);
-    muscle('Hypothenar muscles (little finger side)','Small muscles that move the little finger.',[[s*.205,.45,-.012],[s*.207,.43,-.014],[s*.209,.41,-.016]],.0085,.007,[1,0,0],.5);
-    for(var k=0;k<4;k++){muscle('Interosseous muscles of the hand','Small muscles between the hand bones that spread and close the fingers.',[[s*.207,.44,.02-k*.009],[s*.209,.42,.02-k*.009],[s*.21,.405,.02-k*.009]],.0035,.003,[1,0,0],.5);}
-    /* tendons into fingers */
-    for(var f=0;f<5;f++){var fz=[.026,.014,.003,-.008,-.018][f];muscle('Finger tendons','Long tendons run from the forearm muscles to the finger bones. They pull the fingers like cables.',[[s*.205,.462,.012],[s*.207,.44,fz+.012],[s*.21,.40,fz+.012]],.0018,.0012,[1,0,0],.5,{nt:1});}
-    /* ---- back and shoulder blade ---- */
-    sheet('Trapezius','A big diamond-shaped muscle across the upper back. It lifts and steadies the shoulder blade and tenses when you are stressed.',mir([[0,.875],[.06,.848],[.116,.818],[.138,.798],[.108,.776],[.074,.74],[.034,.68],[0,.62]],s),-1,.006,1.2);
-    sheet('Latissimus dorsi','The widest muscle of the back. It pulls the arm down and back, as in climbing or rowing.',mir([[.012,.5],[.06,.53],[.1,.6],[.13,.71],[.148,.76],[.12,.745],[.09,.7],[.05,.63],[.02,.57]],s),-1,.004,.9);
-    sheet('Infraspinatus and teres muscles','Muscles on the shoulder blade that turn the arm outward and steady the shoulder joint.',mir([[.06,.77],[.09,.775],[.13,.77],[.14,.745],[.11,.725],[.075,.73]],s),-1,.008,0.2);
-    sheet('Rhomboids','Sit between the shoulder blades and pull them together.',mir([[.016,.795],[.05,.79],[.062,.74],[.032,.72],[.016,.75]],s),-1,.012,1);
-    sheet('Erector spinae','Two long columns of muscle along the spine that keep you upright.',mir([[.014,.82],[.04,.8],[.044,.62],[.04,.5],[.016,.5],[.014,.6]],s),-1,.01,1.57);
-    sheet('Gluteus maximus','The largest muscle of the body. It drives you up stairs and out of a chair.',mir([[.012,.5],[.06,.515],[.112,.49],[.126,.45],[.1,.4],[.05,.395],[.016,.43]],s),-1,.006,.5);
-    sheet('Gluteus medius','Holds the pelvis level when you stand on one leg.',mir([[.07,.54],[.112,.525],[.128,.49],[.1,.495]],s),-1,.01,.7);
-    /* ---- chest and belly ---- */
-    sheet('Pectoralis major','The large chest muscle that pulls the arm across the body.',mir([[.012,.775],[.06,.796],[.12,.79],[.15,.768],[.128,.738],[.09,.7],[.045,.68],[.012,.7]],s),1,.006,.5);
-    sheet('Serratus anterior','Finger-like muscle on the side of the ribs that holds the shoulder blade against the chest.',mir([[.098,.735],[.125,.72],[.126,.66],[.112,.62],[.094,.65],[.092,.7]],s),1,.006,1.2);
-    [[.69,.655],[.653,.613],[.616,.575],[.578,.538],[.54,.5]].forEach(function(r,i){sheet('Rectus abdominis','The “six-pack” muscle. It bends the trunk forward and is crossed by tendon bands.',mir([[.004,r[0]],[.034,r[0]],[.034,r[1]],[.004,r[1]]],s),1,.004,1.57);});
-    sheet('External oblique','Twists and bends the trunk to the side.',mir([[.05,.665],[.098,.665],[.116,.625],[.112,.56],[.1,.505],[.06,.5],[.04,.55],[.036,.62]],s),1,.005,.8);
-    /* ---- neck and face ---- */
-    muscle('Sternocleidomastoid','The neck muscle that turns and tilts your head. It is the cord you see at the side of the neck.',[[s*.044,.915,-.01],[s*.03,.87,.012],[s*.012,.806,.034]],.0085,.0065,[1,0,0],.5);
-    muscle('Scalene muscles','Deep neck muscles that lift the top ribs when you breathe in hard.',[[s*.024,.865,-.012],[s*.034,.83,.002],[s*.044,.798,.018]],.007,.005,[1,0,0],.5);
-    muscle('Splenius and neck extensors','Muscles at the back of the neck that hold the head up.',[[s*.012,.84,-.04],[s*.03,.88,-.034],[s*.04,.91,-.026]],.011,.006,[1,0,0],.5);
-    muscle('Masseter','The strongest chewing muscle. It clenches when you grit your teeth.',[[s*.05,.924,.012],[s*.046,.906,.012],[s*.04,.89,.014]],.009,.006,[0,0,1],.5);
-    sheet('Temporalis','A fan-shaped muscle at the temple that closes the jaw.',mir([[.04,.97],[.056,.955],[.056,.93],[.048,.92],[.036,.944]],s).map(function(p){return [p[0],p[1]]}),-1,-.004,1.2);
-  });
-  muscle('Orbicularis oris','The ring muscle around the mouth that closes and purses the lips.',[[-.016,.894,.058],[0,.897,.062],[.016,.894,.058]],.005,.004,[1,0,0],.5);
-  sheet('Frontalis','The muscle of the forehead that lifts the eyebrows.',[[-.032,.99],[.032,.99],[.032,.958],[-.032,.958]],1,.0,1.57);
-})();
-
-/* ===== NERVES (precise) ===== */
-(function(){
-  var N=function(pts,r,name,desc){return nvt(pts,r,name,desc);};
-  var ZS=window.SZ;
-  /* spinal cord and cauda equina */
-  N([[0,.903,-.008],[0,.88,-.02],[0,.84,-.033],[0,.78,-.042],[0,.7,-.05],[0,.62,-.05],[0,.56,-.044]],.0036,'Spinal cord','The main cable between the brain and the body, about as thick as a finger. It runs inside the spine and ends around the first lumbar vertebra.');
-  for(var q=0;q<9;q++){var o=(q-4)*.0035;N([[o*.3,.56,-.044],[o,.52,-.04],[o*1.6,.48,-.044],[o*1.8,.45,-.05]],.0012,'Cauda equina','Below the end of the cord, nerve roots hang like a horse’s tail. They carry signals to the legs and pelvis.');}
-  /* brainstem and 12 cranial nerves */
-  [-1,1].forEach(function(s){
-    N([[s*.008,.94,.028],[s*.01,.928,.058]],.0014,'Olfactory nerve (smell)','Carries smell from the nose to the brain. It is the only sense with a short direct line to the brain’s emotion centres.');
-    N([[s*.004,.928,.018],[s*.012,.932,.036],[s*.02,.936,.05]],.0022,'Optic nerve (sight)','Carries what the eye sees to the brain.');
-    N([[s*.006,.918,.01],[s*.016,.926,.034],[s*.022,.932,.048]],.0014,'Eye-movement nerves','Three nerves that move the eyes and lift the eyelid.');
-    N([[s*.01,.912,.0],[s*.022,.92,.02],[s*.022,.95,.048]],.0016,'Trigeminal nerve (face)','The main nerve of feeling in the face. It also moves the chewing muscles.');
-    N([[s*.022,.92,.02],[s*.032,.918,.046]],.0016,'Trigeminal nerve (face)','The main nerve of feeling in the face. It also moves the chewing muscles.');
-    N([[s*.022,.918,.016],[s*.038,.895,.034],[s*.034,.884,.044]],.0016,'Trigeminal nerve (face)','The main nerve of feeling in the face. It also moves the chewing muscles.');
-    N([[s*.012,.912,-.004],[s*.04,.916,.0],[s*.044,.928,.03],[s*.04,.944,.044]],.0018,'Facial nerve (expression)','Moves the muscles of the face, so it is what lets you smile and frown.');
-    N([[s*.04,.916,.0],[s*.046,.906,.026],[s*.034,.9,.046]],.0016,'Facial nerve (expression)','Moves the muscles of the face, so it is what lets you smile and frown.');
-    N([[s*.012,.91,-.008],[s*.034,.92,-.008],[s*.052,.926,-.006]],.002,'Hearing and balance nerve','Carries sound and the sense of balance from the inner ear to the brain.');
-    N([[s*.012,.898,.0],[s*.02,.884,.018],[s*.012,.872,.032]],.002,'Throat and tongue nerves','Nerves for swallowing, taste and moving the tongue.');
-    N([[s*.012,.9,-.012],[s*.03,.866,.0],[s*.044,.832,-.012],[s*.07,.805,-.03]],.0022,'Accessory nerve (neck and shoulder)','Moves the neck and shoulder muscles, the sternocleidomastoid and trapezius.');
-    /* spinal nerves, 31 pairs: short stubs that leave the cord between the vertebrae */
-    for(var i=0;i<24;i++){var h=ZS[i][0]-.007,z=ZS[i][1];if(i>=19&&false)continue;var hc=Math.max(.575,h),zc=z+.0;N([[s*.004,hc,zc-.002],[s*.016,hc-.002,zc],[s*.028,hc-.006,zc+.002]],.0015,'Spinal nerves','31 pairs of nerves leave the spinal cord between the vertebrae. Each one carries feeling in and movement out for one band of the body.');}
-    /* intercostals */
-    for(var r=0;r<11;r++){var rp=(window.RIBP[r+'_'+s]||[]).map(function(p){return [p[0]*.97,p[1]-.005,p[2]]});if(rp.length>3&&r<10)N(rp.slice(0,rp.length-1),.0016,'Intercostal nerve','Runs along the underside of each rib. It moves and feels the chest wall.');}
-    /* phrenic */
-    N([[s*.03,.862,-.004],[s*.034,.8,.012],[s*.052,.74,.02],[s*.056,.69,.012]],.0026,'Phrenic nerve','It controls the diaphragm, your main breathing muscle. It starts in the neck and runs down beside the heart.');
-    /* brachial plexus */
-    for(var k=0;k<5;k++){var hr=ZS[4+k][0]-.006,zr=ZS[4+k][1];N([[s*.004,hr,zr],[s*.034,hr-.006,zr+.01],[s*.07,.806-k*.002,-.012],[s*.11,.792,-.006]],.0016,'Brachial plexus','A network of nerves from the lower neck that feeds the whole arm. Its roots come from the last four neck nerves and the first nerve of the chest.');}
-    N([[s*.11,.792,-.004],[s*.14,.78,0],[s*.158,.742,.016],[s*.176,.67,.02],[s*.19,.6,.02],[s*.2,.52,.02],[s*.206,.47,.018]],.0026,'Musculocutaneous nerve','Moves the biceps and gives feeling to the outer forearm.');
-    N([[s*.11,.792,-.012],[s*.134,.784,-.022],[s*.158,.77,-.012],[s*.168,.76,.01]],.0026,'Axillary nerve','Wraps around the top of the arm bone to move the deltoid and give feeling to the shoulder skin.');
-    N([[s*.11,.792,-.014],[s*.14,.768,-.024],[s*.162,.72,-.034],[s*.18,.668,-.03],[s*.19,.636,.004],[s*.198,.56,.018],[s*.206,.47,.016],[s*.21,.44,.022]],.0034,'Radial nerve','Runs round the back of the upper arm bone. It straightens the elbow, wrist and fingers.');
-    N([[s*.11,.792,-.006],[s*.14,.768,.0],[s*.164,.72,.004],[s*.176,.66,.0],[s*.186,.612,.004],[s*.194,.55,.006],[s*.205,.47,.01],[s*.208,.445,.014]],.0036,'Median nerve','Runs down the middle of the arm into the palm. It gives feeling to the thumb, index and middle fingers. The carpal tunnel is where it can get squeezed.');
-    N([[s*.11,.792,-.008],[s*.138,.766,-.01],[s*.158,.72,-.014],[s*.172,.66,-.014],[s*.175,.622,-.01],[s*.19,.55,-.006],[s*.2,.47,.0],[s*.206,.445,-.004]],.003,'Ulnar nerve','Passes behind the elbow, the “funny bone”. It gives feeling to the little and ring fingers and powers the small muscles of the hand.');
-    [[.026],[.014],[.003],[-.008],[-.018]].forEach(function(f,i){N([[s*.207,.447,.01],[s*.209,.425,f[0]+.007],[s*.212,.39,f[0]+.007]],.0011,'Digital nerves of the hand','Tiny branches that give each finger its sense of touch.');});
-    /* sympathetic chain with ganglia */
-    var sp=[],gg=[];for(var g=0;g<22;g++){var hh=ZS[Math.min(23,Math.max(0,g+1))][0],zz=ZS[Math.min(23,g+1)][1];sp.push([s*(.022+Math.sin(g/22*3)*.002),hh,zz+.016]);gg.push(gEll(sp[g],.0036,.0038,.0036));}
-    nvt(sp,.0017,'Sympathetic chain','A string of nerve knots beside the spine. It carries the body’s “get ready” signals to the heart, lungs and gut.');
-    (function(){var m=pick[pick.length-1];m.geometry=merge([m.geometry].concat(gg));})();
-    N([[s*.024,.7,-.03],[s*.022,.66,-.018],[s*.012,.63,-.006],[0,.615,.0]],.0022,'Splanchnic nerves','Nerves that take the body’s alarm signals from the chest to the gut and adrenal glands.');
-    /* lumbar and sacral plexus, leg nerves */
-    N([[s*.03,.5,-.034],[s*.042,.48,-.004],[s*.054,.462,.02],[s*.06,.4,.034],[s*.062,.3,.034],[s*.062,.26,.022],[s*.062,.16,.016],[s*.066,.08,.014],[s*.074,.04,.03]],.0036,'Femoral and saphenous nerve','Runs down the front and inner side of the leg. It lets you straighten the knee and feel the inner shin.');
-    N([[s*.034,.5,-.034],[s*.044,.47,.004],[s*.04,.44,.012],[s*.034,.4,.012]],.0024,'Obturator nerve','Moves the muscles of the inner thigh.');
-    N([[s*.03,.52,-.03],[s*.07,.5,.02],[s*.082,.42,.028],[s*.084,.34,.026]],.002,'Lateral femoral cutaneous nerve','Gives feeling to the outer thigh.');
-    for(var q2=0;q2<4;q2++){N([[s*.004,.5-q2*.012,-.044],[s*.02,.49-q2*.008,-.044],[s*.045,.478,-.04]],.0017,'Lumbosacral plexus','The network of nerves at the base of the spine that feeds the pelvis and legs.');}
-    N([[s*.04,.49,-.04],[s*.07,.466,-.054],[s*.096,.46,-.05]],.002,'Gluteal nerves','Move the muscles of the buttocks.');
-    N([[s*.025,.468,-.04],[s*.02,.446,-.024],[s*.01,.432,-.004]],.002,'Pudendal nerve','Gives feeling and movement to the pelvic floor and the genital area.');
-    N([[s*.045,.478,-.037],[s*.062,.44,-.042],[s*.068,.36,-.034],[s*.07,.29,-.024]],.0054,'Sciatic nerve','The longest and widest nerve in the body. It runs from the lower back down the back of the leg.');
-    N([[s*.07,.29,-.024],[s*.07,.2,-.012],[s*.074,.1,-.008],[s*.072,.074,-.004],[s*.076,.046,.0],[s*.072,.032,.03],[s*.07,.026,.062]],.004,'Tibial nerve','The inner branch of the sciatic nerve. It runs down the calf and into the sole.');
-    N([[s*.076,.046,.0],[s*.082,.034,.03],[s*.084,.027,.06]],.0022,'Plantar nerves','Give feeling to the sole of the foot and move its small muscles.');
-    N([[s*.07,.29,-.024],[s*.09,.268,-.006],[s*.09,.2,.01],[s*.084,.1,.016],[s*.08,.05,.034],[s*.078,.032,.052],[s*.077,.027,.072]],.0036,'Common fibular nerve','The outer branch of the sciatic nerve. It lifts the foot and gives feeling to the top of the foot. It wraps round the neck of the fibula, where it is easily squeezed.');
-    N([[s*.09,.268,-.004],[s*.08,.22,.01],[s*.072,.16,.02],[s*.07,.08,.024],[s*.078,.04,.04]],.0026,'Deep fibular nerve','Lifts the foot and toes.');
-    N([[s*.07,.28,-.02],[s*.078,.2,-.022],[s*.088,.1,-.012],[s*.09,.05,.0]],.0022,'Sural nerve','Gives feeling to the back of the calf and the outer edge of the foot.');
-    [-.014,-.007,0,.007,.014].forEach(function(o){N([[s*.078,.03,.03],[s*(.077+o),.027,.052],[s*(.077+o),.025,.07]],.0011,'Digital nerves of the foot','Tiny branches that give each toe its sense of touch.');});
-  });
-  var spx=mk(gEll([0,.615,.0],.014,.008,.01),M(COL.nerve,1,0x6B4700),'nerves','Solar plexus (celiac ganglion)','A knot of nerves behind the stomach that links the gut with the body’s alarm and calm systems. The “gut feeling” has a real nerve junction behind it.');
-})();
-/* ===== BLOOD VESSELS ===== */
-(function(){
-  function ar(p,r,n,d){return mk(gTube(p,r),M(COL.art,1,0x4A0A0A),'vessels',n,d);}
-  function ve(p,r,n,d){return mk(gTube(p,r),M(COL.vein,1,0x0F2040),'vessels',n,d);}
-  ar([[.012,.722,.02],[-.004,.775,.008],[-.018,.77,-.012],[-.014,.72,-.026],[-.01,.62,-.03],[-.006,.52,-.026],[0,.482,-.02]],.0072,'Aorta','The body’s main artery. It carries blood from the heart to everything else.');
-  ve([[.02,.5,-.02],[.022,.58,-.026],[.02,.66,-.018],[.016,.72,.0]],.0068,'Inferior vena cava','The largest vein. It brings blood from the legs and belly back to the heart.');
-  ve([[-.012,.79,.002],[-.01,.76,.012],[.002,.735,.016]],.0055,'Superior vena cava','Brings blood from the head and arms back to the heart.');
-  [-1,1].forEach(function(s){
-    ar([[s*.014,.78,.012],[s*.016,.82,.014],[s*.02,.865,.014],[s*.026,.905,.012],[s*.03,.94,.0]],.0036,'Carotid artery','Carries blood to the brain. You can feel its pulse at the side of the neck.');
-    ve([[s*.03,.92,.006],[s*.032,.86,.01],[s*.028,.8,.014],[s*.02,.78,.012]],.0046,'Jugular vein','Brings blood back from the head.');
-    ar([[s*.03,.782,.0],[s*.09,.795,.006],[s*.14,.78,.014],[s*.165,.72,.012],[s*.178,.65,.014],[s*.186,.612,.012],[s*.196,.54,.016],[s*.206,.47,.02],[s*.209,.44,.02]],.0028,'Subclavian, brachial and radial arteries','Carry blood down the arm. The pulse at your wrist is the radial artery.');
-    ar([[s*.186,.612,.0],[s*.19,.55,-.004],[s*.2,.47,.0],[s*.206,.44,.002]],.0022,'Ulnar artery','The second artery of the forearm, on the little-finger side.');
-    ve([[s*.209,.44,.024],[s*.2,.5,.018],[s*.19,.6,.02],[s*.172,.7,.012],[s*.14,.78,.008],[s*.06,.784,.004]],.0028,'Veins of the arm','Bring blood back from the hand and arm.');
-    ar([[0,.482,-.02],[s*.03,.472,.0],[s*.045,.46,.014],[s*.056,.4,.02],[s*.062,.32,.014],[s*.066,.272,-.006]],.0046,'Femoral artery','The main artery of the thigh. It is the biggest artery that is easy to feel in the groin.');
-    ar([[s*.066,.272,-.006],[s*.072,.22,.006],[s*.072,.14,.01],[s*.076,.08,.016],[s*.078,.04,.036],[s*.078,.028,.066]],.0032,'Popliteal, tibial and foot arteries','Carry blood below the knee into the foot. You can feel the pulse on the top of your foot.');
-    ve([[s*.078,.03,.05],[s*.07,.06,.02],[s*.062,.14,.004],[s*.06,.22,.004],[s*.06,.272,.006],[s*.052,.34,.014],[s*.046,.42,.016],[s*.034,.482,.0]],.0044,'Leg veins','Bring blood back up from the foot. Calf muscles squeezing them is what pushes the blood upward.');
-    ve([[s*.082,.04,.03],[s*.09,.12,-.01],[s*.088,.22,-.016],[s*.07,.272,-.01]],.0026,'Small saphenous vein','A vein at the back of the calf.');
-  });
-})();
-/* ===== MORE ORGANS ===== */
-(function(){
-  function organ(c,rx,ry,rz,col,n,d,rot){return mk(gEll(c,rx,ry,rz,rot?[0,0,rot]:null),M(col),'organs',n,d);}
-  mk(gTube([[0,.862,-.002],[0,.8,-.008],[0,.74,-.014],[.012,.665,-.004],[.03,.64,.014]],.0048),M(0xC9867C),'organs','Esophagus','The tube that carries food from the throat to the stomach.');
-  organ([.034,.585,.01],.024,.01,.012,0xE8C25B,'Pancreas','Makes digestive juices and the hormones insulin and glucagon.',.15);
-  organ([.076,.64,-.012],.016,.028,.012,0x6B3E7A,'Spleen','Filters the blood and is part of the immune system.',-.2);
-  organ([-.02,.628,.024],.007,.014,.007,0x6C9A3C,'Gallbladder','Stores bile, a fluid from the liver that helps digest fat.',.1);
-  [-1,1].forEach(function(s){organ([s*.042,.625,-.038],.014,.026,.012,0x8E3F3A,'Kidney','Filters the blood and makes urine. It also makes hormones that help control blood pressure.',s*.15);
-    organ([s*.021,.935,.05],.0095,.0095,.0095,0xF6F2EA,'Eye','Turns light into signals for the brain. The coloured part is the iris.');});
-  organ([0,.482,.022],.022,.02,.02,0xD8A878,'Bladder','Stores urine until you go to the toilet.');
-  mk(gTube([[0,.52,-.008],[0,.49,-.018],[0,.462,-.026]],.0056),M(0xC58E70),'organs','Rectum','The last section of the large intestine.');
-})();
-
-/* ===== names for the first-generation organs, regions, tags, connections ===== */
-var NMD={'Brain':'The organ that makes sense of everything the body sends it. It uses about a fifth of your energy.','Lungs':'They bring air in and pass oxygen to the blood. You can steer them, which is rare for an organ.','Diaphragm':'The dome-shaped muscle under the lungs. It does most of the work of breathing.','Heart':'A muscle that pumps blood around the body, all your life, without a break.','Liver':'The largest organ inside the body. It processes what you eat and drink, stores energy and makes bile.','Stomach':'A stretchy bag that mixes food with acid and enzymes to start digesting it.','Small intestine':'About six metres of coiled tube where most food is broken down and absorbed.','Large intestine':'Takes water back from what is left and holds the gut bacteria. It ends at the rectum.','Adrenal glands':'Two small glands on top of the kidneys. They release the stress hormones adrenaline and cortisol.','Thyroid gland':'A butterfly-shaped gland in the neck. Its hormones set how fast the body uses energy.','Pituitary gland':'A pea-sized gland under the brain that tells other glands when to act.','Vagus nerve':'The long nerve that links brain, heart, lungs and gut. “Vagus” means wandering.'};
-var NMF={'brain':'Brain','lungs':'Lungs'};
-pick.forEach(function(m){var k=m.userData.key;if(PART[k])return;var nm=null,hx=m.material&&m.material.color?m.material.color.getHex():0;
-  if(k==='brain')nm='Brain';else if(k==='lungs')nm=(m===diaph)?'Diaphragm':'Lungs';else if(k==='heart')nm='Heart';
-  else if(k==='gut')nm=hx===0x9C4B3A?'Liver':hx===0xD98A78?'Stomach':hx===0xE6B28F?'Small intestine':'Large intestine';
-  else if(k==='stress')nm='Adrenal glands';else if(k==='hormones'){m.updateMatrixWorld(true);nm=(m.position.y/U+.5)>.9?'Pituitary gland':'Thyroid gland';}
-  else if(k==='vagus')nm='Vagus nerve';
-  if(!nm)return;var L=m.parent&&m.parent!==groups.organs&&!groups[Object.keys(groups).filter(function(g){return groups[g]===m.parent})[0]]?'organs':Object.keys(groups).filter(function(g){var p=m;while(p){if(p===groups[g])return true;p=p.parent}return false})[0];
-  var nk='p'+(PN++);PART[nk]={n:nm,d:NMD[nm]||'',l:L,z:k};m.userData.key=nk;});
-pick.forEach(function(m){m.updateMatrixWorld(true);});
-/* region and tags per part */
-var AREAS=[['head','Head and neck'],['chest','Chest and upper back'],['belly','Belly and lower back'],['arms','Shoulders, arms and hands'],['legs','Hips, legs and feet'],['feet','Feet']];
-var ALLR={'Spinal cord':1,'Aorta':1,'Inferior vena cava':1,'Sympathetic chain':1,'Vagus nerve':1,'Solar plexus (celiac ganglion)':0};
-function regionOf(x,h,l){x=Math.abs(x);if(h>=.865)return 'head';if(h<.09)return 'feet';if(x>.125&&h>.47)return 'arms';if(h<.46)return 'legs';if(h<.53)return (l==='bones'||l==='muscles')?'legs':'belly';if(h>=.665)return "chest";return "belly";}
-function famName(n){var m;if(m=n.match(/^[CTL]\d+ – (cervical|thoracic|lumbar) vertebra/))return 'Vertebrae ('+m[1]+')';if(/^Rib \d+/.test(n))return 'Ribs';if(/^Costal cartilage/.test(n))return 'Rib cartilage';if(/phalanx/.test(n))return /toe/i.test(n)?'Toe bones':'Finger bones';if(/metacarpal/.test(n))return 'Palm bones';if(/^Carpal/.test(n))return 'Wrist bones';if(/^Metatarsal/.test(n))return 'Foot arch bones';if(/(spinous|transverse) process/.test(n))return null;return n;}
-Object.keys(PART).forEach(function(k){var p=PART[k];p.m=pick.filter(function(m){return m.userData.key===k})[0];if(!p.m)return;var g=p.m.geometry;g.computeBoundingSphere();var c=g.boundingSphere.center.clone().applyMatrix4(p.m.matrixWorld);p.x=c.x/U;p.h=c.y/U+.5;p.cy=c.y;
-  p.r=ALLR[p.n]?'all':regionOf(p.x,p.h,p.l);p.f=famName(p.n);
-  var t=[],n=p.n;if(p.r==='head'||/Skull|Face|Mandible|Brain|Pituitary|Masseter/.test(n))t.push('head');if(p.r==='chest'||p.r==='all')t.push('chest');if(p.r==='belly'||p.r==='all'||/Stomach|intestine|Liver|Pancreas|Gallbladder|Spleen|Kidney|Rectus abdominis|oblique|Solar/.test(n))t.push('stomach');
-  if(/Thyroid|Trachea|Esophagus|Sternocleido|Jugular|Carotid|Vagus|Mandible|Masseter/.test(n))t.push('throat');if(p.r==='arms')t.push('arm');if(p.r==='arms'&&p.h<.58)t.push('hand');if(p.r==='legs'||p.r==='feet')t.push('leg');p.t=t;});
-/* general facts */
-var FACT=[[/Vertebra|vertebra|Sacrum|Coccyx/,'The spine has 33 bones in a child and fewer when some fuse. It is both a stack of building blocks and a tube that guards the spinal cord.'],
- [/^Rib|cartilage|Sternum|Manubrium|Xiphoid/,'The rib cage is built to move. It widens a little with every breath, so it is a working part of breathing and not only a shield.'],
- [/carpal|Carpal|metacarpal|Finger|Thumb|Index|Middle|Ring|Little/,'Each hand has 27 bones. That is what lets it do both fine work, like writing, and strong work, like gripping.'],
- [/Talus|Calcaneus|Navicular|Cuboid|cuneiform|Metatarsal|Toe|toe/,'Each foot has 26 bones. The two feet together hold about a quarter of all the bones in the body.'],
- [/Femur|Tibia|Fibula|Patella|femur|Femoral/,'The bones of the leg carry your whole weight with every step, and they grow stronger when they are used.'],
- [/Skull|Face|Mandible/,'The skull is made of many bones joined together. Only the lower jaw moves.'],
- [/Humerus|Radius|Ulna|Clavicle|Scapula|Elbow/,'The arm hangs from the shoulder blade, not from the ribs. That is why the shoulder can move in almost every direction.'],
- [/Ilium|Ischium|Pubic|Acetabulum/,'The pelvis carries the weight of the upper body to the legs and shields the organs below the belly.']];
-var FACTL={bones:'Bones are alive. They are rebuilt all through life, and they get stronger when they carry a load.',muscles:'A muscle can only pull, never push. That is why muscles work in pairs: one pulls one way, its partner pulls back.',nerves:'Nerves are cables of long cells. They carry signals both ways: feelings and movement in the body, orders back out.',vessels:'Arteries carry blood away from the heart, and veins bring it back. Every part of you is within reach of a vessel.',organs:'Organs are working parts with one main job each, and they talk to each other all the time through nerves and chemical signals.',glands:'Glands make hormones, which are chemical messages sent through the blood.'};
-/* connections: plain text, then either a page or an action. Only things the map’s pages actually say, or common anatomy. */
-var C={
- mov:['Walking, strength training and anything that raises your pulse lifted mood in a large review. The kind mattered less than finding one you will keep doing.','Movement','need/movement.html'],
- core:['Strength training worked about as well as walking or yoga for mood, and fewer people dropped out of it.','Movement','need/movement.html'],
- sit:['Sitting a lot goes with poorer health, but only among the least active. The most active people showed no extra risk.','Movement','need/movement.html'],
- out:['Exercise outdoors beat doing nothing by a large amount, though not exercise indoors. People living near more green space tend to have better mood.','A safe place','need/safe-place.html'],
- neck:['A tight neck, shoulders or jaw often come with being on edge. Relaxation training, which lets the body loosen step by step, eased anxiety by a medium amount.','Relaxation','mindbody/relaxation.html'],
- br:['Slow breathing settles the heartbeat. Breathing guided by a heart-rate sensor lowered stress and anxiety by a large amount in 24 studies.','Breathing','mindbody/breathing.html'],
- touch:['Hands are how we touch. Wanted touch from another person helped a little with pain, anxiety and low mood.','Touch','need/touch.html'],
- skin:['Touch only counts when it is wanted, and it helped more when it came from a person than from an object.','Touch','need/touch.html'],
- light:['Daylight, especially in the morning, helps set your body clock. Regular days keep the clock steady.','Rhythm and light','need/rhythm-light.html'],
- gut:['The gut and the brain talk to each other. For mood the evidence is still early: so far a cautious maybe.','Gut and mind','mindbody/gut.html'],
- food:['People who eat a lot of ultra-processed food tend to feel worse, though this shows a link, not a cause.','Food','need/food.html'],
- stress:['Short stress prepares the body. Stress that never ends gradually wears the defences down.','Stress','mindbody/stress.html'],
- horm:['Cortisol is a little higher in depression on average. Two famous stories, oxytocin as the love hormone and serotonin as the happiness chemical, hold up much less well.','Hormones','mindbody/hormones.html'],
- heart:['The beat-to-beat rhythm of the heart carries a message about how settled the body is.','Heart rhythm and calm','mindbody/vagus.html'],
- inf:['In some people with depression the body’s alarm of inflammation stays a little raised. It is one possible route between body and mind.','Inflammation','mindbody/inflammation.html'],
- reg:['What you do with a feeling matters about as much as the feeling itself.','How you handle feelings','mindbody/regulation.html'],
- sleep:['When people were helped to sleep better, mood, anxiety and stress improved. This is one of the best-supported links on the map.','Sleep','need/sleep.html'],
- calm:['A calm body tells the brain it is safe. Slow breathing is the easiest way to send that message.','Breathing','mindbody/breathing.html'],
- anger:{a:'feel',f:'anger',x:'People colour the hands and arms as more active when they are angry.'},
- sad:{a:'feel',f:'sad',x:'People colour the arms and hands as less active when they are sad.'}
-};
-/* which connections go with which part (regex on the name, first matching rule's list is used, plus layer fallback) */
-var RULES=[
- [/Olfactory|Optic|Eye-movement|Trigeminal|Facial nerve|Hearing and balance|Throat and tongue|Accessory nerve|^Eye$/,['calm','reg']],
- [/Musculocutaneous|Axillary|Digital nerves of the hand/,['touch','mov']],
- [/Obturator|Lateral femoral|Gluteal nerves|Pudendal|Plantar|Sural|Deep fibular/,['mov','calm']],
- [/Quadriceps|Rectus femoris|Vastus|Hamstring|Biceps femoris|Semi|Gluteus|Sartorius|Adductor|Gracilis|Tensor|Gastrocnemius|Soleus|Tibialis|Peroneus|Extensor digitorum longus|Achilles|Intrinsic foot/,['mov','out','sleep'].slice(0,2)],
- [/Iliopsoas/,['sit','mov']],
- [/Femur|Femoral|Tibia|Fibula|Patella|malleolus|Talus|Calcaneus|Navicular|Cuboid|cuneiform|Metatarsal|Toe|Foot arch/,['mov','out']],
- [/Sciatic|Tibial|fibular|Femoral and saphenous|Digital nerves of the foot|Lumbosacral/,['mov','calm']],
- [/Femoral artery|Popliteal|Leg veins|saphenous vein|Small saphenous/,['mov','heart']],
- [/Trapezius|Sternocleido|Splenius|Masseter|Rhomboid|Temporalis|Mandible/,['neck','calm']],
- [/Pectoralis|Serratus|Intercostal|^Rib|Rib cartilage|Costal|Sternum|Manubrium|Xiphoid|Phrenic/,['br','calm']],
- [/Rectus abdominis|oblique|Latissimus|Erector|Gluteus medius/,['core','mov']],
- [/Deltoid|Biceps brachii|Triceps|Brachioradialis|Forearm|Humerus|Radius|Ulna|Elbow|Clavicle|Scapula|Brachial/,['touch','mov']],
- [/Thenar|Hypothenar|Interosseous|Carpal|Wrist|Palm|Finger|Thumb|Digital nerves of the hand|Median|Ulnar|Radial nerve|Radial artery|Subclavian|Veins of the arm/,['touch','mov']],
- [/Vertebra|Sacrum|Coccyx|Spinal cord/,['calm','sleep']],
- [/Sympathetic chain/,['stress','calm']],
- [/Vagus/,['calm','heart']],
- [/Solar plexus/,['gut','stress']],
- [/Skull|Face bones/,['reg','sleep']],
- [/Brain|Cerebell/,['reg','sleep']],
- [/Pituitary|Thyroid/,['horm','light']],
- [/Adrenal|Kidney/,['stress','horm']],
- [/Spleen/,['stress','inf']],
- [/Stomach|intestine|Liver|Pancreas|Gallbladder|Esophagus|Rectum/,['gut','food']],
- [/Bladder|Ilium|Ischium|Pubic|Acetabulum/,['mov','calm']],
- [/Aorta|Inferior vena|Superior vena|Carotid|Jugular/,['heart','calm']],
- [/Heart/,['heart','br']],[/Lungs|Diaphragm/,['br','calm']]
-];
-var FALL={bones:['mov'],muscles:['neck','mov'],nerves:['calm'],vessels:['heart'],organs:['gut'],glands:['horm']};
-function connsFor(p){var li=null;RULES.some(function(r){if(r[0].test(p.n)){li=r[1];return true}});li=(li||FALL[p.l]||[]).slice();
-  if(p.t.indexOf('hand')>-1||p.t.indexOf('arm')>-1){if(li.indexOf('anger')<0)li.push('anger');if(li.indexOf('sad')<0)li.push('sad');}
-  return li.slice(0,4).map(function(k){return C[k]});}
-function factFor(p){var f=null;FACT.some(function(r){if(r[0].test(p.n)){f=r[1];return true}});return f||FACTL[p.l];}
-var FREG={anger:['head','chest','hand','arm'],fear:['chest'],anx:['chest','throat','stomach'],sad:['arm','hand','leg'],joy:['*'],love:['*'],disgust:['stomach','throat'],shame:['stomach','throat'],jeal:['stomach']};
-var RGW={head:'head',chest:'chest',stomach:'stomach',throat:'throat',arm:'arms',hand:'hands',leg:'legs'};
-/* layer introductions (shown when you switch a layer on) */
-var LINTRO={skin:['The outside','Skin is the body’s largest organ. It is where touch and daylight reach you, and it is drawn here as a glass shell so you can see inside.',['skin','light']],
- bones:['Bones: the frame','The skeleton holds you up, protects soft organs and gives muscles something to pull on.',['mov','out']],
- muscles:['Muscles: the movers','Muscles turn signals from the nerves into movement. They also hold posture and tense up when you are on edge.',['neck','mov']],
- nerves:['Nerves: the wiring','The brain and spinal cord send orders out and take feelings in through nerves. The vagus nerve links brain, heart and gut.',['calm','stress']],
- vessels:['Blood vessels: the supply lines','Arteries (red) carry blood out from the heart and veins (blue) bring it back, with oxygen, food and hormones on the way.',['heart','mov']],
- organs:['Organs: the working parts','Each organ has one main job, from breathing to digesting. They share signals with the brain all the time.',['gut','br']],
- glands:['Glands: the chemical messengers','Glands release hormones into the blood. They help set your energy, your stress response and your body clock.',['horm','stress']]};
-
-/* ---------- pulses on the vagus nerve ---------- */
-var pulseTex=(function(){var c=document.createElement('canvas');c.width=c.height=32;var x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,246,200,1)');g.addColorStop(.4,'rgba(245,190,70,.7)');g.addColorStop(1,'rgba(245,190,70,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c);})();
-var pulses=[];vagusPaths.forEach(function(cur,ci){for(var i=0;i<4;i++){var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:pulseTex,transparent:true,depthWrite:false,depthTest:false}));sp.scale.set(.05,.05,1);sp.renderOrder=20;root.add(sp);pulses.push({s:sp,c:cur,o:i/4+ci*.12});}});
-/* ground glow disc and floor ring */
-(function(){var c=document.createElement('canvas');c.width=c.height=256;var x=c.getContext('2d'),g=x.createRadialGradient(128,128,10,128,128,128);g.addColorStop(0,'rgba(226,205,150,.65)');g.addColorStop(1,'rgba(226,205,150,0)');x.fillStyle=g;x.fillRect(0,0,256,256);
-  var m=new THREE.Mesh(new THREE.CircleGeometry(1.5,48),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=-U/2-.005;root.add(m);
-  var ring=new THREE.Mesh(new THREE.RingGeometry(.96,.97,96),new THREE.MeshBasicMaterial({color:0x8A6420,transparent:true,opacity:.35,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=-U/2;root.add(ring);})();
-/* ---------- layers ---------- */
-var LAY={skin:true,organs:true,nerves:true,glands:true,muscles:false,bones:false,vessels:false};
-function applyLayers(){groups.organs.visible=LAY.organs;groups.nerves.visible=LAY.nerves;groups.glands.visible=LAY.glands;groups.muscles.visible=LAY.muscles;groups.bones.visible=LAY.bones;groups.vessels.visible=LAY.vessels;skin.visible=LAY.skin;edge.visible=LAY.skin;pulses.forEach(function(p){p.s.visible=LAY.nerves;});
-  document.querySelectorAll('.lchip').forEach(function(c){c.setAttribute('aria-pressed',LAY[c.dataset.l]?'true':'false')});}
-document.querySelectorAll('.lchip').forEach(function(c){c.onclick=function(){var l=c.dataset.l;LAY[l]=!LAY[l];applyLayers();showLayerIntro(l);renderBrowse();};});
-applyLayers();
-/* ---------- feelings (only what published maps report) ---------- */
-var TH=[0,.85,.03,.07,1],CH=[0,.72,.04,.18,1],ST=[0,.57,.04,.16,1];
-var FEEL={
- anger:{t:'Anger',txt:'People coloured the head, the chest and especially the arms and hands as more active.',conf:'clear',blobs:[[0,.93,.0,.1,1],CH,[-.225,.49,.01,.09,1],[.225,.49,.01,.09,1],[-.19,.6,0,.1,.7],[.19,.6,0,.1,.7]],links:[['Settle the body: breathing','mindbody/breathing.html'],['Let go of tension','mindbody/relaxation.html']]},
- fear:{t:'Fear',txt:'Felt mainly in the chest. The pattern is very close to the one for sadness.',conf:'clear',blobs:[CH,[0,.78,.03,.12,.6]],links:[['Settle the body: breathing','mindbody/breathing.html'],['The vagus nerve','mindbody/vagus.html']]},
- anx:{t:'Anxiety',txt:'Seen as a long-lasting form of fear. In the large cross-country study, women reported more activation in the stomach and throat.',conf:'medium',blobs:[CH,TH,ST],links:[['Settle the body: breathing','mindbody/breathing.html'],['Stress and the body','mindbody/stress.html'],['The gut','mindbody/gut.html']]},
- sad:{t:'Sadness',txt:'Felt as less activity in the arms and hands. Women reported more in the throat and heart area.',conf:'clear',blobs:[[-.2,.62,0,.2,-1],[.2,.62,0,.2,-1],[-.07,.3,0,.28,-1],[.07,.3,0,.28,-1],[-.2,.5,0,.1,-1],[.2,.5,0,.1,-1]],links:[['Movement and the body','need/movement.html'],['Touch and closeness','need/touch.html']]},
- joy:{t:'Happiness',txt:'The only emotion felt as more active across the whole body, arms and hands included.',conf:'clear',blobs:[[0,.93,0,.3,.9],[0,.7,.03,.5,.9],[0,.4,0,.5,.9],[0,.15,0,.4,.8],[-.2,.6,0,.3,.8],[.2,.6,0,.3,.8]],links:[['What the body needs','needs-body.html']]},
- love:{t:'Love',txt:'Felt as warm, pleasant sensations. The authors say the pattern is less sharply drawn than for basic emotions. Men reported a stronger feeling in the genital area.',conf:'weak',blobs:[[0,.93,0,.3,.7],[0,.72,.04,.45,.85],[0,.45,.03,.45,.8],[0,.15,0,.4,.6]],links:[['Touch and closeness','need/touch.html'],['Intimacy','need/intimacy.html']]},
- disgust:{t:'Disgust',txt:'Felt mainly in the digestive system and the throat.',conf:'clear',blobs:[ST,[0,.64,.04,.12,1],TH],links:[['The gut','mindbody/gut.html']]},
- shame:{t:'Shame',txt:'A weaker pattern than the basic emotions. Women reported more activation in the stomach and throat.',conf:'weak',blobs:[ST,TH,[0,.93,0,.1,.6]],links:[['Belonging','need/belonging.html'],['Calm the body first','mindbody/regulation.html']]},
- jeal:{t:'Jealousy',txt:'A weaker pattern than the basic emotions. Women reported more activation in the stomach.',conf:'weak',blobs:[ST,[0,.66,.04,.12,.7]],links:[['Security and stability','need/stability.html'],['Belonging','need/belonging.html']]}
-};
-var CONF={clear:'Clear pattern in the studies.',medium:'Reported, but overlaps with fear.',weak:'Weaker, less distinct pattern. Read it as a rough guide.'};
-var feelSel=null,mixT=0;
-function setFeel(k){
-  if(feelSel==='check'&&k){ckSel={};document.querySelectorAll('.cchip').forEach(function(c){c.setAttribute('aria-pressed','false')});var cb=document.getElementById('checkbox');if(cb)cb.hidden=true;feelSel=null;}
-  feelSel=(k&&feelSel!==k)?k:null;
-  var f=feelSel?FEEL[feelSel]:null;
-  for(var i=0;i<10;i++){var b=f&&f.blobs[i];if(b){var p=B(b[0],b[1],b[2]);heat.u.uBlob.value[i].set(p.x,p.y,p.z,b[3]*U);heat.u.uSign.value[i]=b[4];}else{heat.u.uSign.value[i]=0;}}
-  document.querySelectorAll('.fchip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.f===feelSel?'true':'false')});
-  var box=document.getElementById('feelbox');if(box){box.hidden=!f;if(f){box.innerHTML='<b>'+f.t+'</b>'+f.txt+' <span>'+CONF[f.conf]+' These are averages from people colouring a body outline, not a scan of the inside of the body. Women and men differ a little on average; individuals differ more.</span><span class="fl">'+f.links.map(function(l){return '<a href="'+l[1]+'">'+l[0]+' →</a>'}).join('')+'</span>';}}
-  if(f){LAY.skin=true;applyLayers();}
-}
-document.querySelectorAll('.fchip').forEach(function(c){c.onclick=function(){setFeel(c.dataset.f)};});
-
-/* ---------- body check-in: tap where you feel it, see which emotions people link with that pattern ---------- */
-var RG={
- throat:{t:'Throat',b:[TH],ev:'t'},chest:{t:'Chest',b:[CH],ev:'c'},stomach:{t:'Stomach',b:[ST],ev:'s'},
- arms:{t:'Arms and hands more active',b:[[-.225,.49,.01,.1,1],[.225,.49,.01,.1,1],[-.19,.6,0,.11,.8],[.19,.6,0,.11,.8]],ev:'a'},
- heavy:{t:'Arms and legs feel low or heavy',b:[[-.2,.6,0,.2,-1],[.2,.6,0,.2,-1],[-.07,.3,0,.28,-1],[.07,.3,0,.28,-1]],ev:'h'},
- whole:{t:'Warm or lively all over',b:[[0,.93,0,.3,.9],[0,.7,.03,.5,.9],[0,.4,0,.5,.9],[0,.15,0,.4,.8]],ev:'w'}
-};
-/* which regions each emotion is reported for (from the published text only) */
-var PAT={anger:'ca',fear:'c',anx:'cts',sad:'h',joy:'wa',love:'w',disgust:'st',shame:'st',jeal:'s'};
-var ckSel={};
-function showBlobs(list){for(var i=0;i<10;i++){var b=list&&list[i];if(b){var p=B(b[0],b[1],b[2]);heat.u.uBlob.value[i].set(p.x,p.y,p.z,b[3]*U);heat.u.uSign.value[i]=b[4];}else{heat.u.uSign.value[i]=0;}}}
-function runCheck(){
-  var keys=Object.keys(ckSel).filter(function(k){return ckSel[k]}),box=document.getElementById('checkbox');
-  document.querySelectorAll('.cchip').forEach(function(c){c.setAttribute('aria-pressed',ckSel[c.dataset.r]?'true':'false')});
-  feelSel=null;document.querySelectorAll('.fchip').forEach(function(c){c.setAttribute('aria-pressed','false')});document.getElementById('feelbox').hidden=true;
-  if(!keys.length){showBlobs(null);feelSel=null;box.hidden=true;return;}
-  var bl=[];keys.forEach(function(k){RG[k].b.forEach(function(x){if(bl.length<10)bl.push(x)})});showBlobs(bl);LAY.skin=true;applyLayers();feelSel='check';
-  var codes=keys.map(function(k){return RG[k].ev}).join('');
-  var rank=Object.keys(PAT).map(function(e){var p=PAT[e],hit=0,i;for(i=0;i<codes.length;i++)if(p.indexOf(codes[i])>-1)hit++;var miss=0;for(i=0;i<p.length;i++)if(codes.indexOf(p[i])<0)miss++;return {e:e,sc:hit/codes.length-.25*miss/p.length,hit:hit}}).filter(function(r){return r.hit>0}).sort(function(a,b){return b.sc-a.sc}).slice(0,3);
-  var h='<b>Emotions people often link with this pattern</b>';
-  if(!rank.length){h+='<p>Nothing in the published maps matches this combination. That is normal: bodies vary, and one pattern can mean many things.</p>';}
-  else h+='<ul>'+rank.map(function(r){var f=FEEL[r.e];return '<li><button type="button" class="pick" data-f="'+r.e+'"><strong>'+f.t+'</strong></button> <small>'+CONF[f.conf]+'</small></li>';}).join('')+'</ul>';
-  h+='<p class="cav">This is a way to put words to a feeling, not a diagnosis. Many emotions share the same body pattern, so treat the list as questions to ask yourself: <em>"Is this maybe fear? Is something here shame?"</em></p>';
-  var go=[];if(codes.indexOf('c')>-1||codes.indexOf('t')>-1)go.push(['Slow breathing','mindbody/breathing.html']);if(codes.indexOf('s')>-1)go.push(['The gut','mindbody/gut.html']);if(codes.indexOf('a')>-1||codes.indexOf('h')>-1)go.push(['Let go of tension','mindbody/relaxation.html']);
-  if(go.length)h+='<p class="fl">Try next: '+go.map(function(l){return '<a href="'+l[1]+'">'+l[0]+' →</a>'}).join('')+'</p>';
-  box.innerHTML=h;box.hidden=false;
-  box.querySelectorAll('.pick').forEach(function(b){b.onclick=function(){ckSel={};runCheck();setFeel(b.dataset.f);};});
-}
-document.querySelectorAll('.cchip').forEach(function(c){c.onclick=function(){var r=c.dataset.r;if(r==='heavy')ckSel.arms=false;if(r==='arms')ckSel.heavy=false;ckSel[r]=!ckSel[r];runCheck();};});
-
-/* ---------- view presets, region zoom, see-through ---------- */
-var xray=false;
-function setXray(on){xray=on;MUSMATS.forEach(function(m){m.opacity=on?.3:.92;m.depthWrite=!on;});var b=document.getElementById('xray');if(b)b.setAttribute('aria-pressed',on?'true':'false');}
-var PRE={feel:{skin:1,organs:1,glands:1},skel:{skin:0,bones:1},musc:{skin:0,muscles:1},nerv:{skin:0,nerves:1,bones:1},org:{skin:1,organs:1,glands:1},circ:{skin:0,vessels:1,organs:1},all:{skin:1,bones:1,nerves:1,vessels:1,organs:1,glands:1}};
-document.querySelectorAll('.pchip').forEach(function(c){c.onclick=function(){var p=PRE[c.dataset.p];Object.keys(LAY).forEach(function(k){LAY[k]=!!p[k];});feelSel=null;showBlobs(null);applyLayers();setXray(c.dataset.p==='all'||c.dataset.p==='nerv'||c.dataset.p==='circ');var fs=document.getElementById('feelsec');if(fs)fs.hidden=c.dataset.p!=='feel';var sk=document.querySelector('.lchip[data-l=skin]');var lb=document.getElementById('layerbox');if(lb)lb.hidden=true;renderBrowse();document.querySelectorAll('.pchip').forEach(function(d){d.setAttribute('aria-pressed',d===c?'true':'false')});select(null);};});
-var xb=document.getElementById('xray');if(xb)xb.onclick=function(){setXray(!xray)};
-var RGN={whole:[0,4.3],head:[.9,2.0],chest:[.74,2.7],belly:[.58,2.8],arms:[.62,3.4],legs:[.28,3.5],feet:[.05,2.1]};
-document.querySelectorAll('.rchip').forEach(function(c){c.onclick=function(){var k=c.dataset.r,r=RGN[k];cur=null;panel.hidden=true;setHi(null);curArea=k;fly({y:k==='whole'?0:(r[0]-.5)*U,d:k==='whole'?homeD():r[1],ph:1.5});document.querySelectorAll('.rchip').forEach(function(d){d.setAttribute('aria-pressed',d===c?'true':'false')});renderBrowse();};});
-/* ---------- camera: orbit, pinch, wheel ---------- */
-var cam=window.__cam={th:.35,ph:1.48,d:4.3,y:0},HOME={th:.35,ph:1.48,d:4.3,y:0};
-function homeD(){var a=stage.clientWidth/stage.clientHeight;return a<.8?6.2:4.3}
-function applyCam(){var s=Math.sin(cam.ph);camera.position.set(cam.d*s*Math.sin(cam.th),cam.y+cam.d*Math.cos(cam.ph),cam.d*s*Math.cos(cam.th));camera.lookAt(0,cam.y,0);}
-function fly(o){if(reduce||!window.gsap){Object.assign(cam,o);return;}gsap.to(cam,Object.assign({duration:1.3,ease:'power3.inOut',overwrite:true},o));}
-function size(){var W=stage.clientWidth,H=stage.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();}
-addEventListener('resize',function(){size();if(!cur)cam.d=homeD();});
-var fr=0,lpx=0,lpy=0,tip=document.getElementById('tip'),ptrs={},lastX=0,lastY=0,pinchD=0,moved=0,lastInt=0,hov=null,cur=null;
-cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptrs[e.pointerId]=[e.clientX,e.clientY];lastX=e.clientX;lastY=e.clientY;moved=0;cv.classList.add('drag');});
-cv.addEventListener('pointermove',function(e){
-  var r=cv.getBoundingClientRect();pm.x=((e.clientX-r.left)/r.width)*2-1;pm.y=-((e.clientY-r.top)/r.height)*2+1;lpx=e.clientX-r.left;lpy=e.clientY-r.top;
-  if(!ptrs[e.pointerId])return;ptrs[e.pointerId]=[e.clientX,e.clientY];var ids=Object.keys(ptrs);
-  if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinchD)cam.d=Math.min(9,Math.max(1.6,cam.d*pinchD/d));pinchD=d;moved=9;return;}
-  var dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
-  cam.th-=dx*.006;cam.ph=Math.min(2.4,Math.max(.7,cam.ph-dy*.005));lastInt=performance.now();});
-function up(e){var was=moved<6&&Object.keys(ptrs).length===1;delete ptrs[e.pointerId];pinchD=0;cv.classList.remove('drag');
-  if(was){var r=cv.getBoundingClientRect();pm.x=((e.clientX-r.left)/r.width)*2-1;pm.y=-((e.clientY-r.top)/r.height)*2+1;var h=pickAt();if(h)select(h);}}
-cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',function(e){delete ptrs[e.pointerId];pinchD=0;cv.classList.remove('drag');});
-cv.addEventListener('wheel',function(e){e.preventDefault();cam.d=Math.min(9,Math.max(1.6,cam.d*Math.exp(e.deltaY*.0012)));lastInt=performance.now();},{passive:false});
-/* ---------- picking and panel ---------- */
-var ray=new THREE.Raycaster(),pm=new THREE.Vector2(9,9);
-function pickAt(){ray.setFromCamera(pm,camera);var vis=pick.filter(function(m){var p=m.parent,ok=true;while(p){if(p.visible===false)ok=false;p=p.parent;}return ok;});var hit=ray.intersectObjects(vis,false)[0];return hit?hit.object.userData.key:null;}
-var panel=document.getElementById('panel');
-/* ---------- panel for a part: what it is, good to know, how it connects ---------- */
-function connHTML(list){return '<ul class="cn">'+list.map(function(c){if(c.a==='feel')return '<li>'+esc(c.x)+' <button type="button" class="lk" data-f="'+c.f+'">See it on the body →</button></li>';return '<li>'+esc(c[0])+' <a href="'+c[2]+'">'+esc(c[1])+' →</a></li>';}).join('')+'</ul>';}
-function dynLines(p){var out=[];
-  if(feelSel&&feelSel!=='check'&&FEEL[feelSel]){var fr=FREG[feelSel]||[];if(fr[0]==='*')out.push('With <b>'+esc(FEEL[feelSel].t)+'</b> selected: people report it across the whole body, including here.');else{var hit=fr.filter(function(t){return p.t.indexOf(t)>-1}).map(function(t){return RGW[t]});if(hit.length)out.push('With <b>'+esc(FEEL[feelSel].t)+'</b> selected: people report it in the '+esc(hit.join(' and '))+', which is where this part sits.');}}
-  var ck=Object.keys(ckSel).filter(function(k){return ckSel[k]});
-  if(ck.length){var M2={throat:['throat'],chest:['chest'],stomach:['stomach'],arms:['arm','hand'],heavy:['arm','leg'],whole:['*']};var h2=ck.filter(function(k){return M2[k][0]==='*'||M2[k].some(function(t){return p.t.indexOf(t)>-1})}).map(function(k){return RG[k].t.toLowerCase()});
-    if(h2.length)out.push('You said you feel something here: <b>'+esc(h2.join(', '))+'</b>. This part is in that area.');}
-  return out;}
-function showPart(k){var p=PART[k];if(!p)return false;var z=p.z?ZONES[p.z]:null;var area=(AREAS.filter(function(a){return a[0]===p.r})[0]||[0,''])[1];
-  var f=factFor(p),dyn=dynLines(p),cs=connsFor(p);
-  panel.hidden=false;panel.innerHTML='<div class="k"><i class="kd" data-l="'+p.l+'"></i>'+esc(LAYN[p.l])+(area?' · '+esc(area):'')+'</div><h2>'+esc(p.n)+'</h2><p>'+esc(p.d)+'</p>'+
-   (dyn.length?'<div class="dyn">'+dyn.map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>':'')+
-   (f?'<div class="gk">Good to know</div><p class="gn">'+esc(f)+'</p>':'')+
-   (cs.length?'<div class="gk">How it connects</div>'+connHTML(cs):'')+
-   '<div class="act">'+(z?'<a class="go" href="'+z.h+'">Open the page →</a> ':'')+'<button type="button" class="back" id="back">Back to the whole body</button></div>';
-  document.getElementById('back').onclick=function(){select(null)};
-  panel.querySelectorAll('.lk').forEach(function(b){b.onclick=function(){setFeel(b.dataset.f);showPart(k);};});
-  return true;}
-function select(k){
-  cur=k;var pt=PART[k];
-  if(pt){showPart(k);setHi(null);var z=pt.z?ZONES[pt.z]:null;fly(z?{d:z.zoom||3.2,y:(z.y-.5)*U,ph:1.5}:{d:2.4,y:pt.cy});return;}
-  var z=ZONES[k];
-  if(!z){panel.hidden=true;fly({th:HOME.th,ph:HOME.ph,d:homeD(),y:0});setHi(null);return;}
-  panel.hidden=false;panel.innerHTML='<div class="k">'+esc(z.kind)+'</div><h2>'+esc(z.t)+'</h2><p>'+esc(z.d)+'</p><div class="act"><a class="go" href="'+z.h+'">Open this page →</a> <button type="button" class="back" id="back">Back to the whole body</button></div>';
-  document.getElementById('back').onclick=function(){select(null)};
-  setHi(k);fly({d:z.zoom||3.2,y:(z.y-.5)*U,ph:1.5});
-  document.querySelectorAll('.zchip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.z===k?'true':'false')});
-}
-
-/* ---------- search any part ---------- */
-(function(){var q=document.getElementById('q'),res=document.getElementById('qres');if(!q||!res)return;
- var IDX=Object.keys(PART).map(function(k){return {k:k,n:PART[k].n,l:PART[k].l}});
- var seen={};IDX=IDX.filter(function(o){var id=o.n+'|'+o.l;if(seen[id])return false;seen[id]=1;return true;});
- function go(o){LAY[o.l]=true;if(o.l==='bones'||o.l==='muscles'||o.l==='nerves'||o.l==='vessels'){}applyLayers();q.value='';res.innerHTML='';res.hidden=true;select(o.k);}
- function run(){var v=q.value.trim().toLowerCase();if(v.length<2){res.hidden=true;res.innerHTML='';return;}
-  var m=IDX.filter(function(o){return o.n.toLowerCase().indexOf(v)>-1}).sort(function(a,b){return a.n.toLowerCase().indexOf(v)-b.n.toLowerCase().indexOf(v)||a.n.length-b.n.length}).slice(0,8);
-  res.hidden=false;if(!m.length){res.innerHTML='<div class="none">No part with that name. Try “femur”, “biceps” or “sciatic”.</div>';return;}
-  res.innerHTML='';m.forEach(function(o){var b=document.createElement('button');b.type='button';b.innerHTML='<i class="kd" data-l="'+o.l+'"></i>'+esc(o.n)+'<small>'+esc(LAYN[o.l])+'</small>';b.onclick=function(){go(o)};res.appendChild(b);});}
- q.addEventListener('input',run);q.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=res.querySelector('button');if(f)f.click();}else if(e.key==='Escape'){q.value='';run();}});})();
-/* ---------- layer introduction and browse-by-area ---------- */
-var curArea=null,LORD=['bones','muscles','nerves','vessels','organs','glands'];
-function showLayerIntro(l){var b=document.getElementById('layerbox');if(!b)return;var I=LINTRO[l];if(!I||!LAY[l]){b.hidden=true;return;}b.hidden=false;b.innerHTML='<div class="k"><i class="kd" data-l="'+l+'"></i>'+esc(I[0])+'</div><p>'+esc(I[1])+'</p>'+connHTML(I[2].map(function(x){return C[x]}));}
-function renderBrowse(){var b=document.getElementById('browse');if(!b)return;var act=LORD.filter(function(l){return LAY[l]});
-  if(!act.length){b.innerHTML='<p class="bh">Switch on a layer above, then choose an area to see what you can explore there.</p>';return;}
-  if(!curArea||curArea==='whole'){b.innerHTML='<p class="bh">Choose an area above to list its parts. Or just turn the body and tap anything.</p>';return;}
-  var html='',any=false;act.forEach(function(l){var seen={},items=[];Object.keys(PART).forEach(function(k){var p=PART[k];if(p.l!==l||!p.f||!p.m)return;var inA=(p.r==='all')?(curArea==='head'||curArea==='chest'||curArea==='belly'):(curArea==='legs'?(p.r==='legs'||p.r==='feet'):p.r===curArea);if(!inA)return;if(seen[p.f])return;seen[p.f]=1;items.push([k,p]);});
-    items.sort(function(a,b){return b[1].h-a[1].h});if(!items.length)return;any=true;
-    html+='<div class="bg"><div class="bt"><i class="kd" data-l="'+l+'"></i>'+esc(LAYN[l])+(l==='vessels'?'s':l==='glands'||l==='bones'||l==='muscles'||l==='nerves'||l==='organs'?'s':'')+'</div><div class="bl">'+items.map(function(it){return '<button type="button" class="bi" data-k="'+it[0]+'">'+esc(it[1].f)+'</button>'}).join('')+'</div></div>';});
-  b.innerHTML=any?html:'<p class="bh">Nothing from the layers you have switched on sits in this area. Try another layer.</p>';
-  b.querySelectorAll('.bi').forEach(function(x){x.onclick=function(){select(x.dataset.k)};});}
-
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function setHi(k){document.querySelectorAll('.zchip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.z===k?'true':'false')});}
-document.querySelectorAll('.zchip').forEach(function(c){c.onclick=function(){select(cur===c.dataset.z?null:c.dataset.z)};});
-document.getElementById('whole').onclick=function(){select(null)};
-/* highlight picked zone */
-function pulseHi(t){pick.forEach(function(m){var k=m.userData.key,on=(cur&&cur===k),hv=(hov===k);var em=m.material&&m.material.emissive;if(em){var be=m.userData.em;em.setRGB(Math.max(be?be.r:0,on?.35:hv?.2:0),Math.max(be?be.g:0,on?.25:hv?.14:0),Math.max(be?be.b:0,on?.05:hv?.02:0));}});}
-/* ---------- loop ---------- */
-var onscreen=true;if('IntersectionObserver' in window)new IntersectionObserver(function(es){onscreen=es[0].isIntersecting}).observe(stage);
-var t0=performance.now();
-function frame(now){
-  if(!onscreen){requestAnimationFrame(frame);return;}
-  var t=Math.max(0,(now-t0)*.001);tAll=t;heat.u.uT.value=t;
-  if(!reduce&&!cur&&!Object.keys(ptrs).length&&now-lastInt>3500&&!window.__still)cam.th+=.0022;
-  applyCam();
-  key.position.set(3,4,5);
-  mixT+=(((feelSel)?1:0)-mixT)*.08;heat.u.uMix.value=mixT;heat.u.uOp.value=.28-.08*mixT;
-  edge.material.opacity=.24*(1-mixT);
-  /* heartbeat (about 66 per minute) and slow breathing (about 6 per minute), purely illustrative */
-  var hb=Math.pow(Math.max(0,Math.sin(t*Math.PI*2*1.1)),8),br=(Math.sin(t*Math.PI*2*.12-1.2)+1)/2;
-  if(!reduce){heart.scale.setScalar(1+hb*.09);lungs.forEach(function(l){l.scale.set(1+br*.06,1+br*.05,1+br*.07);});diaph.position.y=diaph.userData.base.y-br*.035;}
-  pulses.forEach(function(p){var u=(((t*.09+p.o)%1)+1)%1;p.s.position.copy(p.c.getPoint(u));p.s.material.opacity=.4+.6*Math.sin(u*Math.PI);});
-  fr++;if(!Object.keys(ptrs).length&&fr%3===0){var h=pickAt();hov=h;cv.style.cursor=h?'pointer':'grab';var pp=h&&PART[h],zz=h&&ZONES[h];if(tip){if(pp||zz){tip.textContent=pp?pp.n:zz.t;tip.hidden=false;tip.style.transform='translate('+(lpx+14)+'px,'+(lpy+14)+'px)';}else tip.hidden=true;}}
-  pulseHi(t);
-  /* hotspot pills */
-  var W=stage.clientWidth,H=stage.clientHeight;
-  PILLS.forEach(function(n){var p=n.pos.clone().project(camera),x=(p.x*.5+.5)*W,y=(-p.y*.5+.5)*H;var left=n.side<0;
-    var facing=(n.side*Math.sin(cam.th)>-.2)?1:.0;
-    var w=n.w||(n.w=n.el.offsetWidth||90),bx=left?x-12-w:x+12;bx=Math.max(6,Math.min(W-w-6,bx));n.el.style.transform='translate('+bx+'px,'+(y-12)+'px)';
-    n.el.style.opacity=(cur?(cur===n.key?1:.0):1)*(.35+.65*(Math.round(Math.abs(Math.cos(cam.th))*5)/5));n.el.style.pointerEvents=(cur&&cur!==n.key)?'none':'auto';
-  });
-  renderer.render(scene,camera);requestAnimationFrame(frame);
-}
-/* pills: real buttons over the canvas */
-var layer=document.getElementById('pills'),PILLS=[];
-Object.keys(ZONES).forEach(function(k){var z=ZONES[k];if(!z.pill||window.__nopills!==false)return;var b=document.createElement('button');b.type='button';b.className='pill';b.innerHTML='<i></i>'+z.t;b.setAttribute('aria-label',z.t);b.onclick=function(){select(k)};
-  b.onmouseenter=function(){hov=k};b.onmouseleave=function(){hov=null};layer.appendChild(b);
-  PILLS.push({key:k,el:b,pos:B(z.pill[0],z.pill[1],z.pill[2]),side:z.pill[0]<0?-1:1});});
-size();cam.d=homeD();renderBrowse();(function(){var f=document.querySelector('.pchip[data-p=feel]');if(f)f.click();})();
-requestAnimationFrame(frame);
+var SYS={
+ nerv:{t:'Nervous system',tab:'nerv',what:'The brain, spinal cord and nerves. It sends fast electrical messages in both directions.',inf:['Tells your muscles to move, and takes touch, pain and temperature in.','Runs the “automatic” body: the alarm side speeds the heart and slows digestion, the calm side does the reverse.','Starts hormone release, because the hypothalamus tells the pituitary gland what to send.','Shapes sleep, attention and how safe the body feels.']},
+ horm:{t:'Hormones',tab:'org',what:'Glands that release chemical messengers into the blood. Slower than nerves, but longer lasting.',inf:['Set your stress response (adrenaline, cortisol) and your body clock (melatonin).','Control blood sugar (insulin), growth, energy use and reproduction.','Help set hunger and fullness.','Many popular stories, such as oxytocin as “the love hormone”, hold up less well than they sound.']},
+ dig:{t:'Digestive system',tab:'org',what:'Breaks food down and takes in what the body needs.',inf:['Feeds every cell of the body.','Has its own network of nerves in the gut wall, often called the second brain.','Hosts trillions of microbes that take part in digestion and in immune training.','Makes hormones for hunger and fullness.']},
+ circ:{t:'Heart and blood',tab:'circ',what:'The heart pumps blood through arteries and veins to every part of the body.',inf:['Delivers oxygen, nutrients and hormones, and carries waste away.','Carries immune cells and spreads heat around the body.','Its beat-to-beat rhythm shifts with breathing and with the nerves that steer it.']},
+ resp:{t:'Breathing',tab:'org',what:'The lungs and the diaphragm bring oxygen in and carry carbon dioxide out.',inf:['Supplies the oxygen every cell uses, and keeps the blood’s acidity in balance.','Is the one automatic system you can also steer on purpose.','Slow, steady breathing shifts the heart rhythm towards calm.']},
+ musc:{t:'Muscles',tab:'musc',what:'About 600 muscles that pull on bones to move you, hold your posture and make heat.',inf:['Move the body and hold it upright.','Squeeze veins to push blood back to the heart, especially in the legs.','Take up much of the sugar from a meal.','Tense up when you are on edge, and let go when you are safe.']},
+ skel:{t:'Skeleton',tab:'skel',what:'The frame of about 200 bones. It is alive and rebuilt all through life.',inf:['Holds you up and protects the brain, heart and lungs.','Gives muscles something to pull on.','Stores calcium and makes blood cells in the marrow.']},
+ imm:{t:'Immune system',tab:'org',what:'Defence cells, lymph nodes and the spleen. They find germs and clear damage.',inf:['Fights infection and helps wounds heal.','Sends signals that make you tired and less hungry when you are ill.','When inflammation stays raised for long, it goes with low mood in some people. It is one possible route, not the cause in everyone.']}};
+var ORD=['nerv','horm','dig','circ','resp','musc','skel','imm'];
+var P={
+ 'nerv|horm':['The hypothalamus in the brain tells the pituitary gland what to release, so a perceived threat can start a stress-hormone chain.','Back the other way, hormones change how nerves fire. Cortisol, thyroid hormone and sex hormones all shift mood, sleep and alertness.'],
+ 'nerv|dig':['The gut has its own nerve network and talks to the brain through the vagus nerve and hormones. Stress can speed up or slow down digestion.','Signals from the gut reach the brain too. For mood, the evidence is still early: so far a cautious maybe.'],
+ 'nerv|circ':['Nerves set the heart rate and the width of blood vessels. The alarm side speeds the heart, the vagus nerve slows it.','The heart reports back, and the beat-to-beat variation shows how flexible this control is.'],
+ 'nerv|resp':['The brainstem sets your breathing without you thinking, and you can take over when you choose.','Breathing feeds back: slow breathing settles the heart and, in studies, lowered stress and anxiety.'],
+ 'nerv|musc':['Nerves tell each muscle when to contract. Muscles send back where the body is and how tight they are.','Under stress muscles tighten. Relaxation training teaches the body to let go step by step.'],
+ 'nerv|skel':['The skull and spine act as armour for the brain and spinal cord.','Nerves in bone report pain, and bone strengthens when it is loaded by movement.'],
+ 'nerv|imm':['Nerves and immune cells talk both ways. The vagus nerve can help dampen inflammation.','Immune signals reach the brain and bring on tiredness and low mood when you are ill.'],
+ 'horm|dig':['The gut makes hormones that set hunger and fullness, and the pancreas releases insulin to handle the sugar from a meal.','Stress hormones change how fast the gut moves.'],
+ 'horm|circ':['Adrenaline speeds the heart and widens vessels towards the muscles. Other hormones set blood pressure and fluid balance.','The heart itself releases a hormone that helps lower blood pressure.'],
+ 'horm|resp':['Adrenaline opens the airways during alarm.','Breathing sets how acid the blood is, which hormones and kidneys keep in balance.'],
+ 'horm|musc':['Insulin, growth hormone, thyroid hormone and testosterone all affect how muscle is built and how it uses energy.','Working muscles release their own signals into the blood. This is an active research area.'],
+ 'horm|skel':['Growth hormone, thyroid hormone, sex hormones and vitamin D control how bone grows and how strong it stays. Falling oestrogen after menopause thins bone.','Bone cells may release hormones of their own. That evidence is early.'],
+ 'horm|imm':['Cortisol damps the immune response, which is why steroid medicines treat inflammation.','Across 293 studies, short stress boosted defences while longer stress gradually weakened them. Immune signals push back on the stress glands.'],
+ 'dig|circ':['The gut takes in nutrients and the blood carries them to every cell. After a meal, more blood flows to the gut.','Products of gut microbes enter the blood. Their link with heart health is still being studied.'],
+ 'dig|resp':['The diaphragm sits between chest and belly, so every breath gently moves the gut.','Swallowing briefly pauses breathing so food does not go the wrong way.'],
+ 'dig|musc':['The gut moves food with its own muscle, and skeletal muscle takes up much of the sugar from a meal.','Protein from food is what repairs and builds muscle.'],
+ 'dig|skel':['The gut takes in the calcium and vitamin D that bone needs.','Too little over a long time thins the bones.'],
+ 'dig|imm':['A large part of the immune system sits in the gut wall, learning which microbes are friends.','A leaky or inflamed gut goes with more inflammation elsewhere. People who eat a lot of ultra-processed food tend to feel worse, though this shows a link, not a cause.'],
+ 'circ|resp':['The lungs put oxygen into the blood the heart sends them.','Heart rate rises a little when you breathe in and falls when you breathe out. A calm heart shows this swing clearly.'],
+ 'circ|musc':['Working muscles ask for more blood, and the heart speeds up to supply it.','Calf muscles squeeze the leg veins and push blood back up towards the heart.'],
+ 'circ|skel':['Marrow inside bones makes red cells, white cells and platelets.','Blood brings bone the calcium and food it needs.'],
+ 'circ|imm':['Blood carries immune cells and signals to every part of the body.','A second network of vessels, the lymph system, returns fluid and filters germs.'],
+ 'resp|musc':['The diaphragm and the muscles between the ribs are what draw air in.','Muscles at work use more oxygen, so breathing deepens when you move.'],
+ 'resp|skel':['The rib cage guards the lungs and is built to move a little with each breath.','Without its joints at the spine and breastbone, the chest could not widen.'],
+ 'resp|imm':['The airway lining is a front line: mucus and tiny hairs trap germs before they go deeper.','Infection or inflammation in the airways makes breathing harder.'],
+ 'musc|skel':['Muscles pull on bones through tendons, so bones act as levers.','Load from muscle makes bone stronger. Long inactivity thins both.'],
+ 'musc|imm':['Regular moderate exercise goes with lower background inflammation.','Working muscles release signals that reach immune cells.'],
+ 'skel|imm':['Immune cells are born in the bone marrow, so the skeleton is also a defence factory.','Inflammation can in turn damage bone and joints, as in arthritis.']};
+function pair(a,b){return P[a+'|'+b]||P[b+'|'+a];}
+var box=document.getElementById('sysbox'),pbox=document.getElementById('pairbox'),sb=document.getElementById('syschips');if(!box||!sb)return;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var cur=null;
+function showPair(a,b){var t=pair(a,b);pbox.hidden=false;pbox.innerHTML='<div class="k">'+esc(SYS[a].t)+' ↔ '+esc(SYS[b].t)+'</div><p><b>'+esc(SYS[a].t)+' → '+esc(SYS[b].t)+'</b> '+esc(t[0])+'</p><p><b>'+esc(SYS[b].t)+' → '+esc(SYS[a].t)+'</b> '+esc(t[1])+'</p>';}
+function showSys(k){cur=k;var s=SYS[k];var b=document.querySelector('.pchip[data-p='+s.tab+']');if(b)b.click();
+ sb.querySelectorAll('.sysb').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.s===k?'true':'false')});
+ box.hidden=false;pbox.hidden=true;
+ box.innerHTML='<div class="k">System</div><h3>'+esc(s.t)+'</h3><p>'+esc(s.what)+'</p><div class="gk">Main influences in the body</div><ul class="cn">'+s.inf.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="gk">How it connects with the others. Tap one.</div><div class="row">'+ORD.filter(function(o){return o!==k}).map(function(o){return '<button type="button" class="sysc" data-s="'+o+'">'+esc(SYS[o].t)+'</button>'}).join('')+'</div>';
+ box.querySelectorAll('.sysc').forEach(function(x){x.onclick=function(){box.querySelectorAll('.sysc').forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});showPair(k,x.dataset.s)};});}
+sb.innerHTML=ORD.map(function(k){return '<button type="button" class="sysb" data-s="'+k+'" aria-pressed="false">'+esc(SYS[k].t)+'</button>'}).join('');
+sb.querySelectorAll('.sysb').forEach(function(x){x.onclick=function(){showSys(x.dataset.s)};});
+/* modes */
+var modes=document.getElementById('modes'),ctr=document.querySelector('.ctrls');
+function setMode(m){modes.dataset.mode=m;ctr.dataset.mode=m;modes.querySelectorAll('.modeb').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===m?'true':'false')});
+ var pan=document.getElementById('back');if(pan)pan.click();
+ var t=m==='mind'?'feel':'skel';var c=document.querySelector('.pchip[data-p='+t+']');if(c)c.click();
+ if(m==='edu'){box.hidden=true;pbox.hidden=true;sb.querySelectorAll('.sysb').forEach(function(x){x.setAttribute('aria-pressed','false')});}
+ try{history.replaceState(null,'','#'+m)}catch(e){}}
+modes.querySelectorAll('.modeb').forEach(function(b){b.onclick=function(){setMode(b.dataset.m)};});
+var h=(location.hash||'').slice(1);if(h==='mind'||h==='edu')setMode(h);
 })();
 </script><!--SB--><section class="sbar" aria-labelledby="sbt"><div class="wrap"><div class="sbox">
 <div id="sbform"><h2 id="sbt">Want to hear when the map grows?</h2>
