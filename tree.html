@@ -208,7 +208,7 @@ footer p{margin:0;max-width:44em}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #gl.drag{cursor:grabbing}
 #pills{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.pill{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;pointer-events:auto;cursor:pointer;background:#FFFDF6;color:var(--ink);border:1.5px solid var(--pc,#3F5E7A);border-radius:999px;padding:3px 11px 3px 8px;font:600 .78rem var(--sans);text-transform:none;letter-spacing:0;opacity:var(--f,1);transition:opacity .25s,box-shadow .2s,background .2s;box-shadow:0 1px 0 #0001;will-change:transform}
+.pill{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;pointer-events:auto;cursor:pointer;background:#FFFDF6;color:var(--ink);border:1.5px solid var(--pc,#3F5E7A);border-radius:999px;padding:3px 11px 3px 8px;font:600 .78rem var(--sans);text-transform:none;letter-spacing:0;opacity:var(--f,1);transition:box-shadow .2s,background .2s;box-shadow:0 1px 0 #0001;backface-visibility:hidden}
 .pill i{width:9px;height:9px;border-radius:50%;background:var(--pc);flex:none}
 .pill:hover,.pill:focus-visible{background:#fff;box-shadow:0 0 0 3px var(--pc,#3F5E7A)33;outline:none;opacity:1}
 .pill{animation:pin .7s backwards}@keyframes pin{from{opacity:0}}
@@ -524,12 +524,12 @@ function frame(now){
     var ax=(new THREE.Vector3(0,n.pos.y,0).project(camera).x*.5+.5)*W,left=x<ax;
     var w=n.w||(n.w=n.el.offsetWidth||80),bx=left?x-10-w:x+10;bx=Math.max(6,Math.min(W-w-6,bx));n.el.style.transform='translate('+bx+'px,'+(y-12)+'px)';
     n.dz=proj.z;n.sx=x;n.sy=y;n.left=left;n.el.style.zIndex=String(Math.round((1-proj.z)*1000));
-    n.el.style.setProperty('--f',(.35+.65*front).toFixed(2));
+    n.el.style.setProperty('--f',(Math.round((.35+.65*front)*10)/10).toString());
   });
   frameN++;if(frameN%3===0){order=NODES.slice().sort(function(a,b){return a.dz-b.dz});placed=[];order.forEach(function(n){var w=n.w||(n.w=n.el.offsetWidth||80),h=22,r=n.rx,hide=false;var x0=n.sx,y0=n.sy;
       var box=[n.left?x0-10-w:x0+10,y0-12,w,h];
       if(!(cur===n||hov===n)){for(var i=0;i<placed.length;i++){var p=placed[i];if(box[0]<p[0]+p[2]&&box[0]+box[2]>p[0]&&box[1]<p[1]+p[3]&&box[1]+box[3]>p[1]){hide=true;break;}}}
-      if(!hide||cur===n)placed.push(box);n.el.classList.toggle('ov',hide&&!cur&&!grpSel);});}
+      if(!hide||cur===n)placed.push(box);var want=hide&&!cur&&!grpSel;if(want){n.hc=0;n.hid=true;}else{n.hc=(n.hc||0)+1;if(n.hc>3)n.hid=false;}n.el.classList.toggle('ov',!!n.hid);});}
   renderer.render(scene,camera);requestAnimationFrame(frame);
 }
 size();
