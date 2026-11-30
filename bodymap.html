@@ -353,9 +353,14 @@ function B(x,h,z){return V(x*U,(h-.5)*U,(z||0)*U)}
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 var R=rng(11);
 var root=new THREE.Group();scene.add(root);
-scene.add(new THREE.AmbientLight(0xfff3dc,.75));
-var key=new THREE.DirectionalLight(0xffffff,.7);key.position.set(3,4,5);scene.add(key);
-var rim=new THREE.DirectionalLight(0xffe6b0,.35);rim.position.set(-4,2,-4);scene.add(rim);
+scene.add(new THREE.AmbientLight(0xfff3dc,.28));
+scene.add(new THREE.HemisphereLight(0xfff8ea,0xb59a6a,.38));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+var key=new THREE.DirectionalLight(0xffffff,.62);key.position.set(1.6,2.4,1.2);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+var sc=key.shadow.camera;sc.left=-1.5;sc.right=1.5;sc.top=1.5;sc.bottom=-1.5;sc.near=.5;sc.far=16;key.shadow.bias=-.0005;key.shadow.normalBias=.015;key.shadow.radius=3;
+camera.add(key);scene.add(key.target);scene.add(camera);
+var fill=new THREE.DirectionalLight(0xdfe8ff,.14);fill.position.set(-2,.5,1.5);camera.add(fill);fill.target=key.target;
+var rim=new THREE.DirectionalLight(0xffe0a8,.3);rim.position.set(-1,1.6,-2.5);camera.add(rim);rim.target=key.target;
 var tAll=0;
 /* ---------- skin: a smooth shell from metaballs ---------- */
 var SC=1.15,RES=130;
@@ -439,8 +444,14 @@ var brain=new THREE.Group();(function(){
   brain.position.copy(B(0,.934,.0));brain.position.y+=.01;brain.children.forEach(function(c){c.userData.key='brain';pick.push(c)});groups.organs.add(brain);})();
 /* lungs */
 var lungs=[];(function(){[-1,1].forEach(function(s){
-  var g=new THREE.SphereGeometry(.05,22,18);var p=g.attributes.position;for(var i=0;i<p.count;i++){var y=p.getY(i);var k=1+(y>0?-.0:0);p.setXYZ(i,p.getX(i)*.9,y*1.9,p.getZ(i)*.9);}g.computeVertexNormals();
-  var m=new THREE.Mesh(g,mat(0xE7A9A1,.88));m.position.copy(B(s*.052,.725,-.004));m.userData.base=m.position.clone();reg(m,'lungs','organs');lungs.push(m);});
+  var g=new THREE.SphereGeometry(.05,40,32);var p=g.attributes.position;for(var i=0;i<p.count;i++){var x=p.getX(i),y=p.getY(i),z=p.getZ(i),yn=y/.05;
+    var w=.6+.4*Math.pow((1-yn)/2,.8);x*=w*1.45;z*=.8+.12*(1-yn)/2;
+    var med=(x*s<0)?1:0;if(med&&Math.abs(x)>0){x*=.62;}
+    if(s>0&&yn<.25&&yn>-.7&&med){x-=s*.012*Math.sin((yn+.7)/.95*Math.PI);}  /* notch for the heart */
+    var fz=Math.exp(-Math.pow((yn-(.15-.55*z/.05))*3.2,2));var k=1-.05*fz;
+    var apex=yn>.55?(1-(yn-.55)*.5):1;
+    p.setXYZ(i,x*k*apex,y*1.9,z*k);}g.computeVertexNormals();
+  var m=new THREE.Mesh(g,mat(0xE2A096,.9));m.position.copy(B(s*.052,.725,-.004));m.userData.base=m.position.clone();reg(m,'lungs','organs');lungs.push(m);});
   var tr=tube([B(0,.86,.0),B(0,.80,.006),B(0,.765,.004)],.0075,mat(0xDDC9B0,1),12);groups.organs.add(tr);
   [-1,1].forEach(function(s){groups.organs.add(tube([B(0,.765,.004),B(s*.025,.745,.004),B(s*.044,.73,.0)],.005,mat(0xDDC9B0,1),8));});
 })();
@@ -448,7 +459,8 @@ var lungs=[];(function(){[-1,1].forEach(function(s){
 var heart=new THREE.Group();(function(){
   var hm=mat(0xB5383B,1);var a=new THREE.Mesh(new THREE.SphereGeometry(.031,20,16),hm);a.scale.set(.95,1.2,.9);var b=new THREE.Mesh(new THREE.SphereGeometry(.026,20,16),hm);b.position.set(-.02,.016,.008);b.scale.set(.9,1,.9);
   var c=new THREE.Mesh(new THREE.ConeGeometry(.028,.05,16),hm);c.position.set(.011,-.034,0);c.rotation.z=.4;
-  heart.add(a,b,c);heart.position.copy(B(.016,.72,.022));heart.children.forEach(function(m){m.userData.key='heart';pick.push(m)});groups.organs.add(heart);heart.userData.base=heart.position.clone();})();
+  heart.add(a,b,c);heart.position.copy(B(.016,.72,.022));heart.children.forEach(function(m){m.userData.key='heart';pick.push(m)});groups.organs.add(heart);heart.userData.base=heart.position.clone();
+  groups.organs.add(tube([B(.012,.738,.02),B(.012,.766,.014),B(.024,.776,.0),B(.034,.756,-.018),B(.032,.72,-.026)],.0072,mat(0xC23B3B,1),12));})();
 /* diaphragm, liver, stomach, intestines, kidneys */
 var diaph;(function(){
   var g=new THREE.SphereGeometry(.1,28,10,0,Math.PI*2,0,Math.PI/2);diaph=new THREE.Mesh(g,mat(0xD99B7C,.55));diaph.scale.set(1.15,.38,.6);diaph.position.copy(B(0,.683,0));diaph.userData.base=diaph.position.clone();reg(diaph,'lungs','organs');
@@ -478,9 +490,9 @@ var PART={},PN=0,UPV=new THREE.Vector3(0,1,0);
 var LAYN={bones:'Bone',muscles:'Muscle',nerves:'Nerve',vessels:'Blood vessel',organs:'Organ',glands:'Gland'};
 var COL={bone:0xD6C9A6,cart:0xCFE0DA,disc:0xB9D4CE,mus:0xB8473B,tend:0xE9D8BC,nerve:0xF5B800,art:0xC62828,vein:0x2F5FA8,gland:0x2E9C8F};
 var MUSMATS=[],BONEMATS=[];
-function M(c,o,em){var m=new THREE.MeshLambertMaterial({color:c,transparent:o!=null&&o<1,opacity:o==null?1:o});if(em){m.emissive=new THREE.Color(em);m.userData.em=new THREE.Color(em);}return m;}
+function M(c,o,em){var m=new THREE.MeshStandardMaterial({roughness:.58,metalness:0,color:c,transparent:o!=null&&o<1,opacity:o==null?1:o});if(em){m.emissive=new THREE.Color(em);m.userData.em=new THREE.Color(em);}return m;}
 function Wp(p){return B(p[0],p[1],p[2]||0)}
-function mk(geo,mat,layer,name,desc){var me=new THREE.Mesh(geo,mat),k='p'+(PN++);me.userData.key=k;PART[k]={n:name,d:desc||'',l:layer};groups[layer].add(me);pick.push(me);if(layer==='bones')BONEMATS.push(mat);if(layer==='muscles')MUSMATS.push(mat);return me;}
+function mk(geo,mat,layer,name,desc){var me=new THREE.Mesh(geo,mat),k='p'+(PN++);me.castShadow=true;me.receiveShadow=true;me.userData.key=k;PART[k]={n:name,d:desc||'',l:layer};groups[layer].add(me);pick.push(me);if(layer==='bones')BONEMATS.push(mat);if(layer==='muscles')MUSMATS.push(mat);return me;}
 /* geometry builders (all return geometry already in world space) */
 function gCyl(A,Bp,r0,r1,seg){var a=Wp(A),b=Wp(Bp),L=a.distanceTo(b),g=new THREE.CylinderGeometry(r1*U,r0*U,L,seg||8,1),m=new THREE.Matrix4(),q=new THREE.Quaternion().setFromUnitVectors(UPV,b.clone().sub(a).normalize());m.compose(a.clone().add(b).multiplyScalar(.5),q,new THREE.Vector3(1,1,1));g.applyMatrix4(m);return g;}
 function gEll(c,rx,ry,rz,rot){var g=new THREE.SphereGeometry(1,16,12),m=new THREE.Matrix4();m.compose(Wp(c),new THREE.Quaternion().setFromEuler(new THREE.Euler(rot&&rot[0]||0,rot&&rot[1]||0,rot&&rot[2]||0)),new THREE.Vector3(rx*U,ry*U,rz*U));g.applyMatrix4(m);return g;}
@@ -492,9 +504,10 @@ function merge(list){var ps=[],ns=[],cs=[],hasC=false;list.forEach(function(g){v
   if(hasC){var arr=cs.map(function(c,i){return c||new Float32Array(ps[i].length).fill(1)});g.setAttribute('color',new THREE.BufferAttribute(cat(arr),3));}return g;}
 function bone(geo,name,desc,col){return mk(geo,M(col||COL.bone),'bones',name,desc);}
 /* flat bone plate from a 2D outline: origin, u axis, v axis (body coords) */
-function gPlate(poly,O,u,v,depth){var sh=new THREE.Shape(poly.map(function(p){return new THREE.Vector2(p[0]*U,p[1]*U)}));var g=new THREE.ExtrudeGeometry(sh,{depth:depth*U,bevelEnabled:true,bevelThickness:.0015*U,bevelSize:.0015*U,bevelSegments:1,curveSegments:6});
+function chaik(P,n){for(var r=0;r<n;r++){var Q=[];for(var i=0;i<P.length;i++){var a=P[i],b=P[(i+1)%P.length];Q.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]]);}P=Q;}return P;}
+function gPlate(poly,O,u,v,depth){poly=chaik(poly,2);var sh=new THREE.Shape(poly.map(function(p){return new THREE.Vector2(p[0]*U,p[1]*U)}));var g=new THREE.ExtrudeGeometry(sh,{depth:depth*U,bevelEnabled:true,bevelThickness:.0015*U,bevelSize:.0015*U,bevelSegments:1,curveSegments:6});
   var o=Wp(O),uu=Wp([u[0],u[1],u[2]]).sub(Wp([0,.5,0])).normalize(),vv=Wp([v[0],v[1],v[2]]).sub(Wp([0,.5,0])).normalize(),nn=new THREE.Vector3().crossVectors(uu,vv).normalize();
-  var m=new THREE.Matrix4().makeBasis(uu,vv,nn);m.setPosition(o);g.applyMatrix4(m);g.computeVertexNormals();return g;}
+  var m=new THREE.Matrix4().makeBasis(uu,vv,nn);m.setPosition(o);g.applyMatrix4(m);if(gPlate.bend){var cx=Math.abs(o.x),ps=g.attributes.position;for(var i=0;i<ps.count;i++){var dx=Math.abs(ps.getX(i))-cx;ps.setZ(i,ps.getZ(i)+gPlate.bend*dx*dx);}}g.computeVertexNormals();return g;}
 /* loft: a muscle body along a path with changing width/thickness. wax = width direction (body vector) */
 function ssm(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
 function gLoft(pts,w,t,wax,peak,opt){opt=opt||{};var curve=new THREE.CatmullRomCurve3(pts.map(Wp)),n=Math.max(14,pts.length*8),ring=10,P=[],C=[],I=[],wv=new THREE.Vector3(wax[0],wax[1],wax[2]).normalize(),pk=peak==null?.45:peak;
@@ -508,7 +521,7 @@ function gLoft(pts,w,t,wax,peak,opt){opt=opt||{};var curve=new THREE.CatmullRomC
       var r0=.69+.04*st,g0=.25+.05*st,b0=.2+.03*st,rr=r0+(.9-r0)*tc,gg=g0+(.82-g0)*tc,bb=b0+(.68-b0)*tc;C.push(rr,gg,bb);}}
   for(var i2=0;i2<n;i2++)for(var k2=0;k2<ring;k2++){var a1=i2*ring+k2,b1=i2*ring+(k2+1)%ring,c1=(i2+1)*ring+k2,d1=(i2+1)*ring+(k2+1)%ring;I.push(a1,c1,b1,b1,c1,d1);}
   var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(C),3));g.setIndex(I);g.computeVertexNormals();return g;}
-function muscle(name,desc,pts,w,t,wax,peak,opt){var mm=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true,transparent:true,opacity:.94});var me=mk(gLoft(pts,w,t,wax,peak,opt),mm,'muscles',name,desc);return me;}
+function muscle(name,desc,pts,w,t,wax,peak,opt){var mm=new THREE.MeshStandardMaterial({roughness:.5,metalness:0,color:0xffffff,vertexColors:true,transparent:true,opacity:.94});var me=mk(gLoft(pts,w,t,wax,peak,opt),mm,'muscles',name,desc);return me;}
 /* flat muscles on the body surface */
 function surfZ(x,h,sg,off){var lo=0,hi=sg*.16;if(skinSD(x,h,0)>0)return sg*.01;for(var i=0;i<20;i++){var mid=(lo+hi)/2;if(skinSD(x,h,mid)<0)lo=mid;else hi=mid;}return lo-sg*off;}
 function gSheet(poly,sg,off,ang){var pts=poly.map(function(p){return new THREE.Vector2(p[0],p[1])}),tri=THREE.ShapeUtils.triangulateShape(pts,[]),V=pts.map(function(p){return [p.x,p.y]}),T=tri.map(function(t){return [t[0],t[1],t[2]]});
@@ -517,7 +530,7 @@ function gSheet(poly,sg,off,ang){var pts=poly.map(function(p){return new THREE.V
   function dEdge(x,y){var m=1e9,n=poly.length,i,a,b,dx,dy,l,t,px,py;for(i=0;i<n;i++){a=poly[i];b=poly[(i+1)%n];dx=b[0]-a[0];dy=b[1]-a[1];l=dx*dx+dy*dy;t=l?Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l)):0;px=a[0]+dx*t;py=a[1]+dy*t;m=Math.min(m,Math.hypot(x-px,y-py));}return m;}
   var P=[],C=[];V.forEach(function(v){var f=Math.min(1,dEdge(v[0],v[1])/.014),bl=Math.sin(f*Math.PI/2),z=surfZ(v[0],v[1],sg,off-.007*bl),p=Wp([v[0],v[1],z]);P.push(p.x,p.y,p.z);var s=.5+.5*Math.sin((v[0]*Math.cos(ang)+v[1]*Math.sin(ang))*U*70),dk=.55+.45*bl;C.push((.7+.05*s)*dk,(.25+.04*s)*dk,(.2+.03*s)*dk);});
   var I=[];T.forEach(function(t){I.push(t[0],t[1],t[2]);});var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(C),3));g.setIndex(I);g.computeVertexNormals();return g;}
-function sheet(name,desc,poly,sg,off,ang){var mm=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true,transparent:true,opacity:.94,side:THREE.DoubleSide});return mk(gSheet(poly,sg,off||.006,ang||1.4),mm,'muscles',name,desc);}
+function sheet(name,desc,poly,sg,off,ang){var mm=new THREE.MeshStandardMaterial({roughness:.5,metalness:0,color:0xffffff,vertexColors:true,transparent:true,opacity:.94,side:THREE.DoubleSide});return mk(gSheet(poly,sg,off||.006,ang||1.4),mm,'muscles',name,desc);}
 function nvt(pts,r,name,desc,em){var m=M(COL.nerve,1,em||0x6B4700);return mk(gTube(pts,r),m,'nerves',name,desc);}
 function mir(poly,s){return poly.map(function(p){return [p[0]*s,p[1]]});}
 /* ===== BONES (precise) ===== */
@@ -593,9 +606,9 @@ var JT={sh:[.15,.795,0],el:[.185,.615,-.004],wr:[.205,.465,.004],hip:[.055,.462,
   [-1,1].forEach(function(s){
     var sh=[s*.15,.795,0],el=[s*.185,.615,-.004],wr=[s*.205,.465,.004];
     bone(gTube([[s*.012,.778,.048],[s*.04,.789,.052],[s*.075,.795,.036],[s*.105,.797,.015],[s*.13,.795,-.008]],.0044,30),'Clavicle (collarbone)','Holds the shoulder out from the chest. It is the bone most often broken in a fall.');
-    bone(merge([gPlate([[-.03,.046],[0,.05],[.03,.038],[.032,.012],[.018,-.02],[.004,-.056],[-.016,-.03],[-.032,.002]],[s*.09,.742,-.062],[s,0,0],[0,1,0],.004),
+    gPlate.bend=5;bone(merge([gPlate([[-.03,.046],[0,.05],[.03,.038],[.032,.012],[.018,-.02],[.004,-.056],[-.016,-.03],[-.032,.002]],[s*.09,.742,-.062],[s,0,0],[0,1,0],.004),
       gTube([[s*.05,.745,-.06],[s*.09,.768,-.058],[s*.125,.793,-.04]],.0034,10),gCyl([s*.125,.793,-.04],[s*.138,.79,-.008],.004,.003,6),gEll([s*.138,.775,-.012],.008,.012,.007),gCyl([s*.12,.796,.012],[s*.128,.78,.03],.0038,.003,6)]),'Scapula (shoulder blade)','The flat bone on your upper back. It lets the arm swing freely. Its socket holds the ball of the arm bone.');
-    bone(gEll([s*.147,.789,-.003],.0115,.0115,.0115),'Head of the humerus','The ball of the shoulder joint.');
+    gPlate.bend=0;bone(gEll([s*.147,.789,-.003],.0115,.0115,.0115),'Head of the humerus','The ball of the shoulder joint.');
     bone(gTube([[s*.15,.78,-.003],[s*.166,.7,-.005],[s*.178,.64,-.003]],.0088,18),'Humerus (upper arm bone)','The long bone of the upper arm.');
     bone(merge([gEll([s*.173,.622,-.004],.0145,.007,.009),gEll([s*.2,.62,-.004],.01,.009,.008)]),'Lower end of the humerus','The bumps at the elbow where the two forearm bones meet the upper arm.');
     bone(gTube([[s*.186,.62,-.014],[s*.194,.54,-.008],[s*.205,.47,-.004]],.0056,16),'Ulna','The forearm bone on the little-finger side. Its upper end forms the point of the elbow.');
@@ -607,8 +620,8 @@ var JT={sh:[.15,.795,0],el:[.185,.615,-.004],wr:[.205,.465,.004],hip:[.055,.462,
       bone(gCyl([xx,h0,z],[xx+s*.002,hh,z],.0034,.0031,6),fn[f]+' metacarpal','A bone of the palm that carries the finger.');
       var hy=hh;for(var p=0;p<fl[f].length;p++){var h2=hy-fl[f][p];bone(gCyl([xx+s*.002,hy-.001,z],[xx+s*.0025,h2,z],.003,.0025,6),fn[f]+' phalanx '+(p+1),'A finger bone (phalanx). Each finger has three, the thumb two.');hy=h2-.001;}}
     /* --- pelvis --- */
-    bone(gPlate([[-.026,-.036],[.012,-.048],[.044,-.02],[.056,.016],[.04,.05],[.004,.054],[-.018,.02]],[s*.07,.505,-.016],[s*.8,0,.6],[0,1,0],.006),'Ilium (hip bone wing)','The wide upper wing of the hip bone, the part you feel at your waist.');
-    bone(gEll([s*.058,.458,.0],.017,.017,.016),'Acetabulum (hip socket)','The cup of the hip bone that holds the ball of the thigh bone.');
+    gPlate.bend=4;bone(gPlate([[-.026,-.036],[.012,-.048],[.044,-.02],[.056,.016],[.04,.05],[.004,.054],[-.018,.02]],[s*.07,.505,-.016],[s*.8,0,.6],[0,1,0],.006),'Ilium (hip bone wing)','The wide upper wing of the hip bone, the part you feel at your waist.');
+    gPlate.bend=0;bone(gEll([s*.058,.458,.0],.017,.017,.016),'Acetabulum (hip socket)','The cup of the hip bone that holds the ball of the thigh bone.');
     bone(gTube([[s*.056,.452,.012],[s*.03,.442,.036],[s*.012,.438,.044]],.0054,14),'Pubic bone','The front of the pelvis. The two sides meet at the pubic symphysis.');
     bone(gTube([[s*.03,.43,.032],[s*.046,.418,.002],[s*.054,.424,-.024],[s*.056,.45,-.014]],.0058,18),'Ischium','The part of the hip bone you sit on.');
     /* --- leg --- */
