@@ -225,9 +225,9 @@ nav.main a.sos{border:1px solid #B4553F;border-radius:999px;padding:2px 11px;col
 .sovl{position:absolute;left:max(18px,env(safe-area-inset-left,0px));top:20px;max-width:min(430px,60vw);pointer-events:none}
 .sovl h1{font:700 clamp(1.7rem,3.6vw,2.6rem)/1.1 var(--serif);margin:0 0 6px}.sovl p{color:var(--soft);margin:0;font-size:1rem}
 .eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:8px}
-.tool,.zchip,.lchip,.fchip,.cchip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 15px;font:700 .84rem var(--sans);cursor:pointer}
+.tool,.zchip,.lchip,.fchip,.cchip,.pchip,.rchip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 15px;font:700 .84rem var(--sans);cursor:pointer}
 .tool{position:absolute;right:max(18px,env(safe-area-inset-right,0px));top:20px}
-.tool:hover,.zchip:hover,.lchip:hover,.fchip:hover,.cchip:hover{border-color:var(--gold);background:var(--gold-tint)}
+.tool:hover,.zchip:hover,.lchip:hover,.fchip:hover,.cchip:hover,.pchip:hover,.rchip:hover{border-color:var(--gold);background:var(--gold-tint)}
 [aria-pressed=true]{border-color:var(--gold)!important;background:var(--gold-tint)!important;box-shadow:0 0 0 2px var(--gold)}
 #panel{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:16px;width:min(400px,calc(100% - 32px));background:var(--card);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:16px 18px;box-shadow:0 16px 40px -20px rgba(46,42,34,.5)}
 #panel .k{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:4px}
@@ -248,6 +248,15 @@ nav.main a.sos{border:1px solid #B4553F;border-radius:999px;padding:2px 11px;col
 .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 22px;margin:2px 0 2px 78px;font-size:.88rem;color:var(--soft)}.legend b{color:var(--ink)}
 .tip{position:absolute;left:0;top:0;pointer-events:none;background:#2E2A22;color:#FFFDF6;font:600 .78rem var(--sans);padding:4px 9px;border-radius:8px;max-width:240px;z-index:6;white-space:normal}
 @media (max-width:720px){.legend{margin-left:0}}
+
+.stp{display:flex;gap:12px;align-items:flex-start;margin:18px 0 4px}.stp b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#FFFDF6;display:grid;place-items:center;font:700 .9rem var(--sans)}.stp h3{margin:0;font:700 1.25rem var(--serif);color:var(--ink)}.stp p{margin:0;color:var(--soft);font-size:.9rem}
+.lrow>span{min-width:110px}
+.browse{margin:0 0 4px 78px;display:grid;gap:10px}.browse .bh{margin:0;color:var(--soft);font-size:.92rem}.bg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.bt{font:700 .78rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}.bl{display:flex;flex-wrap:wrap;gap:6px}.bi{border:1px solid var(--line);background:#FFFDF6;border-radius:999px;padding:4px 11px;font:600 .82rem var(--sans);color:var(--ink);cursor:pointer}.bi:hover{border-color:var(--gold);background:var(--gold-tint)}
+#panel .gk{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:12px 0 3px}#panel .gn{margin:0}#panel .dyn{background:var(--gold-tint);border-radius:10px;padding:2px 10px;margin:8px 0}#panel .dyn p{margin:6px 0;font-size:.9rem}
+.cn{margin:2px 0 0;padding:0;list-style:none}.cn li{margin:7px 0;font-size:.9rem;line-height:1.45}.cn a,.cn .lk{color:var(--gold);font-weight:700;text-decoration:none;white-space:nowrap}.cn .lk{background:none;border:0;padding:0;cursor:pointer;font:700 .9rem var(--sans)}.cn a:hover,.cn .lk:hover{text-decoration:underline}
+#panel .act{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+#layerbox .k{font:700 .74rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}#layerbox p{margin:2px 0 4px;color:var(--ink)}
+@media (max-width:720px){.browse{margin-left:0}.lrow>span{min-width:100%}}
 .bmw .pill,.bmw .tool,.bmw button{text-transform:none;letter-spacing:0}.bmsrc{max-width:760px;padding-top:28px;padding-bottom:28px}.bmsrc h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 8px}.bmsrc h3{font-family:var(--serif);font-size:1.2rem;margin:18px 0 6px}.bmsrc p{color:#5C5545;line-height:1.6}.bmw{margin-top:0}</style><main class="bmw" id="main"><div class="stagewrap"><div id="stage" role="region" aria-label="Interactive 3D human body">
 <canvas id="gl" aria-hidden="true"></canvas><div id="pills"></div>
 <div class="sovl"><div class="eyebrow">Part II · Chapter 6</div><h1>Where you feel it</h1><p>Turn the body, tap an organ, or pick a feeling. Every part opens its page.</p></div>
@@ -255,15 +264,25 @@ nav.main a.sos{border:1px solid #B4553F;border-radius:999px;padding:2px 11px;col
 <div id="panel" role="status" aria-live="polite" hidden></div><div id="tip" class="tip" hidden></div>
 <div class="hintx">Drag to turn · scroll to zoom</div>
 </div>
-<div class="ctrls"><div class="row"><span>View</span><button type="button" class="pchip" data-p="skel" aria-pressed="false">Skeleton</button><button type="button" class="pchip" data-p="musc" aria-pressed="false">Muscles</button><button type="button" class="pchip" data-p="nerv" aria-pressed="false">Nerves and bones</button><button type="button" class="pchip" data-p="org" aria-pressed="false">Organs and glands</button><button type="button" class="pchip" data-p="circ" aria-pressed="false">Circulation</button><button type="button" class="pchip" data-p="all" aria-pressed="false">Everything</button><button type="button" class="pchip" id="xray" aria-pressed="false">See-through muscles</button></div>
-<div class="row"><span>Layers</span><button type="button" class="lchip" data-l="skin" aria-pressed="false"><i class="kd" data-l="skin"></i>Skin</button><button type="button" class="lchip" data-l="bones" aria-pressed="false"><i class="kd" data-l="bones"></i>Bones</button><button type="button" class="lchip" data-l="muscles" aria-pressed="false"><i class="kd" data-l="muscles"></i>Muscles</button><button type="button" class="lchip" data-l="nerves" aria-pressed="false"><i class="kd" data-l="nerves"></i>Nerves</button><button type="button" class="lchip" data-l="vessels" aria-pressed="false"><i class="kd" data-l="vessels"></i>Blood vessels</button><button type="button" class="lchip" data-l="organs" aria-pressed="false"><i class="kd" data-l="organs"></i>Organs</button><button type="button" class="lchip" data-l="glands" aria-pressed="false"><i class="kd" data-l="glands"></i>Glands</button></div>
-<div class="legend" aria-label="Colour key"><div><i class="kd" data-l="bones"></i><b>Bones</b> Ivory. Every bone of the trunk, arms, hands, legs and feet is drawn on its own. The skull is simplified.</div><div><i class="kd" data-l="muscles"></i><b>Muscles</b> Red. About 40 major muscles and tendons per side.</div><div><i class="kd" data-l="nerves"></i><b>Nerves</b> Gold. The spinal cord, the nerves of the arms and legs, the vagus nerve and more.</div><div><i class="kd" data-l="vessels"></i><b>Blood vessels</b> Red arteries and blue veins. The main ones only.</div><div><i class="kd" data-l="organs"></i><b>Organs</b> Natural colours: brain, heart, lungs, liver, stomach, gut and others.</div><div><i class="kd" data-l="glands"></i><b>Glands</b> Teal. Thyroid, pituitary and adrenals, which make hormones.</div></div>
-<div class="row"><span>Zoom to</span><button type="button" class="rchip" data-r="whole" aria-pressed="false">Whole body</button><button type="button" class="rchip" data-r="head" aria-pressed="false">Head and neck</button><button type="button" class="rchip" data-r="chest" aria-pressed="false">Chest</button><button type="button" class="rchip" data-r="belly" aria-pressed="false">Belly</button><button type="button" class="rchip" data-r="hips" aria-pressed="false">Hips</button><button type="button" class="rchip" data-r="arms" aria-pressed="false">Arms and hands</button><button type="button" class="rchip" data-r="legs" aria-pressed="false">Legs</button><button type="button" class="rchip" data-r="feet" aria-pressed="false">Feet</button></div>
+<div class="ctrls">
+<div class="stp"><b>1</b><div><h3>Choose how to look</h3><p>Start with a ready-made view, or build your own in step 2.</p></div></div>
+<div class="row"><span></span><button type="button" class="pchip" data-p="skel" aria-pressed="false">Skeleton</button><button type="button" class="pchip" data-p="musc" aria-pressed="false">Muscles</button><button type="button" class="pchip" data-p="nerv" aria-pressed="false">Nerves and bones</button><button type="button" class="pchip" data-p="org" aria-pressed="false">Organs and glands</button><button type="button" class="pchip" data-p="circ" aria-pressed="false">Circulation</button><button type="button" class="pchip" data-p="all" aria-pressed="false">Everything</button><button type="button" class="pchip" id="xray" aria-pressed="false">See-through muscles</button></div>
+<div class="stp"><b>2</b><div><h3>Switch layers on and off</h3><p>From the outside in. Each colour is one kind of part.</p></div></div>
+<div class="row lrow"><span>Outside</span><button type="button" class="lchip" data-l="skin" aria-pressed="false"><i class="kd" data-l="skin"></i>Skin</button></div>
+<div class="row lrow"><span>Moves you</span><button type="button" class="lchip" data-l="bones" aria-pressed="false"><i class="kd" data-l="bones"></i>Bones</button><button type="button" class="lchip" data-l="muscles" aria-pressed="false"><i class="kd" data-l="muscles"></i>Muscles</button></div>
+<div class="row lrow"><span>Controls you</span><button type="button" class="lchip" data-l="nerves" aria-pressed="false"><i class="kd" data-l="nerves"></i>Nerves</button><button type="button" class="lchip" data-l="glands" aria-pressed="false"><i class="kd" data-l="glands"></i>Glands</button></div>
+<div class="row lrow"><span>Keeps you going</span><button type="button" class="lchip" data-l="vessels" aria-pressed="false"><i class="kd" data-l="vessels"></i>Blood vessels</button><button type="button" class="lchip" data-l="organs" aria-pressed="false"><i class="kd" data-l="organs"></i>Organs</button></div>
+<div id="layerbox" class="feelbox" hidden></div>
+<div class="stp"><b>3</b><div><h3>Go to an area</h3><p>The list below shows only the parts of the layers you switched on.</p></div></div>
+<div class="row"><span></span><button type="button" class="rchip" data-r="whole" aria-pressed="false">Whole body</button><button type="button" class="rchip" data-r="head" aria-pressed="false">Head and neck</button><button type="button" class="rchip" data-r="chest" aria-pressed="false">Chest and upper back</button><button type="button" class="rchip" data-r="belly" aria-pressed="false">Belly and lower back</button><button type="button" class="rchip" data-r="arms" aria-pressed="false">Shoulders, arms and hands</button><button type="button" class="rchip" data-r="legs" aria-pressed="false">Hips, legs and feet</button><button type="button" class="rchip" data-r="feet" aria-pressed="false">Feet only</button></div>
+<div id="browse" class="browse"></div>
+<div class="stp"><b>4</b><div><h3>See where feelings sit in the body</h3><p>Pick a feeling, or tell the map where you feel something right now.</p></div></div>
 <div class="row"><span>Feeling</span><button type="button" class="fchip" data-f="anger" aria-pressed="false">Anger</button><button type="button" class="fchip" data-f="fear" aria-pressed="false">Fear</button><button type="button" class="fchip" data-f="anx" aria-pressed="false">Anxiety</button><button type="button" class="fchip" data-f="sad" aria-pressed="false">Sadness</button><button type="button" class="fchip" data-f="joy" aria-pressed="false">Happiness</button><button type="button" class="fchip" data-f="love" aria-pressed="false">Love</button><button type="button" class="fchip" data-f="disgust" aria-pressed="false">Disgust</button><button type="button" class="fchip" data-f="shame" aria-pressed="false">Shame</button><button type="button" class="fchip" data-f="jeal" aria-pressed="false">Jealousy</button></div>
 <div id="feelbox" class="feelbox" hidden></div>
 <div class="row"><span>Check in</span><em class="lead">Where do you feel something right now? Tap all that fit.</em><button type="button" class="cchip" data-r="throat" aria-pressed="false">Throat</button><button type="button" class="cchip" data-r="chest" aria-pressed="false">Chest</button><button type="button" class="cchip" data-r="stomach" aria-pressed="false">Stomach</button><button type="button" class="cchip" data-r="arms" aria-pressed="false">Arms and hands more active</button><button type="button" class="cchip" data-r="heavy" aria-pressed="false">Arms and legs low or heavy</button><button type="button" class="cchip" data-r="whole" aria-pressed="false">Warm or lively all over</button></div>
 <div id="checkbox" class="feelbox" hidden></div>
-<div class="row"><span>Parts</span><button type="button" class="zchip" data-z="brain" aria-pressed="false">Brain</button><button type="button" class="zchip" data-z="hormones" aria-pressed="false">Hormones</button><button type="button" class="zchip" data-z="vagus" aria-pressed="false">Vagus nerve</button><button type="button" class="zchip" data-z="lungs" aria-pressed="false">Breathing</button><button type="button" class="zchip" data-z="heart" aria-pressed="false">Heart</button><button type="button" class="zchip" data-z="stress" aria-pressed="false">Stress glands</button><button type="button" class="zchip" data-z="gut" aria-pressed="false">Gut</button><button type="button" class="zchip" data-z="relax" aria-pressed="false">Muscles</button><button type="button" class="zchip" data-z="inflammation" aria-pressed="false">Inflammation</button></div></div></div></main><section class="wrap bmsrc"><h2>What this map is based on</h2><p>The coloured areas for emotions come from large studies in which people coloured a body outline to show where they feel each emotion. <a href="https://emotion.utu.fi/wp-content/uploads/2016/11/Nummenmaa_et_al_PNAS_2014.pdf" rel="noopener">Nummenmaa and colleagues (2014)</a> asked people in Finland, Sweden and Taiwan. <a href="https://emotion.utu.fi/wp-content/uploads/2019/04/Volynets_et_al_Emotion_19.pdf" rel="noopener">Volynets and colleagues (2020)</a> repeated it with almost 4,000 people from 101 countries and found similar maps across cultures.</p><p>These are the sensations people <em>report</em>, as averages. They are not scans of the body, and your own body may differ.</p><h3>About the anatomy</h3><p>The bones, muscles, nerves, vessels and organs are a simplified teaching model so you can find your way around. Every bone of the trunk, arms, hands, legs and feet is drawn on its own. The skull is simplified, and the small bones of the ear are left out. Muscles and vessels show the main ones only, and nerves show the main trunks and their best-known branches. Tap any part to see its name and what it does. This page is not a diagnosis or a treatment.</p></section>
+<div class="legend" aria-label="Colour key"><div><i class="kd" data-l="bones"></i><b>Bones</b> Ivory. Every bone of the trunk, arms, hands, legs and feet is drawn on its own. The skull is simplified.</div><div><i class="kd" data-l="muscles"></i><b>Muscles</b> Red, with paler tendons. About 40 major muscles per side.</div><div><i class="kd" data-l="nerves"></i><b>Nerves</b> Gold. The spinal cord, the nerves of the arms and legs, the vagus nerve and more.</div><div><i class="kd" data-l="vessels"></i><b>Blood vessels</b> Red arteries and blue veins. The main ones only.</div><div><i class="kd" data-l="organs"></i><b>Organs</b> Natural colours: brain, heart, lungs, liver, stomach, gut and others.</div><div><i class="kd" data-l="glands"></i><b>Glands</b> Teal. Thyroid, pituitary and adrenals, which make hormones.</div></div>
+<div class="row"><span>Read next</span><button type="button" class="zchip" data-z="brain" aria-pressed="false">Brain</button><button type="button" class="zchip" data-z="hormones" aria-pressed="false">Hormones</button><button type="button" class="zchip" data-z="vagus" aria-pressed="false">Vagus nerve</button><button type="button" class="zchip" data-z="lungs" aria-pressed="false">Breathing</button><button type="button" class="zchip" data-z="heart" aria-pressed="false">Heart</button><button type="button" class="zchip" data-z="stress" aria-pressed="false">Stress glands</button><button type="button" class="zchip" data-z="gut" aria-pressed="false">Gut</button><button type="button" class="zchip" data-z="relax" aria-pressed="false">Muscles</button><button type="button" class="zchip" data-z="inflammation" aria-pressed="false">Inflammation</button></div></div></div></main><section class="wrap bmsrc"><h2>What this map is based on</h2><p>The coloured areas for emotions come from large studies in which people coloured a body outline to show where they feel each emotion. <a href="https://emotion.utu.fi/wp-content/uploads/2016/11/Nummenmaa_et_al_PNAS_2014.pdf" rel="noopener">Nummenmaa and colleagues (2014)</a> asked people in Finland, Sweden and Taiwan. <a href="https://emotion.utu.fi/wp-content/uploads/2019/04/Volynets_et_al_Emotion_19.pdf" rel="noopener">Volynets and colleagues (2020)</a> repeated it with almost 4,000 people from 101 countries and found similar maps across cultures.</p><p>These are the sensations people <em>report</em>, as averages. They are not scans of the body, and your own body may differ.</p><h3>About the anatomy</h3><p>The bones, muscles, nerves, vessels and organs are a simplified teaching model so you can find your way around. Every bone of the trunk, arms, hands, legs and feet is drawn on its own. The skull is simplified, and the small bones of the ear are left out. Muscles and vessels show the main ones only, and nerves show the main trunks and their best-known branches. Tap any part to see its name and what it does. This page is not a diagnosis or a treatment.</p></section>
 <noscript><section class="wrap"><p>This map needs JavaScript. Without it, here are the parts and their pages:</p><ul><li><a href="mindbody/regulation.html">Brain</a></li><li><a href="mindbody/hormones.html">Hormones</a></li><li><a href="mindbody/vagus.html">Vagus nerve and heart</a></li><li><a href="mindbody/breathing.html">Breathing</a></li><li><a href="mindbody/stress.html">Stress glands</a></li><li><a href="mindbody/gut.html">Gut</a></li><li><a href="mindbody/relaxation.html">Muscles</a></li><li><a href="mindbody/inflammation.html">Inflammation</a></li></ul></section></noscript><script src="/media/js/three.min.js"></script><script src="/media/js/MarchingCubes.js"></script><script src="/media/js/gsap.min.js"></script><script>(function(){
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var stage=document.getElementById('stage'),cv=document.getElementById('gl');
@@ -612,6 +631,101 @@ var MUSMATS=[];
   tub([[0,.52,-.008],[0,.49,-.018],[0,.462,-.026]],.0056,0xC58E70,L,'Rectum','The last section of the large intestine.',null);
 })();
 
+/* ===== names for the first-generation organs, regions, tags, connections ===== */
+var NMD={'Brain':'The organ that makes sense of everything the body sends it. It uses about a fifth of your energy.','Lungs':'They bring air in and pass oxygen to the blood. You can steer them, which is rare for an organ.','Diaphragm':'The dome-shaped muscle under the lungs. It does most of the work of breathing.','Heart':'A muscle that pumps blood around the body, all your life, without a break.','Liver':'The largest organ inside the body. It processes what you eat and drink, stores energy and makes bile.','Stomach':'A stretchy bag that mixes food with acid and enzymes to start digesting it.','Small intestine':'About six metres of coiled tube where most food is broken down and absorbed.','Large intestine':'Takes water back from what is left and holds the gut bacteria. It ends at the rectum.','Adrenal glands':'Two small glands on top of the kidneys. They release the stress hormones adrenaline and cortisol.','Thyroid gland':'A butterfly-shaped gland in the neck. Its hormones set how fast the body uses energy.','Pituitary gland':'A pea-sized gland under the brain that tells other glands when to act.','Vagus nerve':'The long nerve that links brain, heart, lungs and gut. “Vagus” means wandering.'};
+var NMF={'brain':'Brain','lungs':'Lungs'};
+pick.forEach(function(m){var k=m.userData.key;if(PART[k])return;var nm=null,hx=m.material&&m.material.color?m.material.color.getHex():0;
+  if(k==='brain')nm='Brain';else if(k==='lungs')nm=(m===diaph)?'Diaphragm':'Lungs';else if(k==='heart')nm='Heart';
+  else if(k==='gut')nm=hx===0x9C4B3A?'Liver':hx===0xD98A78?'Stomach':hx===0xE6B28F?'Small intestine':'Large intestine';
+  else if(k==='stress')nm='Adrenal glands';else if(k==='hormones'){m.updateMatrixWorld(true);nm=(m.position.y/U+.5)>.9?'Pituitary gland':'Thyroid gland';}
+  else if(k==='vagus')nm='Vagus nerve';
+  if(!nm)return;var L=m.parent&&m.parent!==groups.organs&&!groups[Object.keys(groups).filter(function(g){return groups[g]===m.parent})[0]]?'organs':Object.keys(groups).filter(function(g){var p=m;while(p){if(p===groups[g])return true;p=p.parent}return false})[0];
+  var nk='p'+(PN++);PART[nk]={n:nm,d:NMD[nm]||'',l:L,z:k};m.userData.key=nk;});
+pick.forEach(function(m){m.updateMatrixWorld(true);});
+/* region and tags per part */
+var AREAS=[['head','Head and neck'],['chest','Chest and upper back'],['belly','Belly and lower back'],['arms','Shoulders, arms and hands'],['legs','Hips, legs and feet'],['feet','Feet']];
+var ALLR={'Spinal cord':1,'Aorta':1,'Inferior vena cava':1,'Sympathetic chain':1,'Vagus nerve':1,'Solar plexus (celiac ganglion)':0};
+function regionOf(x,h,l){x=Math.abs(x);if(h>=.865)return 'head';if(h<.09)return 'feet';if(x>.125&&h>.47)return 'arms';if(h<.46)return 'legs';if(h<.53)return (l==='bones'||l==='muscles')?'legs':'belly';if(h>=.665)return "chest";return "belly";}
+function famName(n){var m;if(m=n.match(/^[CTL]\d+ – (cervical|thoracic|lumbar) vertebra/))return 'Vertebrae ('+m[1]+')';if(/^Rib \d+/.test(n))return 'Ribs';if(/^Costal cartilage/.test(n))return 'Rib cartilage';if(/phalanx/.test(n))return /toe/i.test(n)?'Toe bones':'Finger bones';if(/metacarpal/.test(n))return 'Palm bones';if(/^Carpal/.test(n))return 'Wrist bones';if(/^Metatarsal/.test(n))return 'Foot arch bones';if(/(spinous|transverse) process/.test(n))return null;return n;}
+Object.keys(PART).forEach(function(k){var p=PART[k];p.m=pick.filter(function(m){return m.userData.key===k})[0];if(!p.m)return;var g=p.m.geometry;g.computeBoundingSphere();var c=g.boundingSphere.center.clone().applyMatrix4(p.m.matrixWorld);p.x=c.x/U;p.h=c.y/U+.5;p.cy=c.y;
+  p.r=ALLR[p.n]?'all':regionOf(p.x,p.h,p.l);p.f=famName(p.n);
+  var t=[],n=p.n;if(p.r==='head'||/Skull|Face|Mandible|Brain|Pituitary|Masseter/.test(n))t.push('head');if(p.r==='chest'||p.r==='all')t.push('chest');if(p.r==='belly'||p.r==='all'||/Stomach|intestine|Liver|Pancreas|Gallbladder|Spleen|Kidney|Rectus abdominis|oblique|Solar/.test(n))t.push('stomach');
+  if(/Thyroid|Trachea|Esophagus|Sternocleido|Jugular|Carotid|Vagus|Mandible|Masseter/.test(n))t.push('throat');if(p.r==='arms')t.push('arm');if(p.r==='arms'&&p.h<.58)t.push('hand');if(p.r==='legs'||p.r==='feet')t.push('leg');p.t=t;});
+/* general facts */
+var FACT=[[/Vertebra|vertebra|Sacrum|Coccyx/,'The spine has 33 bones in a child and fewer when some fuse. It is both a stack of building blocks and a tube that guards the spinal cord.'],
+ [/^Rib|cartilage|Sternum|Manubrium|Xiphoid/,'The rib cage is built to move. It widens a little with every breath, so it is a working part of breathing and not only a shield.'],
+ [/carpal|Carpal|metacarpal|Finger|Thumb|Index|Middle|Ring|Little/,'Each hand has 27 bones. That is what lets it do both fine work, like writing, and strong work, like gripping.'],
+ [/Talus|Calcaneus|Navicular|Cuboid|cuneiform|Metatarsal|Toe|toe/,'Each foot has 26 bones. The two feet together hold about a quarter of all the bones in the body.'],
+ [/Femur|Tibia|Fibula|Patella|femur|Femoral/,'The bones of the leg carry your whole weight with every step, and they grow stronger when they are used.'],
+ [/Skull|Face|Mandible/,'The skull is made of many bones joined together. Only the lower jaw moves.'],
+ [/Humerus|Radius|Ulna|Clavicle|Scapula|Elbow/,'The arm hangs from the shoulder blade, not from the ribs. That is why the shoulder can move in almost every direction.'],
+ [/Ilium|Ischium|Pubic|Acetabulum/,'The pelvis carries the weight of the upper body to the legs and shields the organs below the belly.']];
+var FACTL={bones:'Bones are alive. They are rebuilt all through life, and they get stronger when they carry a load.',muscles:'A muscle can only pull, never push. That is why muscles work in pairs: one pulls one way, its partner pulls back.',nerves:'Nerves are cables of long cells. They carry signals both ways: feelings and movement in the body, orders back out.',vessels:'Arteries carry blood away from the heart, and veins bring it back. Every part of you is within reach of a vessel.',organs:'Organs are working parts with one main job each, and they talk to each other all the time through nerves and chemical signals.',glands:'Glands make hormones, which are chemical messages sent through the blood.'};
+/* connections: plain text, then either a page or an action. Only things the map’s pages actually say, or common anatomy. */
+var C={
+ mov:['Walking, strength training and anything that raises your pulse lifted mood in a large review. The kind mattered less than finding one you will keep doing.','Movement','need/movement.html'],
+ core:['Strength training worked about as well as walking or yoga for mood, and fewer people dropped out of it.','Movement','need/movement.html'],
+ sit:['Sitting a lot goes with poorer health, but only among the least active. The most active people showed no extra risk.','Movement','need/movement.html'],
+ out:['Exercise outdoors beat doing nothing by a large amount, though not exercise indoors. People living near more green space tend to have better mood.','A safe place','need/safe-place.html'],
+ neck:['A tight neck, shoulders or jaw often come with being on edge. Relaxation training, which lets the body loosen step by step, eased anxiety by a medium amount.','Relaxation','mindbody/relaxation.html'],
+ br:['Slow breathing settles the heartbeat. Breathing guided by a heart-rate sensor lowered stress and anxiety by a large amount in 24 studies.','Breathing','mindbody/breathing.html'],
+ touch:['Hands are how we touch. Wanted touch from another person helped a little with pain, anxiety and low mood.','Touch','need/touch.html'],
+ skin:['Touch only counts when it is wanted, and it helped more when it came from a person than from an object.','Touch','need/touch.html'],
+ light:['Daylight, especially in the morning, helps set your body clock. Regular days keep the clock steady.','Rhythm and light','need/rhythm-light.html'],
+ gut:['The gut and the brain talk to each other. For mood the evidence is still early: so far a cautious maybe.','Gut and mind','mindbody/gut.html'],
+ food:['People who eat a lot of ultra-processed food tend to feel worse, though this shows a link, not a cause.','Food','need/food.html'],
+ stress:['Short stress prepares the body. Stress that never ends gradually wears the defences down.','Stress','mindbody/stress.html'],
+ horm:['Cortisol is a little higher in depression on average. Two famous stories, oxytocin as the love hormone and serotonin as the happiness chemical, hold up much less well.','Hormones','mindbody/hormones.html'],
+ heart:['The beat-to-beat rhythm of the heart carries a message about how settled the body is.','Heart rhythm and calm','mindbody/vagus.html'],
+ inf:['In some people with depression the body’s alarm of inflammation stays a little raised. It is one possible route between body and mind.','Inflammation','mindbody/inflammation.html'],
+ reg:['What you do with a feeling matters about as much as the feeling itself.','How you handle feelings','mindbody/regulation.html'],
+ sleep:['When people were helped to sleep better, mood, anxiety and stress improved. This is one of the best-supported links on the map.','Sleep','need/sleep.html'],
+ calm:['A calm body tells the brain it is safe. Slow breathing is the easiest way to send that message.','Breathing','mindbody/breathing.html'],
+ anger:{a:'feel',f:'anger',x:'People colour the hands and arms as more active when they are angry.'},
+ sad:{a:'feel',f:'sad',x:'People colour the arms and hands as less active when they are sad.'}
+};
+/* which connections go with which part (regex on the name, first matching rule's list is used, plus layer fallback) */
+var RULES=[
+ [/Quadriceps|Rectus femoris|Vastus|Hamstring|Biceps femoris|Semi|Gluteus|Sartorius|Adductor|Gracilis|Tensor|Gastrocnemius|Soleus|Tibialis|Peroneus|Extensor digitorum longus|Achilles|Intrinsic foot/,['mov','out','sleep'].slice(0,2)],
+ [/Iliopsoas/,['sit','mov']],
+ [/Femur|Femoral|Tibia|Fibula|Patella|malleolus|Talus|Calcaneus|Navicular|Cuboid|cuneiform|Metatarsal|Toe|Foot arch/,['mov','out']],
+ [/Sciatic|Tibial|fibular|Femoral and saphenous|Digital nerves of the foot|Lumbosacral/,['mov','calm']],
+ [/Femoral artery|Popliteal|Leg veins|saphenous vein|Small saphenous/,['mov','heart']],
+ [/Trapezius|Sternocleido|Splenius|Masseter|Rhomboid|Temporalis|Mandible/,['neck','calm']],
+ [/Pectoralis|Serratus|Intercostal|^Rib|Rib cartilage|Costal|Sternum|Manubrium|Xiphoid|Phrenic/,['br','calm']],
+ [/Rectus abdominis|oblique|Latissimus|Erector|Gluteus medius/,['core','mov']],
+ [/Deltoid|Biceps brachii|Triceps|Brachioradialis|Forearm|Humerus|Radius|Ulna|Elbow|Clavicle|Scapula|Brachial/,['touch','mov']],
+ [/Thenar|Hypothenar|Interosseous|Carpal|Wrist|Palm|Finger|Thumb|Digital nerves of the hand|Median|Ulnar|Radial nerve|Radial artery|Subclavian|Veins of the arm/,['touch','mov']],
+ [/Vertebra|Sacrum|Coccyx|Spinal cord/,['calm','sleep']],
+ [/Sympathetic chain/,['stress','calm']],
+ [/Vagus/,['calm','heart']],
+ [/Solar plexus/,['gut','stress']],
+ [/Skull|Face bones/,['reg','sleep']],
+ [/Brain|Cerebell/,['reg','sleep']],
+ [/Pituitary|Thyroid/,['horm','light']],
+ [/Adrenal|Kidney/,['stress','horm']],
+ [/Spleen/,['stress','inf']],
+ [/Stomach|intestine|Liver|Pancreas|Gallbladder|Esophagus|Rectum/,['gut','food']],
+ [/Bladder|Ilium|Ischium|Pubic|Acetabulum/,['mov','calm']],
+ [/Aorta|Inferior vena|Superior vena|Carotid|Jugular/,['heart','calm']],
+ [/Heart/,['heart','br']],[/Lungs|Diaphragm/,['br','calm']]
+];
+var FALL={bones:['mov'],muscles:['neck','mov'],nerves:['calm'],vessels:['heart'],organs:['gut'],glands:['horm']};
+function connsFor(p){var li=null;RULES.some(function(r){if(r[0].test(p.n)){li=r[1];return true}});li=(li||FALL[p.l]||[]).slice();
+  if(p.t.indexOf('hand')>-1||p.t.indexOf('arm')>-1){if(li.indexOf('anger')<0)li.push('anger');if(li.indexOf('sad')<0)li.push('sad');}
+  return li.slice(0,4).map(function(k){return C[k]});}
+function factFor(p){var f=null;FACT.some(function(r){if(r[0].test(p.n)){f=r[1];return true}});return f||FACTL[p.l];}
+var FREG={anger:['head','chest','hand','arm'],fear:['chest'],anx:['chest','throat','stomach'],sad:['arm','hand','leg'],joy:['*'],love:['*'],disgust:['stomach','throat'],shame:['stomach','throat'],jeal:['stomach']};
+var RGW={head:'head',chest:'chest',stomach:'stomach',throat:'throat',arm:'arms',hand:'hands',leg:'legs'};
+/* layer introductions (shown when you switch a layer on) */
+var LINTRO={skin:['The outside','Skin is the body’s largest organ. It is where touch and daylight reach you, and it is drawn here as a glass shell so you can see inside.',['skin','light']],
+ bones:['Bones: the frame','The skeleton holds you up, protects soft organs and gives muscles something to pull on.',['mov','out']],
+ muscles:['Muscles: the movers','Muscles turn signals from the nerves into movement. They also hold posture and tense up when you are on edge.',['neck','mov']],
+ nerves:['Nerves: the wiring','The brain and spinal cord send orders out and take feelings in through nerves. The vagus nerve links brain, heart and gut.',['calm','stress']],
+ vessels:['Blood vessels: the supply lines','Arteries (red) carry blood out from the heart and veins (blue) bring it back, with oxygen, food and hormones on the way.',['heart','mov']],
+ organs:['Organs: the working parts','Each organ has one main job, from breathing to digesting. They share signals with the brain all the time.',['gut','br']],
+ glands:['Glands: the chemical messengers','Glands release hormones into the blood. They help set your energy, your stress response and your body clock.',['horm','stress']]};
+
 /* ---------- pulses on the vagus nerve ---------- */
 var pulseTex=(function(){var c=document.createElement('canvas');c.width=c.height=32;var x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,246,200,1)');g.addColorStop(.4,'rgba(245,190,70,.7)');g.addColorStop(1,'rgba(245,190,70,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c);})();
 var pulses=[];vagusPaths.forEach(function(cur,ci){for(var i=0;i<4;i++){var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:pulseTex,transparent:true,depthWrite:false,depthTest:false}));sp.scale.set(.05,.05,1);sp.renderOrder=20;root.add(sp);pulses.push({s:sp,c:cur,o:i/4+ci*.12});}});
@@ -623,7 +737,7 @@ var pulses=[];vagusPaths.forEach(function(cur,ci){for(var i=0;i<4;i++){var sp=ne
 var LAY={skin:true,organs:true,nerves:true,glands:true,muscles:false,bones:false,vessels:false};
 function applyLayers(){groups.organs.visible=LAY.organs;groups.nerves.visible=LAY.nerves;groups.glands.visible=LAY.glands;groups.muscles.visible=LAY.muscles;groups.bones.visible=LAY.bones;groups.vessels.visible=LAY.vessels;skin.visible=LAY.skin;edge.visible=LAY.skin;pulses.forEach(function(p){p.s.visible=LAY.nerves;});
   document.querySelectorAll('.lchip').forEach(function(c){c.setAttribute('aria-pressed',LAY[c.dataset.l]?'true':'false')});}
-document.querySelectorAll('.lchip').forEach(function(c){c.onclick=function(){LAY[c.dataset.l]=!LAY[c.dataset.l];applyLayers();};});
+document.querySelectorAll('.lchip').forEach(function(c){c.onclick=function(){var l=c.dataset.l;LAY[l]=!LAY[l];applyLayers();showLayerIntro(l);renderBrowse();};});
 applyLayers();
 /* ---------- feelings (only what published maps report) ---------- */
 var TH=[0,.85,.03,.07,1],CH=[0,.72,.04,.18,1],ST=[0,.57,.04,.16,1];
@@ -685,10 +799,10 @@ document.querySelectorAll('.cchip').forEach(function(c){c.onclick=function(){var
 var xray=false;
 function setXray(on){xray=on;MUSMATS.forEach(function(m){m.opacity=on?.3:.92;m.depthWrite=!on;});var b=document.getElementById('xray');if(b)b.setAttribute('aria-pressed',on?'true':'false');}
 var PRE={skel:{skin:0,bones:1},musc:{skin:0,muscles:1},nerv:{skin:0,nerves:1,bones:1},org:{skin:1,organs:1,glands:1},circ:{skin:0,vessels:1,organs:1},all:{skin:1,bones:1,nerves:1,vessels:1,organs:1,glands:1}};
-document.querySelectorAll('.pchip').forEach(function(c){c.onclick=function(){var p=PRE[c.dataset.p];Object.keys(LAY).forEach(function(k){LAY[k]=!!p[k];});feelSel=null;showBlobs(null);applyLayers();setXray(c.dataset.p==='all'||c.dataset.p==='nerv'||c.dataset.p==='circ');document.querySelectorAll('.pchip').forEach(function(d){d.setAttribute('aria-pressed',d===c?'true':'false')});select(null);};});
+document.querySelectorAll('.pchip').forEach(function(c){c.onclick=function(){var p=PRE[c.dataset.p];Object.keys(LAY).forEach(function(k){LAY[k]=!!p[k];});feelSel=null;showBlobs(null);applyLayers();setXray(c.dataset.p==='all'||c.dataset.p==='nerv'||c.dataset.p==='circ');var lb=document.getElementById('layerbox');if(lb)lb.hidden=true;renderBrowse();document.querySelectorAll('.pchip').forEach(function(d){d.setAttribute('aria-pressed',d===c?'true':'false')});select(null);};});
 var xb=document.getElementById('xray');if(xb)xb.onclick=function(){setXray(!xray)};
-var RGN={whole:[0,4.3],head:[.9,2.0],chest:[.74,2.7],belly:[.58,2.8],hips:[.47,2.7],arms:[.62,3.4],legs:[.27,3.4],feet:[.05,2.1]};
-document.querySelectorAll('.rchip').forEach(function(c){c.onclick=function(){var r=RGN[c.dataset.r];cur=null;panel.hidden=true;setHi(null);fly({y:c.dataset.r==='whole'?0:(r[0]-.5)*U,d:c.dataset.r==='whole'?homeD():r[1],ph:1.5});document.querySelectorAll('.rchip').forEach(function(d){d.setAttribute('aria-pressed',d===c?'true':'false')});};});
+var RGN={whole:[0,4.3],head:[.9,2.0],chest:[.74,2.7],belly:[.58,2.8],arms:[.62,3.4],legs:[.28,3.5],feet:[.05,2.1]};
+document.querySelectorAll('.rchip').forEach(function(c){c.onclick=function(){var k=c.dataset.r,r=RGN[k];cur=null;panel.hidden=true;setHi(null);curArea=k;fly({y:k==='whole'?0:(r[0]-.5)*U,d:k==='whole'?homeD():r[1],ph:1.5});document.querySelectorAll('.rchip').forEach(function(d){d.setAttribute('aria-pressed',d===c?'true':'false')});renderBrowse();};});
 /* ---------- camera: orbit, pinch, wheel ---------- */
 var cam={th:.35,ph:1.48,d:4.3,y:0},HOME={th:.35,ph:1.48,d:4.3,y:0};
 function homeD(){var a=stage.clientWidth/stage.clientHeight;return a<.8?6.2:4.3}
@@ -712,18 +826,47 @@ cv.addEventListener('wheel',function(e){e.preventDefault();cam.d=Math.min(9,Math
 var ray=new THREE.Raycaster(),pm=new THREE.Vector2(9,9);
 function pickAt(){ray.setFromCamera(pm,camera);var vis=pick.filter(function(m){var p=m.parent,ok=true;while(p){if(p.visible===false)ok=false;p=p.parent;}return ok;});var hit=ray.intersectObjects(vis,false)[0];return hit?hit.object.userData.key:null;}
 var panel=document.getElementById('panel');
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* ---------- panel for a part: what it is, good to know, how it connects ---------- */
+function connHTML(list){return '<ul class="cn">'+list.map(function(c){if(c.a==='feel')return '<li>'+esc(c.x)+' <button type="button" class="lk" data-f="'+c.f+'">See it on the body →</button></li>';return '<li>'+esc(c[0])+' <a href="'+c[2]+'">'+esc(c[1])+' →</a></li>';}).join('')+'</ul>';}
+function dynLines(p){var out=[];
+  if(feelSel&&feelSel!=='check'&&FEEL[feelSel]){var fr=FREG[feelSel]||[];if(fr[0]==='*')out.push('With <b>'+esc(FEEL[feelSel].t)+'</b> selected: people report it across the whole body, including here.');else{var hit=fr.filter(function(t){return p.t.indexOf(t)>-1}).map(function(t){return RGW[t]});if(hit.length)out.push('With <b>'+esc(FEEL[feelSel].t)+'</b> selected: people report it in the '+esc(hit.join(' and '))+', which is where this part sits.');}}
+  var ck=Object.keys(ckSel).filter(function(k){return ckSel[k]});
+  if(ck.length){var M2={throat:['throat'],chest:['chest'],stomach:['stomach'],arms:['arm','hand'],heavy:['arm','leg'],whole:['*']};var h2=ck.filter(function(k){return M2[k][0]==='*'||M2[k].some(function(t){return p.t.indexOf(t)>-1})}).map(function(k){return RG[k].t.toLowerCase()});
+    if(h2.length)out.push('You said you feel something here: <b>'+esc(h2.join(', '))+'</b>. This part is in that area.');}
+  return out;}
+function showPart(k){var p=PART[k];if(!p)return false;var z=p.z?ZONES[p.z]:null;var area=(AREAS.filter(function(a){return a[0]===p.r})[0]||[0,''])[1];
+  var f=factFor(p),dyn=dynLines(p),cs=connsFor(p);
+  panel.hidden=false;panel.innerHTML='<div class="k"><i class="kd" data-l="'+p.l+'"></i>'+esc(LAYN[p.l])+(area?' · '+esc(area):'')+'</div><h2>'+esc(p.n)+'</h2><p>'+esc(p.d)+'</p>'+
+   (dyn.length?'<div class="dyn">'+dyn.map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>':'')+
+   (f?'<div class="gk">Good to know</div><p class="gn">'+esc(f)+'</p>':'')+
+   (cs.length?'<div class="gk">How it connects</div>'+connHTML(cs):'')+
+   '<div class="act">'+(z?'<a class="go" href="'+z.h+'">Open the page →</a> ':'')+'<button type="button" class="back" id="back">Back to the whole body</button></div>';
+  document.getElementById('back').onclick=function(){select(null)};
+  panel.querySelectorAll('.lk').forEach(function(b){b.onclick=function(){setFeel(b.dataset.f);showPart(k);};});
+  return true;}
 function select(k){
-  cur=k;var z=ZONES[k],pt=PART[k];
-  if(pt){var mesh=pick.filter(function(m){return m.userData.key===k})[0],ctr=new THREE.Vector3();if(mesh){mesh.geometry.computeBoundingSphere();ctr.copy(mesh.geometry.boundingSphere.center).applyMatrix4(mesh.matrixWorld);}
-    var lk=LINK[pt.l];panel.hidden=false;panel.innerHTML='<div class="k"><i class="kd" data-l="'+pt.l+'"></i>'+esc(LAYN[pt.l])+'</div><h2>'+esc(pt.n)+'</h2><p>'+esc(pt.d)+'</p>'+(lk?'<a class="go" href="'+lk[1]+'">'+esc(lk[0])+' →</a> ':'')+'<button type="button" class="back" id="back">Back to the whole body</button>';
-    document.getElementById('back').onclick=function(){select(null)};setHi(null);fly({d:2.4,y:ctr.y});return;}
+  cur=k;var pt=PART[k];
+  if(pt){showPart(k);setHi(null);var z=pt.z?ZONES[pt.z]:null;fly(z?{d:z.zoom||3.2,y:(z.y-.5)*U,ph:1.5}:{d:2.4,y:pt.cy});return;}
+  var z=ZONES[k];
   if(!z){panel.hidden=true;fly({th:HOME.th,ph:HOME.ph,d:homeD(),y:0});setHi(null);return;}
-  panel.hidden=false;panel.innerHTML='<div class="k">'+esc(z.kind)+'</div><h2>'+esc(z.t)+'</h2><p>'+esc(z.d)+'</p><a class="go" href="'+z.h+'">Open this page →</a> <button type="button" class="back" id="back">Back to the whole body</button>';
+  panel.hidden=false;panel.innerHTML='<div class="k">'+esc(z.kind)+'</div><h2>'+esc(z.t)+'</h2><p>'+esc(z.d)+'</p><div class="act"><a class="go" href="'+z.h+'">Open this page →</a> <button type="button" class="back" id="back">Back to the whole body</button></div>';
   document.getElementById('back').onclick=function(){select(null)};
   setHi(k);fly({d:z.zoom||3.2,y:(z.y-.5)*U,ph:1.5});
   document.querySelectorAll('.zchip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.z===k?'true':'false')});
 }
+/* ---------- layer introduction and browse-by-area ---------- */
+var curArea=null,LORD=['bones','muscles','nerves','vessels','organs','glands'];
+function showLayerIntro(l){var b=document.getElementById('layerbox');if(!b)return;var I=LINTRO[l];if(!I||!LAY[l]){b.hidden=true;return;}b.hidden=false;b.innerHTML='<div class="k"><i class="kd" data-l="'+l+'"></i>'+esc(I[0])+'</div><p>'+esc(I[1])+'</p>'+connHTML(I[2].map(function(x){return C[x]}));}
+function renderBrowse(){var b=document.getElementById('browse');if(!b)return;var act=LORD.filter(function(l){return LAY[l]});
+  if(!act.length){b.innerHTML='<p class="bh">Switch on a layer above, then choose an area to see what you can explore there.</p>';return;}
+  if(!curArea||curArea==='whole'){b.innerHTML='<p class="bh">Choose an area above to list its parts. Or just turn the body and tap anything.</p>';return;}
+  var html='',any=false;act.forEach(function(l){var seen={},items=[];Object.keys(PART).forEach(function(k){var p=PART[k];if(p.l!==l||!p.f||!p.m)return;var inA=(p.r==='all')?(curArea==='head'||curArea==='chest'||curArea==='belly'):(curArea==='legs'?(p.r==='legs'||p.r==='feet'):p.r===curArea);if(!inA)return;if(seen[p.f])return;seen[p.f]=1;items.push([k,p]);});
+    items.sort(function(a,b){return b[1].h-a[1].h});if(!items.length)return;any=true;
+    html+='<div class="bg"><div class="bt"><i class="kd" data-l="'+l+'"></i>'+esc(LAYN[l])+(l==='vessels'?'s':l==='glands'||l==='bones'||l==='muscles'||l==='nerves'||l==='organs'?'s':'')+'</div><div class="bl">'+items.map(function(it){return '<button type="button" class="bi" data-k="'+it[0]+'">'+esc(it[1].f)+'</button>'}).join('')+'</div></div>';});
+  b.innerHTML=any?html:'<p class="bh">Nothing from the layers you have switched on sits in this area. Try another layer.</p>';
+  b.querySelectorAll('.bi').forEach(function(x){x.onclick=function(){select(x.dataset.k)};});}
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function setHi(k){document.querySelectorAll('.zchip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.z===k?'true':'false')});}
 document.querySelectorAll('.zchip').forEach(function(c){c.onclick=function(){select(cur===c.dataset.z?null:c.dataset.z)};});
 document.getElementById('whole').onclick=function(){select(null)};
@@ -760,7 +903,7 @@ var layer=document.getElementById('pills'),PILLS=[];
 Object.keys(ZONES).forEach(function(k){var z=ZONES[k];if(!z.pill)return;var b=document.createElement('button');b.type='button';b.className='pill';b.innerHTML='<i></i>'+z.t;b.setAttribute('aria-label',z.t);b.onclick=function(){select(k)};
   b.onmouseenter=function(){hov=k};b.onmouseleave=function(){hov=null};layer.appendChild(b);
   PILLS.push({key:k,el:b,pos:B(z.pill[0],z.pill[1],z.pill[2]),side:z.pill[0]<0?-1:1});});
-size();cam.d=homeD();
+size();cam.d=homeD();renderBrowse();
 requestAnimationFrame(frame);
 })();
 </script><!--SB--><section class="sbar" aria-labelledby="sbt"><div class="wrap"><div class="sbox">
