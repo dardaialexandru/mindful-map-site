@@ -278,6 +278,10 @@ nav.main a.sos{border:1px solid #B4553F;border-radius:999px;padding:2px 11px;col
 .sysbox .gk{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:12px 0 3px}.sysb,.sysc{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:700 .88rem var(--sans);cursor:pointer}.sysb:hover,.sysc:hover{border-color:var(--gold);background:var(--gold-tint)}
 @media (max-width:720px){.modes{grid-template-columns:1fr}}
 .ctrls[data-mode=edu] #feelsec{display:none}.ctrls[data-mode=mind] #feelsec{display:grid}
+.row[hidden],.feelbox[hidden]{display:none!important}
+.etab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:700 .88rem var(--sans);cursor:pointer}.etab:hover{border-color:var(--gold);background:var(--gold-tint)}
+.sysbox .go{display:inline-block;background:var(--gold);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:9px 18px;font-size:.92rem;margin-top:6px}
+.sysbox .nl .lk{background:none;border:0;padding:0;cursor:pointer;color:var(--gold);font:700 .9rem var(--sans);text-decoration:underline}
 .bmw .pill,.bmw .tool,.bmw button{text-transform:none;letter-spacing:0}.bmsrc{max-width:760px;padding-top:28px;padding-bottom:28px}.bmsrc h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 8px}.bmsrc h3{font-family:var(--serif);font-size:1.2rem;margin:18px 0 6px}.bmsrc p{color:#5C5545;line-height:1.6}.bmw{margin-top:0}</style><main class="bmw" id="main"><div class="modes" id="modes" data-mode="none"><button type="button" class="modeb" data-m="mind" aria-pressed="false"><b>Mind and body</b><span>See how the gut, hormones and feelings link with the mind, sketched on the body.</span></button><button type="button" class="modeb" data-m="edu" aria-pressed="false"><b>Learn the body</b><span>The complete body. Pick a system and see what it does and how it connects with every other.</span></button></div>
 <div class="stagewrap"><div id="stage" role="region" aria-label="Interactive 3D human body">
 <canvas id="gl" aria-hidden="true"></canvas><div id="pills"></div>
@@ -287,13 +291,13 @@ nav.main a.sos{border:1px solid #B4553F;border-radius:999px;padding:2px 11px;col
 <div class="hintx">Drag to turn · scroll to zoom</div>
 </div>
 <div class="ctrls" data-mode="none">
-<div class="syspick m-edu"><div class="lead2">Start with a system, or use the views below.</div><div class="row" id="syschips"></div><div id="sysbox" class="feelbox sysbox" hidden></div><div id="pairbox" class="feelbox pairbox" hidden></div></div>
+<div class="syspick m-edu"><div class="row"><span>Start with</span><button type="button" class="etab" data-e="sys" aria-pressed="true">A system</button><button type="button" class="etab" data-e="need" aria-pressed="false">A need of the body</button></div><div class="row" id="syschips"></div><div class="row" id="needchips" hidden></div><div id="needbox" class="feelbox sysbox" hidden></div><div id="sysbox" class="feelbox sysbox" hidden></div><div id="pairbox" class="feelbox pairbox" hidden></div></div>
 <div class="tabs m-edu" role="tablist" aria-label="Choose a system of the body"><button type="button" class="pchip" data-p="skel" aria-pressed="false">Skeleton</button><button type="button" class="pchip" data-p="musc" aria-pressed="false">Muscles</button><button type="button" class="pchip" data-p="nerv" aria-pressed="false">Nerves</button><button type="button" class="pchip" data-p="circ" aria-pressed="false">Blood</button><button type="button" class="pchip" data-p="org" aria-pressed="false">Organs</button><button type="button" class="pchip" data-p="feel" hidden></button></div>
 <div class="bar m-edu"><div class="srch"><input id="q" type="search" placeholder="Find any part: femur, biceps, sciatic nerve…" aria-label="Search for a body part" autocomplete="off"><div id="qres" class="qres" hidden></div></div>
 <div class="opts"><button type="button" class="lchip" data-l="skin" aria-pressed="false"><i class="kd" data-l="skin"></i>Skin</button><button type="button" class="lchip" data-l="bones" aria-pressed="false"><i class="kd" data-l="bones"></i>Bones behind</button><button type="button" class="pchip" id="xray" aria-pressed="false">See-through</button></div></div>
 <div class="row zoomrow m-edu"><span>Go to</span><button type="button" class="rchip" data-r="whole" aria-pressed="false">Whole body</button><button type="button" class="rchip" data-r="head" aria-pressed="false">Head and neck</button><button type="button" class="rchip" data-r="chest" aria-pressed="false">Chest</button><button type="button" class="rchip" data-r="belly" aria-pressed="false">Belly</button><button type="button" class="rchip" data-r="arms" aria-pressed="false">Arms and hands</button><button type="button" class="rchip" data-r="legs" aria-pressed="false">Legs</button><button type="button" class="rchip" data-r="feet" aria-pressed="false">Feet</button></div>
 <div id="feelsec" class="m-mind">
-<div class="row"><span>Body</span><button type="button" class="zchip" data-z="gut" aria-pressed="false">Gut and mind</button><button type="button" class="zchip" data-z="hormones" aria-pressed="false">Hormones</button></div>
+<div class="row"><span>Links</span><button type="button" class="zchip" data-z="gut" aria-pressed="false">Gut and mind</button><button type="button" class="zchip" data-z="hormones" aria-pressed="false">Hormones</button><button type="button" class="zchip" data-z="stress" aria-pressed="false">Stress</button><button type="button" class="zchip" data-z="vagus" aria-pressed="false">Heart rhythm</button><button type="button" class="zchip" data-z="lungs" aria-pressed="false">Breathing</button><button type="button" class="zchip" data-z="relax" aria-pressed="false">Relaxation</button><button type="button" class="zchip" data-z="inflammation" aria-pressed="false">Inflammation</button><button type="button" class="zchip" data-z="brain" aria-pressed="false">Handling feelings</button></div>
 <p class="lead2">Emotions: people in many countries marked where on a body outline they feel each one. These maps are averages of what people report, not scans.</p>
 <div class="row"><span>Feeling</span><button type="button" class="fchip" data-f="anger" aria-pressed="false">Anger</button><button type="button" class="fchip" data-f="fear" aria-pressed="false">Fear</button><button type="button" class="fchip" data-f="anx" aria-pressed="false">Anxiety</button><button type="button" class="fchip" data-f="sad" aria-pressed="false">Sadness</button><button type="button" class="fchip" data-f="joy" aria-pressed="false">Happiness</button><button type="button" class="fchip" data-f="love" aria-pressed="false">Love</button><button type="button" class="fchip" data-f="disgust" aria-pressed="false">Disgust</button><button type="button" class="fchip" data-f="shame" aria-pressed="false">Shame</button><button type="button" class="fchip" data-f="jeal" aria-pressed="false">Jealousy</button></div>
 <div id="feelbox" class="feelbox" hidden></div>
@@ -990,6 +994,11 @@ function select(k){
   document.querySelectorAll('.zchip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.z===k?'true':'false')});
 }
 
+
+/* ---------- highlight helper for the education mode ---------- */
+window.__bm={glow:function(spec){pick.forEach(function(me){var m=me.material,p=PART[me.userData.key];if(!m||!m.emissive||!p)return;if(!m.userData.em0)m.userData.em0=m.emissive.clone();
+   var on=spec&&spec.some(function(q){return q.l===p.l&&(!q.re||q.re.test(p.n))});m.emissive.copy(on?new THREE.Color(0x9A6A10):m.userData.em0);});},
+ layers:function(o){Object.keys(LAY).forEach(function(k){LAY[k]=!!o[k];});applyLayers();},select:function(k){select(k)},fly:fly};
 /* ---------- search any part ---------- */
 (function(){var q=document.getElementById('q'),res=document.getElementById('qres');if(!q||!res)return;
  var IDX=Object.keys(PART).map(function(k){return {k:k,n:PART[k].n,l:PART[k].l}});
@@ -1063,6 +1072,30 @@ var SYS={
  musc:{t:'Muscles',tab:'musc',what:'About 600 muscles that pull on bones to move you, hold your posture and make heat.',inf:['Move the body and hold it upright.','Squeeze veins to push blood back to the heart, especially in the legs.','Take up much of the sugar from a meal.','Tense up when you are on edge, and let go when you are safe.']},
  skel:{t:'Skeleton',tab:'skel',what:'The frame of about 200 bones. It is alive and rebuilt all through life.',inf:['Holds you up and protects the brain, heart and lungs.','Gives muscles something to pull on.','Stores calcium and makes blood cells in the marrow.']},
  imm:{t:'Immune system',tab:'org',what:'Defence cells, lymph nodes and the spleen. They find germs and clear damage.',inf:['Fights infection and helps wounds heal.','Sends signals that make you tired and less hungry when you are ill.','When inflammation stays raised for long, it goes with low mood in some people. It is one possible route, not the cause in everyone.']}};
+
+var NEED={
+ sleep:{t:'Sleep',ev:'Shown to help · solid evidence',url:'need/sleep.html',what:'Enough, and at regular hours. The body’s daily reset.',lay:{organs:1,glands:1},glow:[{l:'organs',re:/Brain|Heart/},{l:'glands'}],
+  body:[['nerv','The brain does its housekeeping and helps sort the day’s memories. After short or broken sleep the next day tends to feel heavier.'],['horm','Melatonin rises in the evening and cortisol is lowest at night, climbing towards morning. Irregular hours blur this rhythm.'],['circ','Heart rate and blood pressure normally dip at night, which gives the heart a rest.'],['imm','Defences are rebuilt during sleep, and poor sleep tends to go with more inflammation.']],
+  sure:'When people were helped to sleep better, mood, anxiety and stress improved by a medium amount (65 trials). The benefit looks smaller after six months.'},
+ movement:{t:'Movement',ev:'Some evidence · small studies, low certainty',url:'need/movement.html',what:'Walking, strength, anything that raises your pulse.',lay:{muscles:1,bones:1,organs:1},glow:[{l:'muscles'},{l:'bones'},{l:'organs',re:/Heart|Lungs/}],
+  body:[['musc','Working muscles use sugar and oxygen, and the heart and lungs speed up to supply them. Calf muscles also squeeze the leg veins and push blood back up.'],['skel','Bones get stronger when they carry a load.'],['circ','Regular activity trains the heart and keeps blood vessels flexible.'],['nerv','Movement is also a message to the brain. Every kind of exercise lifted low mood in a review of 218 studies, and the kind mattered less than keeping it up.']],
+  sure:'Exercise probably lifts mood, but most studies were small and the certainty is low. We cannot say by how much.'},
+ food:{t:'Food',ev:'Observed link · a cause is not shown',url:'need/food.html',what:'What and how you eat.',lay:{organs:1,glands:1},glow:[{l:'organs',re:/Stomach|intestine|Liver|Pancreas|Gallbladder|Esophagus|Rectum/}],
+  body:[['dig','The gut breaks food down and takes in what the body needs. The liver and pancreas handle sugar and fat.'],['horm','Insulin from the pancreas and hormones from the gut set hunger, fullness and blood sugar.'],['nerv','The gut’s own nerves report back to the brain. For mood the evidence is still early: so far a cautious maybe.'],['imm','A large part of the immune system sits in the gut wall.']],
+  sure:'People who eat a lot of ultra-processed food tend to feel worse, but this is a link, not proof. Good trials are few.'},
+ rhythm:{t:'Rhythm and light',ev:'Some evidence · mostly questionnaires',url:'need/rhythm-light.html',what:'Regular days and daylight, especially in the morning.',lay:{organs:1,glands:1},glow:[{l:'organs',re:/Eye|Brain/},{l:'glands'}],
+  body:[['nerv','Light enters the eyes and a small clock in the brain keeps the body on a roughly 24-hour schedule.'],['horm','The clock times melatonin at night and cortisol in the morning.'],['dig','Even digestion follows a daily rhythm.']],
+  sure:'Regular sleep and wake times look like the safest advice. Bright-light therapy helped low mood in 31 small studies, with doubts about how fair the comparison was.'},
+ touch:{t:'Touch',ev:'Some evidence · short-term effects',url:'need/touch.html',what:'Wanted, and often.',lay:{skin:1,nerves:1},glow:[{l:'nerves',re:/Median|Ulnar|Radial|Digital|Vagus|Trigeminal|Musculocutaneous|Axillary/}],
+  body:[['nerv','Touch receptors in the skin send signals along nerves to the brain. Fingertips and lips have the most.'],['circ','In studies, wanted touch also lowered heart rate a little.']],
+  sure:'Wanted touch from another person helped pain, anxiety and low mood by a medium amount, in the short term. It only counts when you want it.'},
+ safe:{t:'A safe place',ev:'Some evidence · mostly observation',url:'need/safe-place.html',what:'Clean air, quiet, green space, somewhere you can rest.',lay:{organs:1},glow:[{l:'organs',re:/Lungs|Trachea|Heart|Brain|Diaphragm/}],
+  body:[['resp','The lungs take in whatever is in the air. Cleaner air went with better mood in a review of studies from 16 countries.'],['nerv','Quiet lets the brain switch off and sleep. The World Health Organization advises under 53 decibels of road noise by day and 45 at night.'],['horm','Constant noise or threat can keep the stress system switched on.']],
+  sure:'These studies only observe people, so they show links, not proof.'},
+ intimacy:{t:'Intimacy and reproduction',ev:'Not enough evidence yet · mostly summaries',url:'need/intimacy.html',what:'Closeness, sex, and children for those who want them.',lay:{organs:1,glands:1},glow:[{l:'glands'}],
+  body:[['horm','Desire and reproduction are steered by hormones from the pituitary gland and the sex glands. The reproductive organs are not drawn on this map yet.'],['nerv','Closeness also draws on the brain’s touch, reward and safety systems.']],
+  sure:'The page rates the evidence low. In one US survey, about weekly sex went with the most happiness, and parents and non-parents were about equally happy.'}};
+var NORD=['sleep','movement','food','rhythm','touch','safe','intimacy'];
 var ORD=['nerv','horm','dig','circ','resp','musc','skel','imm'];
 var P={
  'nerv|horm':['The hypothalamus in the brain tells the pituitary gland what to release, so a perceived threat can start a stress-hormone chain.','Back the other way, hormones change how nerves fire. Cortisol, thyroid hormone and sex hormones all shift mood, sleep and alertness.'],
@@ -1100,16 +1133,30 @@ var cur=null;
 function showPair(a,b){var t=pair(a,b);pbox.hidden=false;pbox.innerHTML='<div class="k">'+esc(SYS[a].t)+' ↔ '+esc(SYS[b].t)+'</div><p><b>'+esc(SYS[a].t)+' → '+esc(SYS[b].t)+'</b> '+esc(t[0])+'</p><p><b>'+esc(SYS[b].t)+' → '+esc(SYS[a].t)+'</b> '+esc(t[1])+'</p>';}
 function showSys(k){cur=k;var s=SYS[k];var b=document.querySelector('.pchip[data-p='+s.tab+']');if(b)b.click();
  sb.querySelectorAll('.sysb').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.s===k?'true':'false')});
- box.hidden=false;pbox.hidden=true;
- box.innerHTML='<div class="k">System</div><h3>'+esc(s.t)+'</h3><p>'+esc(s.what)+'</p><div class="gk">Main influences in the body</div><ul class="cn">'+s.inf.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="gk">How it connects with the others. Tap one.</div><div class="row">'+ORD.filter(function(o){return o!==k}).map(function(o){return '<button type="button" class="sysc" data-s="'+o+'">'+esc(SYS[o].t)+'</button>'}).join('')+'</div>';
- box.querySelectorAll('.sysc').forEach(function(x){x.onclick=function(){box.querySelectorAll('.sysc').forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});showPair(k,x.dataset.s)};});}
+ nb.hidden=true;if(window.__bm)window.__bm.glow(null);box.hidden=false;pbox.hidden=true;
+ var nd=NORD.filter(function(q){return NEED[q].body.some(function(b){return b[0]===k})});
+ box.innerHTML='<div class="k">System</div><h3>'+esc(s.t)+'</h3><p>'+esc(s.what)+'</p><div class="gk">Main influences in the body</div><ul class="cn">'+s.inf.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+(nd.length?'<div class="gk">Needs of the body that matter here</div><div class="row">'+nd.map(function(q){return '<button type="button" class="sysc nd" data-n="'+q+'">'+esc(NEED[q].t)+'</button>'}).join('')+'</div>':'')+'<div class="gk">How it connects with the others. Tap one.</div><div class="row">'+ORD.filter(function(o){return o!==k}).map(function(o){return '<button type="button" class="sysc" data-s="'+o+'">'+esc(SYS[o].t)+'</button>'}).join('')+'</div>';
+ box.querySelectorAll('.nd').forEach(function(x){x.onclick=function(){setE('need');showNeed(x.dataset.n)}});
+ box.querySelectorAll('.sysc:not(.nd)').forEach(function(x){x.onclick=function(){box.querySelectorAll('.sysc').forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});showPair(k,x.dataset.s)};});}
 sb.innerHTML=ORD.map(function(k){return '<button type="button" class="sysb" data-s="'+k+'" aria-pressed="false">'+esc(SYS[k].t)+'</button>'}).join('');
 sb.querySelectorAll('.sysb').forEach(function(x){x.onclick=function(){showSys(x.dataset.s)};});
+
+var nb=document.getElementById('needbox'),nc=document.getElementById('needchips');
+nc.innerHTML=NORD.map(function(k){return '<button type="button" class="sysb" data-n="'+k+'" aria-pressed="false">'+esc(NEED[k].t)+'</button>'}).join('');
+function showNeed(k){var n=NEED[k];box.hidden=true;pbox.hidden=true;nb.hidden=false;
+ nc.querySelectorAll('.sysb').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.n===k?'true':'false')});
+ if(window.__bm){window.__bm.layers(Object.assign({skin:0},n.lay));window.__bm.glow(n.glow);window.__bm.select(null);}
+ nb.innerHTML='<div class="k">Need of the body · '+esc(n.ev)+'</div><h3>'+esc(n.t)+'</h3><p>'+esc(n.what)+'</p><div class="gk">What it does in the body. Tap a system to learn more.</div><ul class="cn nl">'+n.body.map(function(b){return '<li><button type="button" class="lk" data-s="'+b[0]+'">'+esc(SYS[b[0]].t)+'</button> '+esc(b[1])+'</li>'}).join('')+'</ul><div class="gk">How sure we are</div><p>'+esc(n.sure)+'</p><p><a class="go" href="'+n.url+'">Open the page on '+esc(n.t.toLowerCase())+' →</a></p>';
+ nb.querySelectorAll('.lk').forEach(function(x){x.onclick=function(){setE('sys');showSys(x.dataset.s)}});}
+nc.querySelectorAll('.sysb').forEach(function(x){x.onclick=function(){showNeed(x.dataset.n)};});
+function setE(m){document.querySelectorAll('.etab').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.e===m?'true':'false')});sb.hidden=m!=='sys';nc.hidden=m!=='need';
+ if(m==='sys'){nb.hidden=true;if(window.__bm)window.__bm.glow(null);}else{box.hidden=true;pbox.hidden=true;}}
+document.querySelectorAll('.etab').forEach(function(b){b.onclick=function(){setE(b.dataset.e);if(b.dataset.e==='need')showNeed('sleep');}});
 /* modes */
 var modes=document.getElementById('modes'),ctr=document.querySelector('.ctrls');
 function setMode(m){modes.dataset.mode=m;ctr.dataset.mode=m;modes.querySelectorAll('.modeb').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===m?'true':'false')});
  var pan=document.getElementById('back');if(pan)pan.click();
- var hp=document.querySelector('.sovl p');if(hp)hp.textContent=m==='mind'?'How the gut, hormones and emotions link with the mind. Pick one.':'Pick a system, search for a part, or tap the body. Each part says what it does and how it links to the rest.';var t=m==='mind'?'feel':'skel';var c=document.querySelector('.pchip[data-p='+t+']');if(c)c.click();
+ var hp=document.querySelector('.sovl p');if(hp)hp.textContent=m==='mind'?'Eight ways body and mind link, plus where emotions sit in the body. Pick one.':'Pick a system, search for a part, or tap the body. Each part says what it does and how it links to the rest.';var t=m==='mind'?'feel':'skel';var c=document.querySelector('.pchip[data-p='+t+']');if(c)c.click();
  if(m==='edu'){box.hidden=true;pbox.hidden=true;sb.querySelectorAll('.sysb').forEach(function(x){x.setAttribute('aria-pressed','false')});}
  try{history.replaceState(null,'','#'+m)}catch(e){}}
 modes.querySelectorAll('.modeb').forEach(function(b){b.onclick=function(){setMode(b.dataset.m)};});
