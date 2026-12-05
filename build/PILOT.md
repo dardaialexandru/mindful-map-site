@@ -15,3 +15,13 @@ The translation workflow no longer runs automatically on pushes. The illustrated
 workflow ran, language redirects (`lang.js`) could send visitors to pages that do not exist. Switch translations on again
 only after the illustrated pages are covered (add them to the translator and test `/es/`, `/de/`, `/ro/`).
 - connections.html is now built by illustrated/connections_v2.py (do not let connect.py's hub_body overwrite it).
+
+## Search (Dec 2026)
+- search.html is built by illustrated/search_v2.py (meaning layer: illustrated/intent.py, EN/RO/ES phrases; crisis words show help lines first).
+- After ANY page rebuild run: python3 illustrated/search_index.py (marks pages for Pagefind and rebuilds /pagefind). Pagefind: cd /tmp/pf && npm i pagefind@1.
+- connections_v2.collect() now also reads the v2 feeling pages (li.fstop).
+
+## Search (Dec 2026)
+- search.html is built by illustrated/search_v2.py (meaning layer: illustrated/intent.py, EN/RO/ES phrases; crisis words show help lines first).
+- After ANY page rebuild run: python3 illustrated/search_index.py (marks pages for Pagefind and rebuilds /pagefind). Pagefind: cd /tmp/pf && npm i pagefind@1.
+- connections_v2.collect() now also reads the v2 feeling pages (li.fstop).

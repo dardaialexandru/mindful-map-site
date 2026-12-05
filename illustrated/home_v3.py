@@ -82,7 +82,7 @@ def run():
              '<h2 style="font-size:clamp(2rem,4vw,2.8rem);margin:0 0 8px">Where are you today?</h2>'
              '<p class="lede duo-intro">Each pair is one feeling seen from both sides. Pick the side that fits. The bright side shows what keeps it; the hard side shows which needs may sit behind it.</p>'
              f'<ul class="duo feelings">{lis}</ul>'
-             '<p class="duo-note">Anger, grief and awe have their own pages too: <a href="emotions.html">emotions, pleasant and unpleasant →</a> Or see where feelings sit in the body: <a href="bodymap.html">the body map →</a></p>'
+             '<p class="duo-note"><a href="search.html" style="font-weight:700">None of these fits? Say it in your own words, in English, Romanian or Spanish →</a></p><p class="duo-note">Anger, grief and awe have their own pages too: <a href="emotions.html">emotions, pleasant and unpleasant →</a> Or see where feelings sit in the body: <a href="bodymap.html">the body map →</a></p>'
              '<p class="note">In danger right now? <a href="help.html"><b>Get help now</b></a>.</p></div></section>')
     s = re.sub(r'<section class="steps" id="start">.*?</section>', lambda _m: steps, s, count=1, flags=re.S)
     # principles + your map band, before 'How sure'

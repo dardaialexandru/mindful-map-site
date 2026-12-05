@@ -37,6 +37,14 @@ def collect():
             ev = li.find(class_="ev")
             why = txt(li).replace(txt(h), "", 1).replace(txt(ev), "").strip()
             needs.append({"id": "need/" + a["href"].split("need/")[1][:-5], "why": why, "ev": txt(ev), "lv": level(txt(ev))})
+        for li in ([] if needs else m.find_all("li", class_="fstop")):  # v2 feeling pages: a numbered path of needs
+            a = li.select_one("h3 a[href]"); ev = li.find(class_="fev")
+            if not a or "need/" not in a["href"]: continue
+            ps = [p for p in li.select(".fb > p") if not p.get("class")]
+            cx = ev.find(class_="cx-ev") if ev else None
+            lv = int(next((c[1] for c in cx.get("class", []) if re.fullmatch(r"l[123]", c)), 0)) if cx else 0
+            lv = lv or level(txt(ev))
+            needs.append({"id": "need/" + a["href"].split("need/")[1][:-5], "why": txt(ps[0]) if ps else "", "ev": txt(ev), "lv": lv})
         D["feel"][slug] = {"name": txt(s.h1), "lede": txt(s.find(class_="lede")), "needs": needs}
     for f in sorted(glob.glob("need/*.html")):
         s = BeautifulSoup(open(f, encoding="utf-8").read(), "lxml"); slug = os.path.basename(f)[:-5]
