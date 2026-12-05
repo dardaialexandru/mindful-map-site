@@ -25,7 +25,7 @@ def mark(path):
     if not m:
         return False
     tag = m.group(0)
-    new = re.sub(r'\sdata-pagefind-[a-z]+="[^"]*"', "", tag)
+    new = re.sub(r'\sdata-pagefind-[a-z]+(?:="[^"]*")?', "", tag)
     new = new[:-1] + f' data-pagefind-body data-pagefind-filter="kind:{kind}" data-pagefind-meta="kind:{kind}">'
     s = s[:m.start()] + new + s[m.end():]
     for t in IGNORE:

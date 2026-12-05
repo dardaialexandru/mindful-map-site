@@ -25,3 +25,9 @@ only after the illustrated pages are covered (add them to the translator and tes
 - search.html is built by illustrated/search_v2.py (meaning layer: illustrated/intent.py, EN/RO/ES phrases; crisis words show help lines first).
 - After ANY page rebuild run: python3 illustrated/search_index.py (marks pages for Pagefind and rebuilds /pagefind). Pagefind: cd /tmp/pf && npm i pagefind@1.
 - connections_v2.collect() now also reads the v2 feeling pages (li.fstop).
+
+## Remaining pages, v2 (Dec 2026)
+- help, contents, how-we-know, life, background, soul, privacy, 404: illustrated/pages_v2.py (reads the original content from illustrated/originals/*.txt).
+- Duality bands (hard side <-> bright side) on the 7 feeling pages and their bright pages: illustrated/duality.py (idempotent).
+- Phone versions of the need-page 'At a glance' charts: illustrated/narrow_glance.py (idempotent; run after any need page rebuild).
+- tree.html, bodymap.html and guide.html keep their own interactive design.
