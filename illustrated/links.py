@@ -58,7 +58,28 @@ E = [
  ("emotion/awe", "need/meaning", 4, "e", "Awe may touch how you see your place in the world. This is early.", "See the Awe page"),
  ("emotion/awe", "door/nature", 4, "e", "Real places were one of the triggers of awe in studies.", "See the Awe page"),
  ("mindbody/inflammation", "feel/sad", 4, "e", "In some people with depression there is mild inflammation. We do not know which causes which.", "See the Inflammation page"),
+ # ---- added 2026-12-05: pages that had no links yet. Every sentence repeats a finding already on one of the two pages.
+ ("door/breathing", "mindbody/breathing", 1, "p", "The practice and what it does in the body. In small trials on stress, anxiety and low mood, slow breathing helped by a small to medium amount.", "See the Breathing page"),
+ ("door/breathing", "feel/tense", 1, "p", "Stress and anxiety are where slow breathing has been tested most, with small to medium effects.", "See the Breathing page"),
+ ("door/wanted-touch", "need/touch", 1, "p", "Asking for touch you want is the practice behind this need.", "See the Touch page"),
+ ("door/morning-light", "need/rhythm-light", 1, "p", "Daylight soon after waking is the practice behind this need. The evidence for daylight is thin to medium.", "See the Morning light page"),
+ ("door/cbt", "feel/sad", 1, "s", "Good evidence that it helps with depression. The benefit looks smaller in the best-designed trials.", "See the Cognitive behavioural therapy page"),
+ ("door/cbt", "feel/tense", 1, "s", "Good evidence that it helps with anxiety. The benefit looks smaller in the best-designed trials.", "See the Cognitive behavioural therapy page"),
+ ("feel/tired", "need/sleep", 1, "s", "Sleep is the best-supported link to tiredness on this map.", "See the Tired page"),
+ ("feel/pain", "need/movement", 1, "p", "Exercise often eased long-lasting pain in an overview of 21 reviews. The certainty is low.", "See the Pain page"),
+ ("feel/pain", "door/cbt", 1, "p", "Learning ways to cope, such as cognitive behavioural therapy, gave small pain relief in 75 studies of about 9,400 people.", "See the Pain page"),
+ ("door/kindness", "need/belonging", 2, "p", "Doing something good for someone else gave the giver a small to medium lift in wellbeing.", "See the Acts of kindness page"),
+ ("door/gratitude", "need/meaning", 2, "p", "Writing down what went well gave a small lift. It was not the same in every country studied.", "See the Gratitude page"),
+ ("door/gratitude", "emotion/joy", 2, "p", "The small effect of gratitude was mostly on good feelings.", "See the Gratitude page"),
+ ("feel/tired", "need/rhythm-light", 2, "p", "Regular days and morning daylight help set the body clock. Mostly questionnaire studies.", "See the Tired page"),
+ ("feel/tired", "need/movement", 2, "p", "Movement lifts mood in many small studies. The certainty is low.", "See the Tired page"),
+ ("feel/pain", "need/sleep", 2, "p", "Short or broken nights made pain feel stronger in lab studies of healthy people. For people with long-lasting pain the evidence is thin.", "See the Pain page"),
+ ("feel/pain", "need/touch", 2, "p", "Massage helped in a few kinds of pain, such as long-lasting low back pain and fibromyalgia.", "See the Pain page"),
+ ("need/intimacy", "need/touch", 2, "e", "Both are about closeness with another person. The studies on each are small or show patterns in large groups.", "See the Intimacy and reproduction page"),
+ ("need/intimacy", "need/meaning", 4, "e", "Among 5,556 adults in ten countries, parents were about as happy day to day as non-parents and reported slightly more meaning in life.", "See the Intimacy and reproduction page"),
+ ("feel/tired", "need/food", 4, "e", "Eating a lot of ultra-processed food goes with worse mood. That is a link, not a proven cause.", "See the Tired page"),
 ]
+
 
 # Three threads, each a chain of the links above, read top to bottom.
 THREADS = [
@@ -153,16 +174,20 @@ def constellation(node, names, root):
         ang = -_m.pi / 2 + 2 * _m.pi * (i + .5) / n
         x = cx + rx[tier] * _m.cos(ang); y = cy + ry[tier] * _m.sin(ang)
         kind, nm = names[tgt]
-        w = min(200, 12 + 7.4 * len(nm)); w = max(w, 92)
+        w = min(240, 14 + 7.4 * len(nm)); w = max(w, 92)
         x = min(max(x, w / 2 + 6), W - w / 2 - 6); y = min(max(y, 24), H - 24)
+        wc0 = max(120, 16 + 9 * len(names[node][1]))
+        if abs(y - cy) < 46 and abs(x - cx) < wc0 / 2 + w / 2 + 22:  # keep chips clear of the centre label
+            x = cx + (1 if x >= cx else -1) * (wc0 / 2 + w / 2 + 22)
         col = TCOL[tier]
         dash = {"s": "", "p": ' stroke-dasharray="8 5"', "e": ' stroke-dasharray="2 6"'}[ev]
         lines += f'<path d="M{cx} {cy} L{x:.0f} {y:.0f}" stroke="{col}" stroke-width="2.4" stroke-linecap="round"{dash} opacity=".7"/>'
-        chips += f'<a href="{root}{tgt}.html"><rect x="{x - w / 2:.0f}" y="{y - 18:.0f}" width="{w:.0f}" height="36" rx="18" fill="#FBF6E8" stroke="{col}" stroke-width="2"/><text x="{x:.0f}" y="{y + 4.5:.0f}" text-anchor="middle" font-size="13" font-weight="600" fill="#2E2A22" font-family="Inter,system-ui,sans-serif">{nm if len(nm) <= 26 else nm[:25] + "…"}</text></a>'
+        chips += f'<a href="{root}{tgt}.html"><rect x="{x - w / 2:.0f}" y="{y - 18:.0f}" width="{w:.0f}" height="36" rx="18" fill="#FBF6E8" stroke="{col}" stroke-width="2"/><text x="{x:.0f}" y="{y + 4.5:.0f}" text-anchor="middle" font-size="13" font-weight="600" fill="#2E2A22" font-family="Inter,system-ui,sans-serif">{nm if len(nm) <= 31 else nm[:30] + "…"}</text></a>'
     me = names[node][1]
     wc = max(120, 16 + 9 * len(me))
     centre = f'<rect x="{cx - wc / 2:.0f}" y="{cy - 26}" width="{wc:.0f}" height="52" rx="26" fill="#2E2A22"/><text x="{cx}" y="{cy + 6}" text-anchor="middle" font-size="17" font-weight="700" fill="#FBF6E8" font-family="Inter,system-ui,sans-serif">{me}</text>'
     leg = "".join(f'<span class="lk"><i style="background:{TCOL[t]}"></i>{t}. {title}</span>' for t, title, _ in TIERS if any(r[1] == t for r in rows))
-    return f'<div class="constel"><svg viewBox="0 0 {W} {H}" role="img" aria-label="Map of what {me} connects to, nearest first">{svg}{lines}{chips}{centre}</svg><p class="clg">{leg}</p><p class="vnote">The closer a topic sits to the middle, the more obvious and better supported the link. Solid lines: shown in trials. Dashed: some evidence. Dotted: not enough evidence yet.</p></div>'
+    mt = max(r[1] for r in rows); top = max(0, cy - ry[mt] - 34); vh = H - 2 * top  # crop empty rings when links are few
+    return f'<div class="constel"><svg viewBox="0 {top:.0f} {W} {vh:.0f}" role="img" aria-label="Map of what {me} connects to, nearest first">{svg}{lines}{chips}{centre}</svg><p class="clg">{leg}</p><p class="vnote">The closer a topic sits to the middle, the more obvious and better supported the link. Solid lines: shown in trials. Dashed: some evidence. Dotted: not enough evidence yet.</p></div>'
 
 CSS += """<style>.constel{margin:8px 0 16px}.constel svg{width:100%;height:auto;display:block}.constel a:hover rect{fill:#F1EAD8}.clg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;font-size:.85rem;color:#5C5545}.clg .lk{display:inline-flex;align-items:center;gap:6px}.clg i{width:11px;height:11px;border-radius:50%;display:inline-block}@media(max-width:640px){.constel svg{display:none}}</style>"""

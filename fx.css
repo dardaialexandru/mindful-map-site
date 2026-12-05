@@ -9,3 +9,6 @@
 svg[data-fx-h] *{opacity:0}
 @media (prefers-reduced-motion:reduce){#fxbar{display:none}.fx-pre{opacity:1;transform:none}svg[data-fx-h] *{opacity:1}}
 @media print{#fxbar{display:none}.fx-pre,.fx-in{opacity:1!important;transform:none!important}svg[data-fx-h] *{opacity:1!important}}
+/* connection map placed directly in <main> (door, feeling pages): same gutter and width as .wrap */
+main>section.xmap{box-sizing:border-box;max-width:1080px;margin-left:auto;margin-right:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+main>section.xmap>.vnote,main>section.xmap>.xl,main>section.xmap>h2,main>section.xmap>h3{max-width:760px}

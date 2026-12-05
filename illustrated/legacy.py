@@ -1,6 +1,7 @@
 """Pages that used to come from build/content.py, redrawn in the illustrated design (live build only)."""
 import re, html as _h
 import legacy_content as C
+from door_art import DOOR_ART
 
 REMAP = {"rhythm-light": "rhythm", "safe-place": "safe"}      # old need slug -> illustrated need key
 CSS = """
@@ -59,7 +60,7 @@ def build(ns):
         first = REMAP.get(needs[0], needs[0]); a = ACC[first]
         nl = "".join(f'<a href="../need/{x}.html">{NEEDS[REMAP.get(x, x)]["name"]}</a>' for x in needs)
         body = (header("../", "try") + band(a, ("Body" if grp == "body" else "Mind") + " · Try it", title, one,
-                crumb=f'<a class="crumb" href="../doors.html">← Things to try</a>', art=scene(first),
+                crumb=f'<a class="crumb" href="../doors.html">← Things to try</a>', art=(DOOR_ART[slug]() if slug in DOOR_ART else scene(first)),
                 extra_top=f'<div style="margin:16px 0 0">{evspan(level, kind)}</div>')
                 + '<div class="wrap body">' + "".join(f"<p>{p}</p>" for p in paras)
                 + '<div class="tryit"><h2>How to start</h2><ul>' + "".join(f"<li>{t}</li>" for t in how) + '</ul></div>'
