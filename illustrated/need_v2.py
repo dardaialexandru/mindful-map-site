@@ -233,5 +233,136 @@ def run(slugs):
         convert(f"need/{s}.html", sh, lv, ln, ls, TODAY[s], tpl); print("converted", s)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and not (len(sys.argv) > 1 and sys.argv[1] == "feel"):
     run(sys.argv[1:] or list(SHORT))
+
+
+DOORS_FOR = None
+def doors_for(need):
+    global DOORS_FOR
+    if DOORS_FOR is None:
+        import legacy_content as L
+        DOORS_FOR = {}
+        for d in L.DOORS:
+            for n in d[8]: DOORS_FOR.setdefault(n, []).append((d[0], d[2]))
+    return DOORS_FOR.get(need, [])
+
+
+def lv_of(label):
+    l = label.lower()
+    if "solid evidence" in l or "strong link" in l: return 3
+    if any(k in l for k in ("not enough", "early", "observed link", "limited")): return 1
+    return 2
+
+
+def convert_feel(path, tpl):
+    raw = open(path, encoding="utf-8").read()
+    SV = []
+    def keep_svg(mo):
+        SV.append(mo.group(0)); return f'<x-svg data-i="{len(SV)-1}"></x-svg>'
+    soup = BeautifulSoup(re.sub(r"<svg\b.*?</svg>", keep_svg, raw[raw.find("<main"):raw.find("</main>") + 7], flags=re.S), "html.parser")
+    main = soup.find("main"); band = main.find(class_="band")
+    crumb = band.find(class_="crumb"); h1 = band.find("h1")
+    hi = h1.find(class_="hi"); hi.extract() if hi else None
+    title = h1.get_text(strip=True); lede = band.find(class_="lede").get_text(strip=True)
+    art = band.find(class_="bi").find("x-svg")
+    body = main.find("div", class_="body")
+    alert = body.find(class_="alert"); vid = body.find("figure", class_="vidbox")
+    vscript = vid.find_next_sibling("script") if vid else None
+    stops = body.find("ol", class_="stops")
+    items = []
+    for li in stops.find_all("li", recursive=False):
+        a = li.find("a"); slug = a["href"].split("need/")[1][:-5]
+        items.append(dict(slug=slug, name=a.get_text(strip=True), href=a["href"], txt=li.find("p").decode_contents(),
+                          ev=li.find(class_="ev").get_text(strip=True), evc=" ".join(li.find(class_="ev").get("class", [])), kind=li.get("class", ["body"])[0], dc=li.get("style", "")))
+    sec = {}; cur = None
+    for c in list(body.children):
+        if getattr(c, "name", None) == "h2" and "sh" not in (c.get("class") or []):
+            cur = c.get_text(strip=True).lower(); sec[cur] = []; continue
+        if cur and getattr(c, "name", None) not in (None,) and not (c.name == "section" and "xmap" in (c.get("class") or [])) and not (c.name == "style"):
+            sec[cur].append(c)
+    seen = body.find("p", class_="seen")
+    fit = "".join(f'<p class="txt rv">{x.decode_contents()}</p>' if x.name == "p" else str(x) for x in sec.get("how these fit together", []) if not (x.name == "p" and "seen" in (x.get("class") or [])))
+    lives = ""
+    for x in sec.get("in everyday life", []):
+        if x.name == "div" and "vign" in (x.get("class") or []):
+            b = x.find("b"); who = b.get_text(strip=True); b.decompose()
+            nm, age = (who.split(",", 1) + [""])[:2]
+            lives += (f'<div class="life rv"><div class="top"><div class="av">{html.escape(nm.strip()[0])}</div><div><b>{html.escape(nm.strip())}</b>'
+                      f'<span>{html.escape(age.strip() + " years" if age.strip().isdigit() else age.strip())}</span></div></div><p>{x.decode_contents().strip()}</p></div>')
+    first = items[0]; lv = lv_of(first["ev"])
+    plain_first = BeautifulSoup(first["txt"], "html.parser").get_text(" ", strip=True)
+    short = f'Start with {first["name"].lower() if first["name"] not in ("A safe place",) else "a safe place"}. {plain_first}'
+    style = re.search(r'style="(--a:[^"]*)"', str(main)).group(1)
+    stops_html = '<ol class="fstops">'
+    for i, it in enumerate(items):
+        lvi = lv_of(it["ev"]); dr = doors_for(it["slug"])
+        tries = ("".join(f'<a class="ftry" href="../door/{d}.html">{html.escape(n)}</a>' for d, n in dr)) if dr else ""
+        stops_html += (f'<li class="fstop rv" style="{it["dc"]}"><span class="fn">{i+1}</span><div class="fb"><p class="fk">{"Body need" if it["kind"]=="body" else "Mind need"}</p>'
+                       f'<h3><a href="{it["href"]}">{html.escape(it["name"])}</a></h3><p>{it["txt"]}</p>'
+                       f'<p class="fev"><span class="cx-ev l{lvi}"><i></i><i></i><i></i></span>{html.escape(it["ev"])}</p>'
+                       + (f'<p class="ftries"><span>Try:</span>{tries}</p>' if tries else "") + '</div></li>')
+    stops_html += '</ol>'
+    css = ('<style>.fstops{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:none}'
+           '.fstop{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--dc,var(--a));border-radius:20px;padding:20px 22px;box-shadow:0 10px 26px rgba(46,42,34,.08)}'
+           '.fstop:not(:last-child)::after{content:"";position:absolute;left:49px;bottom:-17px;width:2px;height:16px;background:var(--line)}'
+           '.fn{width:48px;height:48px;border-radius:50%;background:var(--dc,var(--a));color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:1.6rem;font-weight:700}'
+           '.fstop .fk{margin:0;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--soft)}.fstop h3{margin:2px 0 6px;font-size:1.5rem}.fstop h3 a{color:var(--ink);text-decoration:none}.fstop h3 a:hover{text-decoration:underline}'
+           '.fstop p{margin:0 0 8px}.fev{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:700;color:var(--soft)}'
+           '.cx-ev{display:inline-flex;gap:3px}.cx-ev i{width:9px;height:9px;border-radius:50%;background:#E3DAC4}.cx-ev.l1 i:nth-child(-n+1),.cx-ev.l2 i:nth-child(-n+2),.cx-ev.l3 i{background:var(--dc,var(--a))}'
+           '.ftries{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 0!important}.ftries span{font-size:.85rem;font-weight:700;color:var(--soft);margin-right:2px}'
+           '.ftry{font-size:.88rem;font-weight:700;text-decoration:none;color:var(--d);background:var(--t);border-radius:999px;padding:5px 12px}.ftry:hover{background:var(--a);color:#fff}'
+           '.v2 .falert{margin-top:22px;display:block;background:#FBEFEA;border:1px solid #E6C3B6;border-left:6px solid #B4553F;border-radius:18px;padding:18px 22px}.v2 .falert b{display:block;margin-bottom:2px}'
+           '@media(max-width:560px){.fstop{grid-template-columns:1fr;padding:18px}.fstop:not(:last-child)::after{display:none}.fn{width:40px;height:40px;font-size:1.3rem}}</style>')
+    head_old = raw[:raw.find("<main")]
+    head = tpl[:tpl.find("<main")]
+    for pat in (r"<title>.*?</title>", r'<meta name="description"[^>]*>', r'<link rel="canonical"[^>]*>', r'<meta property="og:title"[^>]*>', r'<meta property="og:description"[^>]*>', r'<meta name="twitter:description"[^>]*>'):
+        mo = re.search(pat, head_old, re.S); mt = re.search(pat, head, re.S)
+        if mo and mt: head = head.replace(mt.group(0), mo.group(0), 1)
+    head = re.sub(r'<div class="bookbar">.*?</div></div>', lambda _m: re.search(r'<div class="bookbar">.*?</div></div>', raw, re.S).group(0), head, count=1, flags=re.S)
+    head = re.sub(r'<nav class="(?:main|nav2)" aria-label="Main">.*?</nav>(?=</div></header>)', lambda _m: nav_v2.nav(path), head, count=1, flags=re.S)
+    tmain = tpl[tpl.find("<main"):tpl.find("</main>")]
+    assets = tmain[tmain.find('<section class="blk src">'):]
+    assets = assets[assets.find("</section>") + len("</section>"):]
+    assets = re.sub(r'<section class="xmap">.*?</section>|<style>\.xmap\{.*?</style>|<style>\.constel\{.*?</style>|<nav class="bnav".*?</nav>|<script>[^<]*vlang.*?</script>', "", assets, flags=re.S)
+    wave = re.search(r'<svg class="wave".*?</svg>', tpl, re.S).group(0)
+    xmap = re.search(r'(?:<style>\.xmap\{.*?</style>)?(?:<style>\.constel\{.*?</style>)?<section class="xmap">.*?</section>', raw, re.S)
+    bnav = re.search(r'<nav class="bnav".*?</nav>', raw, re.S)
+    tail = "".join(str(x) for x in main.find_all("style", recursive=False) if ".xmap{" not in x.get_text() and ".constel{" not in x.get_text())
+    n = [0]
+    def sh(t, small=""):
+        n[0] += 1
+        return f'<div class="sh"><span class="n">{n[0]}</span><h2>{t}</h2>' + (f"<small>{small}</small>" if small else "") + "</div>"
+    m = f'<main class="page np v2 fp" style="{style}"><div class="prog" id="prog"></div>\n'
+    m += (f'<section class="hero"><div class="wrap">\n<div>{crumb}<p class="tag">FEELING</p><h1>{html.escape(title)}</h1><p class="lede">{html.escape(lede)}</p>\n'
+          f'<div class="pills"><span class="pill">{len(items)} needs to check</span>' + ('<span class="pill">Video · 1 min</span>' if vid else "") + f'</div></div>\n<div class="art">{art}</div></div>{wave}</section>\n')
+    m += (f'<section class="answer"><div class="wrap">\n<div class="quote rv"><div><p class="k">Where to start</p><p class="big">{html.escape(short)}</p></div>'
+          f'<div class="gauge"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="var(--t)" stroke-width="14" stroke-linecap="round"/><path d="{GAUGE[lv]}" fill="none" stroke="var(--a)" stroke-width="14" stroke-linecap="round"/></svg><b>{html.escape(first["ev"].split("·")[0].strip())}</b><span>{html.escape(first["ev"].split("·")[1].strip() if "·" in first["ev"] else "")}</span></div></div>\n'
+          + (f'<div class="falert rv" role="note">{alert.decode_contents()}</div>' if alert else "") + '</div></section>\n')
+    m += css
+    m += f'<section class="blk"><div class="wrap">{sh("Needs that may sit behind it", "Start at the top. Each step names what helps it and how sure the research is.")}{stops_html}</div></section>\n'
+    if vid:
+        m += f'<section class="blk tint"><div class="wrap">{sh("See it in a minute", "About one minute, with a voice.")}<div class="vid2 rv">{vid}</div>{vscript or ""}</div></section>\n'
+    if fit:
+        m += f'<section class="blk"><div class="wrap">{sh("How these fit together")}{fit}</div></section>\n'
+    if lives:
+        m += f'<section class="blk tint"><div class="wrap">{sh("In everyday life", "Made-up examples to help you see yourself. They are not study results.")}<div class="lives">{lives}</div></div></section>\n'
+    if seen:
+        m += f'<section class="blk src"><div class="wrap"><p class="txt">{seen.decode_contents()}</p></div></section>\n'
+    m += tail + "<style>.v2 .vid2{align-items:start}.v2 .vid2:has(> :only-child){grid-template-columns:1fr;max-width:780px}</style>" + assets
+    m += (xmap.group(0) if xmap else "") + (bnav.group(0) if bnav else "") + "\n</main>"
+    out = head + m + raw[raw.find("</main>") + len("</main>"):]
+    def back(mo):
+        sv = SV[int(mo.group(1))]
+        if mo.group(0) == str(art):
+            sv = re.sub(r'\s(?:role="img"|aria-label="[^"]*")', "", sv, count=2).replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1)
+        return sv
+    out = re.sub(r'<x-svg data-i="(\d+)"></x-svg>', back, out)
+    assert "<x-svg" not in out
+    open(path, "w", encoding="utf-8").write(out)
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "feel":
+    t = open("need/control.html", encoding="utf-8").read()
+    for f in sys.argv[2:]:
+        convert_feel(f"feel/{f}.html", t); print("converted feel", f)
