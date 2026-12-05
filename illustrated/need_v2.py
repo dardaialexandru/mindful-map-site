@@ -38,6 +38,30 @@ TODAY = {
  "stability": "If your weeks run to 55 hours or more, find one hour you can give back.",
  "touch": "Ask for a hug from someone you trust, if you want one.",
 }
+OTHER = {
+ "emotion/anger": ("Anger is a signal, often that a limit was crossed. Its link with heart trouble is mostly explained by the habits that come with it.", 1, "Observed link", "Mostly explained by habits", "Next time anger rises, name the limit that was crossed before you answer."),
+ "emotion/awe": ("Awe, feeling small before something vast, changed how people felt, judged and behaved in 84 short experiments.", 1, "Early evidence", "Measured in short experiments", "Look for one view today that makes you feel small, in a good way."),
+ "emotion/calm": ("Calm can be practised. Relaxation and slow breathing eased anxiety in trials.", 2, "Some evidence", "Ways to reach it are tested", "Before something stressful today, take a few minutes of slow breathing."),
+ "emotion/grief": ("Grief is not an illness. Most people find their way, and help works best for those who are stuck.", 2, "Some evidence", "Helps those who struggle most", "Keep one or two people close this week."),
+ "emotion/joy": ("People who report more well-being tend to live somewhat longer. Whether one causes the other is not shown.", 1, "Observed link", "Cause not shown", "Look at which need on the map is thin for you, and give it a little time today."),
+ "mindbody/breathing": ("Slow breathing eases stress and anxiety a little. With a heart-rate sensor the effect was larger.", 2, "Some evidence", "Small trials, moderate risk of bias", "Breathe out a little longer than you breathe in, for a few minutes."),
+ "mindbody/gut": ("People with depression had fewer of some gut bacteria, and probiotics helped a little in small trials. It is early.", 1, "Early evidence", "Few small studies", "Add one plant food or a source of fibre to a meal today."),
+ "mindbody/hormones": ("Stress hormones are a little higher in depression, less than often claimed, and no hormone can simply be boosted.", 2, "Some evidence", "Small gaps, easily over-sold", "Next time a product promises to boost a hormone, skip it."),
+ "mindbody/inflammation": ("About one in four people with depression has clearly raised inflammation. For them it may be part of the story.", 2, "Some evidence", "Applies to some people", None),
+ "mindbody/regulation": ("Going over the same thought again and again goes most closely with worry and low mood. Seeing things differently goes with fewer symptoms.", 3, "Solid link", "Mostly from short tests", "When you catch yourself going over the same thought, name it, then ask: what else could this mean?"),
+ "mindbody/relaxation": ("Relaxation training eased anxiety by a medium amount in 27 studies.", 2, "Some evidence", "Medium effect on anxiety", "Tense and let go of one muscle group at a time, from your feet upwards, for five minutes."),
+ "mindbody/stress": ("Short stress readies the body's defences. Stress that never ends slowly wears them down.", 3, "Solid link in studies", "Illness effect not shown", "Find the stress in your life with no end in sight, and change or share one part of it."),
+ "mindbody/vagus": ("Heart rhythm varies less in people with anxiety. That is a link, not a dial to turn.", 1, "Observed link", "Cause not shown", "Try slow breathing with a longer breath out, and ignore the numbers on devices."),
+}
+
+
+def icon_art(icon_svg, acc, tint):
+    inner = re.sub(r"^<svg[^>]*>|</svg>$", "", icon_svg.strip(), flags=re.S)
+    return (f'<svg class="art" viewBox="0 0 360 260" aria-hidden="true" focusable="false"><defs><clipPath id="cpi"><rect width="360" height="260" rx="28"/></clipPath></defs>'
+            f'<rect width="360" height="260" rx="28" fill="{tint}"/><g clip-path="url(#cpi)"><circle cx="190" cy="125" r="112" fill="#FBF7EC" opacity=".55"/>'
+            f'<circle cx="190" cy="125" r="78" fill="{acc}" opacity=".12"/>'
+            f'<g transform="translate(130 65) scale(5)" fill="none" stroke="{acc}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{inner}</g></g></svg>')
+
 GAUGE = {1: "M10 62 A50 50 0 0 1 35 18.7", 2: "M10 62 A50 50 0 0 1 85 18.7", 3: "M10 62 A50 50 0 0 1 110 62"}
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 ICONS = ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
@@ -62,7 +86,9 @@ def convert(path, short, level, lname, lsub, today, tpl):
     main = soup.find("main")
     band = main.find(class_="band")
     crumb = band.find(class_="crumb"); tag = band.find(class_="tag").get_text(strip=True)
-    h1 = band.find("h1"); [s.decompose() for s in h1.find_all(class_="hi")]; title = h1.get_text(strip=True)
+    h1 = band.find("h1"); hi = h1.find(class_="hi"); hi_svg = hi.find("x-svg") if hi else None
+    if hi: hi.extract()
+    title = h1.get_text(strip=True)
     lede = band.find(class_="lede").get_text(strip=True)
     bi = band.find(class_="bi"); art = bi.find("x-svg") if bi else None
     body = main.find("div", class_="body")
@@ -161,7 +187,7 @@ def convert(path, short, level, lname, lsub, today, tpl):
         return f'<div class="sh"><span class="n">{n[0]}</span><h2>{t}</h2>' + (f"<small>{small}</small>" if small else "") + "</div>"
     m = f'<main class="page np v2" style="{style}"><div class="prog" id="prog"></div>\n'
     m += (f'<section class="hero"><div class="wrap">\n<div>{crumb}<p class="tag">{html.escape(tag.upper())}</p><h1>{html.escape(title)}</h1><p class="lede">{html.escape(lede)}</p>\n'
-          f'<div class="pills">{pills}</div></div>\n<div class="art">{art if art is not None else NEED_ART[os.path.basename(path)[:-5]]()}</div></div>{wave}</section>\n')
+          f'<div class="pills">{pills}</div></div>\n<div class="art">{art if art is not None else (NEED_ART[os.path.basename(path)[:-5]]() if os.path.basename(path)[:-5] in NEED_ART and path.startswith("need/") else ('<x-icon></x-icon>'))}</div></div>{wave}</section>\n')
     m += (f'<section class="answer"><div class="wrap">\n<div class="quote rv"><div><p class="k">The short answer</p><p class="big">{html.escape(short)}</p></div>'
           f'<div class="gauge"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="var(--t)" stroke-width="14" stroke-linecap="round"/><path d="{GAUGE[level]}" fill="none" stroke="var(--a)" stroke-width="14" stroke-linecap="round"/></svg><b>{html.escape(lname)}</b><span>{html.escape(lsub)}</span></div></div>\n'
           + (f'<div class="today rv"><div class="ic">{ARROW}</div><div><p class="k">Try this today</p><p class="go">{html.escape(today)}</p></div></div>\n' if today else "")
@@ -188,6 +214,9 @@ def convert(path, short, level, lname, lsub, today, tpl):
         if art is not None and mo.group(0) == str(art):
             sv = re.sub(r'\s(?:role="img"|aria-label="[^"]*")', "", sv, count=2).replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1)
         return sv
+    if hi_svg is not None:
+        acc2 = re.search(r"--a:(#[0-9A-Fa-f]{6})", style).group(1); t2 = re.search(r"--t:(#[0-9A-Fa-f]{6})", style)
+        out = out.replace("<x-icon></x-icon>", icon_art(SV[int(hi_svg["data-i"])], acc2, t2.group(1) if t2 else "#EEE"))
     out = re.sub(r'<x-svg data-i="(\d+)"></x-svg>', back, out)
     assert "<x-svg" not in out
     open(path, "w", encoding="utf-8").write(out)
@@ -197,6 +226,9 @@ def convert(path, short, level, lname, lsub, today, tpl):
 def run(slugs):
     tpl = open("need/control.html", encoding="utf-8").read()
     for s in slugs:
+        if "/" in s:
+            sh, lv, ln, ls, td = OTHER[s]
+            convert(f"{s}.html", sh, lv, ln, ls, td, tpl); print("converted", s); continue
         sh, lv, ln, ls = SHORT[s]
         convert(f"need/{s}.html", sh, lv, ln, ls, TODAY[s], tpl); print("converted", s)
 
