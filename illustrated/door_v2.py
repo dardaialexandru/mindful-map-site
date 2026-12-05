@@ -29,10 +29,10 @@ def effect_chart(title, sub, rows, acc, label):
         o += t((sc(a) + sc(b)) / 2, top - 7, nm, 12.5, 700, acc, "middle")
     for i, (nm, g, lo, hi, k) in enumerate(rows):
         y = top + 14 + 52 * i
-        o += t(x0 - 14, y + 17, nm, 14.5, 600, INK, "end") + t(x0 - 14, y + 34, f"{k} trials", 12, 500, MUTED, "end")
+        o += t(x0 - 14, y + 17, nm, 14.5, 600, INK, "end") + t(x0 - 14, y + 34, k if isinstance(k, str) else f"{k} trials", 12, 500, MUTED, "end")
         o += f'<rect x="{x0}" y="{y}" width="{sc(g)-x0:.0f}" height="26" rx="8" fill="{acc}"/>'
-        o += f'<path d="M{sc(lo):.0f} {y+13} H{sc(hi):.0f} M{sc(lo):.0f} {y+6} V{y+20} M{sc(hi):.0f} {y+6} V{y+20}" stroke="{INK}" stroke-width="2" opacity=".55"/>'
-        o += t(sc(hi) + 8, y + 18, f"{g:.2f}", 14, 700)
+        if hi > lo: o += f'<path d="M{sc(lo):.0f} {y+13} H{sc(hi):.0f} M{sc(lo):.0f} {y+6} V{y+20} M{sc(hi):.0f} {y+6} V{y+20}" stroke="{INK}" stroke-width="2" opacity=".55"/>'
+        o += t(max(sc(hi), sc(g)) + 8, y + 18, f"{g:.2f}" if g > 0.005 else "no difference", 14, 700)
     o += f'<path d="M{x0} {top} V{top+52*len(rows)}" stroke="{INK}" stroke-width="2"/>'
     o += t(x0, h - 8, "0 = no difference", 12, 600, MUTED) + t(x1, h - 8, "1", 12, 600, MUTED, "end")
     return f'<svg class="sch w" viewBox="0 0 {W} {h}" role="img" aria-label="{html.escape(label)}">{o}</svg>'
@@ -66,10 +66,10 @@ def effect_chart_narrow(title, sub, rows, acc, label):
         o += f'<rect x="{sc(a):.0f}" y="{top}" width="{sc(b)-sc(a):.0f}" height="{70*len(rows)}" fill="{acc}" opacity="{op}"/>' + t((sc(a)+sc(b))/2, top - 6, nm, 12, 700, acc, "middle")
     for i, (nm, g, lo, hi, k) in enumerate(rows):
         y = top + 8 + 70 * i
-        o += t(x0 + 8, y + 16, f"{nm} · {k} trials", 14, 600)
+        o += t(x0 + 8, y + 16, f"{nm} · " + (k if isinstance(k, str) else f"{k} trials"), 14, 600)
         o += f'<rect x="{x0}" y="{y+26}" width="{sc(g)-x0:.0f}" height="24" rx="7" fill="{acc}"/>'
-        o += f'<path d="M{sc(lo):.0f} {y+38} H{sc(hi):.0f} M{sc(lo):.0f} {y+31} V{y+45} M{sc(hi):.0f} {y+31} V{y+45}" stroke="{INK}" stroke-width="2" opacity=".55"/>'
-        o += t(min(sc(hi) + 8, W - 30), y + 43, f"{g:.2f}", 13.5, 700)
+        if hi > lo: o += f'<path d="M{sc(lo):.0f} {y+38} H{sc(hi):.0f} M{sc(lo):.0f} {y+31} V{y+45} M{sc(hi):.0f} {y+31} V{y+45}" stroke="{INK}" stroke-width="2" opacity=".55"/>'
+        o += t(min(max(sc(hi), sc(g)) + 8, W - 30 if g > 0.005 else W - 100), y + 43, f"{g:.2f}" if g > 0.005 else "no difference", 13.5, 700)
     o += f'<path d="M{x0} {top} V{top+70*len(rows)}" stroke="{INK}" stroke-width="2"/>' + t(x0, h - 6, "0 = no difference", 12, 600, MUTED) + t(x1, h - 6, "1", 12, 600, MUTED, "end")
     return f'<svg class="sch n" viewBox="0 0 {W} {h}" role="img" aria-label="{html.escape(label)}">{o}</svg>'
 
@@ -110,6 +110,12 @@ ICON = {
     "breath": '<path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 15h15a3 3 0 1 1-3 3"/>',
     "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     "heart": '<path d="M3 12h4l2-5 3 10 2-5h7"/>',
+    "pen": '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+    "leaf": '<path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15z"/><path d="M5 19l8-8"/>',
+    "hand": '<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-3 7-7 7-3 0-5-2-6-4l-2-4a1.5 1.5 0 0 1 2.5-1.5L8 14"/>',
+    "note": '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    "person": '<circle cx="12" cy="6" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/>',
     "shield": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 9v4M12 16h.01"/>',
 }
 def icon(k, sw="2"):
@@ -171,9 +177,13 @@ DOORS2 = {
 
 
 def build(slug):
-    d = DOORS2[slug]; a, tint, dark = d["accent"]
+    d = DOORS2[slug]
     tpl = open("need/control.html", encoding="utf-8").read()
     old = open(f"door/{slug}.html", encoding="utf-8").read()
+    if d.get("accent"): a, tint, dark = d["accent"]
+    else:
+        st = re.search(r'<main[^>]*style="--a:(#[0-9A-Fa-f]{6});--t:(#[0-9A-Fa-f]{6});--d:(#[0-9A-Fa-f]{6})', old)
+        a, tint, dark = st.group(1), st.group(2), st.group(3)
     # head and header from the template, with this page's title, description, canonical, nav state and bookbar
     head = tpl[:tpl.find("<main")]
     title = f'{d["title"]} | The Mindful Map'
@@ -198,10 +208,13 @@ def build(slug):
     xmap = re.search(r'(?:<style>\.xmap\{.*?</style>)?(?:<style>\.constel\{.*?</style>)?<section class="xmap">.*?</section>', old, re.S)
     bnav = re.search(r'<nav class="bnav".*?</nav>', old, re.S).group(0)
 
+    if slug in DOOR_ART: art_html = DOOR_ART[slug]()
+    else:
+        mo = re.search(r'<div class="(?:bi|art)">\s*(<svg.*?</svg>)', old, re.S); art_html = mo.group(1) if mo else ""
     m = f'<main class="page np v2" style="--a:{a};--t:{tint};--d:{dark}"><div class="prog" id="prog"></div>\n'
     m += (f'<section class="hero"><div class="wrap">\n<div><a class="crumb" href="../doors.html">← Things to try</a><p class="tag">{d["tag"]}</p>'
           f'<h1>{d["title"]}</h1><p class="lede">{d["lede"]}</p>\n<div class="pills"><span class="pill">{pill_level(d["level"])}{d["level_name"]}</span>'
-          f'<span class="pill">{d["read"]}</span></div></div>\n<div class="art">{DOOR_ART[slug]()}</div></div>{wave}</section>\n')
+          f'<span class="pill">{d["read"]}</span></div></div>\n<div class="art">{art_html}</div></div>{wave}</section>\n')
     m += (f'<section class="answer"><div class="wrap">\n<div class="quote rv"><div><p class="k">The short answer</p><p class="big">{d["short"]}</p></div>'
           f'<div class="gauge"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="var(--t)" stroke-width="14" stroke-linecap="round"/>'
           f'<path d="{GAUGE[d["level"]]}" fill="none" stroke="var(--a)" stroke-width="14" stroke-linecap="round"/></svg><b>{d["level_name"]}</b><span>{d["level_sub"]}</span></div></div>\n'
@@ -211,28 +224,30 @@ def build(slug):
         nonlocal n
         s = f'<div class="sh"><span class="n">{n}</span><h2>{title}</h2>' + (f'<small>{small}</small>' if small else "") + '</div>'
         n += 1; return s
+    if slug not in TOOLS and d.get("tool"):
+        import tool_log; TOOLS[slug] = tool_log.make(slug, d["tool"])
     if slug in TOOLS:
         T = TOOLS[slug]
         m = m.replace('<p class="go">' + d["today"] + '</p>', '<p class="go">' + d["today"] + ' <a class="gol" href="#try-now">Start it here ↓</a></p>')
-        m += T.CSS + T.HTML.replace("__SH__", sh("Try it now", "A guided pace, and your own before and after.")) + "\n"
+        m += T.CSS + T.HTML.replace("__SH__", sh("Try it now", "A guided pace, and your own before and after." if slug == "breathing" else "Do it here, and keep your own before and after.")) + "\n"
     m += (f'<section class="blk"><div class="wrap">{sh("See it in a minute", "What the trials found, in one picture.")}'
           f'<figure class="glance rv solo"><figcaption><b>At a glance</b></figcaption>{d["glance"](a)}'
           f'<div class="lg"><b>How to read this</b><ul>' + "".join(f"<li>{x}</li>" for x in d["glance_notes"]) + '</ul></div></figure></div></section>\n')
     m += (f'<section class="blk tint"><div class="wrap">{sh("In plain words")}<p class="pull rv">{d["pull"]}</p>'
           + "".join(f'<p class="txt rv">{p}</p>' for p in d["plain"]) + '</div></section>\n')
-    m += (f'<section class="blk"><div class="wrap">{sh("What research says", "Randomised trials, and how far each one goes.")}'
-          f'<div class="schcard rv">{d["research_chart"](a)}<div class="lg"><b>How to read this</b><ul>' + "".join(f"<li>{x}</li>" for x in d["research_notes"])
-          + f'</ul><p class="lnote">Source: {d["research_src"]}</p></div></div>'
+    m += (f'<section class="blk"><div class="wrap">{sh("What research says", "What the studies found, and how far each one goes.")}'
+          + (f'<div class="schcard rv">{d["research_chart"](a)}<div class="lg"><b>How to read this</b><ul>' + "".join(f"<li>{x}</li>" for x in d["research_notes"])
+          + f'</ul><p class="lnote">Source: {d["research_src"]}</p></div></div>' if d.get("research_chart") else "")
           + "".join(f'<p class="txt rv">{p}</p>' for p in d["research"])
           + f'<div class="limits rv"><b>How far to trust it</b>{d["limits"]}</div></div></section>\n')
-    m += (f'<section class="blk dark"><div class="wrap">{sh("What you can try", "Four ways in. Each says how well it is tested.")}<div class="acts">'
+    m += (f'<section class="blk dark"><div class="wrap">{sh("What you can try", f"{['No', 'One way', 'Two ways', 'Three ways', 'Four ways', 'Five ways'][len(d['acts'])]} in. Each says how well it is tested.")}<div class="acts">'
           + "".join(f'<div class="act rv" data-n="{i+1}"><div class="ic">{icon(k)}</div><h3 class="ah">{h}</h3><p>{p}</p><p class="ae">{e}</p></div>' for i, (k, h, p, e) in enumerate(d["acts"]))
-          + f'</div><div class="caut rv"><div class="ic">{icon("shield")}</div><div><b>{d["caution"][0]}</b><p>{d["caution"][1]}</p></div></div></div></section>\n')
+          + '</div>' + (f'<div class="caut rv"><div class="ic">{icon("shield")}</div><div><b>{d["caution"][0]}</b><p>{d["caution"][1]}</p></div></div>' if d.get("caution") else "") + '</div></section>\n')
     m += (f'<section class="blk"><div class="wrap">{sh("In everyday life", "Made-up examples to help you see yourself. They are not study results.")}<div class="lives">'
           + "".join(f'<div class="life rv"><div class="top"><div class="av">{i}</div><div><b>{nm}</b><span>{age}</span></div></div><p>{p}</p></div>' for i, nm, age, p in d["lives"])
           + '</div></div></section>\n')
     m += ('<section class="blk src"><div class="wrap"><div class="sources" style="margin-top:0"><b>Sources</b><ul>'
-          + "".join(f'<li>{html.escape(s)} <a href="{u}" rel="noopener" target="_blank">Read</a></li>' for s, u in d["sources"]) + '</ul></div></div></section>\n')
+          + "".join(f'<li>{html.escape(s)}' + ((f' <a href="{u}">Open</a>' if u.startswith("..") else f' <a href="{u}" rel="noopener" target="_blank">Read</a>') if u else "") + '</li>' for s, u in d["sources"]) + '</ul></div></div></section>\n')
     words = len(re.sub(r"<[^>]+>", " ", re.sub(r"<svg.*?</svg>", "", m, flags=re.S)).split())
     m = m.replace(d["read"], f"{max(2, round(words / 200))} min read", 1)
     m += tail_assets + (TOOLS[slug].JS if slug in TOOLS else "")
@@ -248,6 +263,12 @@ def build(slug):
     open(f"door/{slug}.html", "w", encoding="utf-8").write(out)
     return out
 
+
+try:
+    from door_content import MORE
+    DOORS2.update(MORE)
+except ImportError:
+    pass
 
 if __name__ == "__main__":
     for s in sys.argv[1:]:
