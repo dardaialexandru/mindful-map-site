@@ -6,6 +6,8 @@ Usage: python3 illustrated/door_v2.py breathing   (run from the repo root)"""
 import re, sys, html, os
 sys.path.insert(0, os.path.dirname(__file__))
 from door_art import DOOR_ART
+import tool_breath
+TOOLS = {"breathing": tool_breath}
 
 F = 'font-family="Inter,system-ui,sans-serif"'
 INK, MUTED = "#2E2A22", "#5C5545"
@@ -208,6 +210,10 @@ def build(slug):
         nonlocal n
         s = f'<div class="sh"><span class="n">{n}</span><h2>{title}</h2>' + (f'<small>{small}</small>' if small else "") + '</div>'
         n += 1; return s
+    if slug in TOOLS:
+        T = TOOLS[slug]
+        m = m.replace('<p class="go">' + d["today"] + '</p>', '<p class="go">' + d["today"] + ' <a class="gol" href="#try-now">Start it here ↓</a></p>')
+        m += T.CSS + T.HTML.replace("__SH__", sh("Try it now", "A guided pace, and your own before and after.")) + "\n"
     m += (f'<section class="blk"><div class="wrap">{sh("See it in a minute", "What the trials found, in one picture.")}'
           f'<figure class="glance rv solo"><figcaption><b>At a glance</b></figcaption>{d["glance"](a)}'
           f'<div class="lg"><b>How to read this</b><ul>' + "".join(f"<li>{x}</li>" for x in d["glance_notes"]) + '</ul></div></figure></div></section>\n')
@@ -228,13 +234,13 @@ def build(slug):
           + "".join(f'<li>{html.escape(s)} <a href="{u}" rel="noopener" target="_blank">Read</a></li>' for s, u in d["sources"]) + '</ul></div></div></section>\n')
     words = len(re.sub(r"<[^>]+>", " ", re.sub(r"<svg.*?</svg>", "", m, flags=re.S)).split())
     m = m.replace(d["read"], f"{max(2, round(words / 200))} min read", 1)
-    m += tail_assets
+    m += tail_assets + (TOOLS[slug].JS if slug in TOOLS else "")
     m += ('<style>.v2 .glance.solo{max-width:780px}.v2 .act .ah{font-family:var(--serif);font-size:1.45rem;margin:14px 0 6px;color:#fff}'
           '.v2 .act p{margin:0}.v2 .act .ae{margin-top:12px;font-size:.85rem;font-weight:700;letter-spacing:.04em;opacity:.8}'
           '.v2 .caut{margin-top:22px;display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-left:6px solid #E8C26A;border-radius:18px;padding:20px 24px}'
           '.v2 .caut .ic{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}.v2 .caut .ic svg{width:24px;height:24px}'
           '.v2 .caut b{display:block;font-size:1.1rem;margin-bottom:4px}.v2 .caut p{margin:0}'
-          '.v2 .sources a{white-space:nowrap}.sch.n{display:none}@media(max-width:600px){.v2 .sch.w{display:none}.v2 .sch.n{display:block;min-width:0!important;width:100%}.v2 figure.glance,.v2 .schcard{overflow-x:visible}}</style>')
+          '.v2 .sources a{white-space:nowrap}.v2 .today .gol{color:#fff;font-weight:700;white-space:nowrap;text-underline-offset:4px}.sch.n{display:none}@media(max-width:600px){.v2 .sch.w{display:none}.v2 .sch.n{display:block;min-width:0!important;width:100%}.v2 figure.glance,.v2 .schcard{overflow-x:visible}}</style>')
     m += (xmap.group(0) if xmap else "") + bnav + "\n</main>"
     after = old[old.find("</main>") + len("</main>"):]
     out = head + m + after

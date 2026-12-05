@@ -830,7 +830,7 @@ privacy_body = header("", "") + """
 <p class="lede">Short version: we keep almost nothing. Your answers on the map stay in your browser.</p>
 <div class="limits"><b>Draft for legal review</b>This text is a working draft. It must be checked by someone qualified before the site goes public.</div>
 <h2>What stays in your browser</h2>
-<p>Who you are and your life stage, if you choose them, are stored only in your browser on your own device. They are never sent to us.</p>
+<p>Who you are and your life stage, if you choose them, are stored only in your browser on your own device. They are never sent to us. The same is true of the practice log on the Conscious breathing page: the tension scores you save there stay in this browser, and the page has a button to delete them.</p>
 <h2>If you subscribe</h2>
 <p>We store your email address and the time you agreed. We use it only to send you updates about The Mindful Map. Our email provider, MailerLite, processes it for us, with data stored in the EU. We do not offer or sell it to anyone.</p>
 <h2>If you leave a comment</h2>
@@ -849,11 +849,11 @@ if LIVE:
 <main class="page"><div class="wrap">
 <p class="tag mind-c">Privacy</p>
 <h1>Privacy</h1>
-<p class="lede">Plain words: what we collect, why, and your rights. Last updated: 20 November 2026.</p>
+<p class="lede">Plain words: what we collect, why, and your rights. Last updated: 5 December 2026.</p>
 <h2>Who we are</h2>
 <p>The Mindful Map (themindfulmap.org) is run by Alexandru Dardai, based in Spain. Contact: hello@themindfulmap.org.</p>
 <h2>What stays in your browser</h2>
-<p>Who you are and your life stage, if you choose them, are stored only in your browser on your own device. They are never sent to us.</p>
+<p>Who you are and your life stage, if you choose them, are stored only in your browser on your own device. They are never sent to us. The same is true of the practice log on the Conscious breathing page: the tension scores you save there stay in this browser, and the page has a button to delete them.</p>
 <h2>What we collect and why</h2>
 <p>If you subscribe, through the optional popup or the sign-up box at the bottom of the pages, we collect your email address, only to send you your free map (the Harmony Map), our weekly email about body, mind and spirit, and occasional recommendations. The legal basis is your consent, which you give by submitting the form. We do not ask for any other personal data.</p>
 <h2>Who processes it</h2>
