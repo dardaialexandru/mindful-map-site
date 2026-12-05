@@ -6,6 +6,7 @@ Usage: python3 illustrated/door_v2.py breathing   (run from the repo root)"""
 import re, sys, html, os
 sys.path.insert(0, os.path.dirname(__file__))
 from door_art import DOOR_ART
+import nav_v2
 import tool_breath
 TOOLS = {"breathing": tool_breath}
 
@@ -185,8 +186,8 @@ def build(slug):
     head = head.replace('<a href="../index.html#needs" aria-current="page">Needs</a>', '<a href="../index.html#needs">Needs</a>')
     head = head.replace('<a href="../doors.html">Try</a>', '<a href="../doors.html" aria-current="page">Try</a>')
     head = re.sub(r'<div class="bookbar">.*?</div></div>', re.search(r'<div class="bookbar">.*?</div></div>', old, re.S).group(0), head, count=1, flags=re.S)
-    assert head.count('aria-current="page"') == 1
     # the template's own scripts and styles that sit inside <main>, after the sources section
+    head = re.sub(r'<nav class="(?:main|nav2)" aria-label="Main">.*?</nav>(?=</div></header>)', lambda _m: nav_v2.nav(f"door/{slug}.html"), head, count=1, flags=re.S)
     tmain = tpl[tpl.find("<main"):tpl.find("</main>")]
     tail_assets = tmain[tmain.find('<section class="blk src">'):]
     tail_assets = tail_assets[tail_assets.find("</section>") + len("</section>"):]

@@ -14,3 +14,4 @@ MailerLite form endpoint, exactly as `popup.js` does.
 The translation workflow no longer runs automatically on pushes. The illustrated pages are English only for now; if the
 workflow ran, language redirects (`lang.js`) could send visitors to pages that do not exist. Switch translations on again
 only after the illustrated pages are covered (add them to the translator and test `/es/`, `/de/`, `/ro/`).
+- connections.html is now built by illustrated/connections_v2.py (do not let connect.py's hub_body overwrite it).
