@@ -66,3 +66,28 @@ def nature():
     return _frame("#BCD3BE", "#D0E0CF", sun + bird + hills + path + trees, "cp-nature")
 
 DOOR_ART = {"breathing": breathing, "music": music, "mindfulness": mindfulness, "nature": nature}
+
+
+def creativity():
+    # a painter's palette with colour wells and a brush stroke
+    pal = ('<path d="M190 62 C262 62 300 104 296 146 C292 182 254 176 238 190 C222 204 236 228 204 230 C140 234 92 200 88 150 C84 100 128 62 190 62 Z" fill="#F3E7C9"/>'
+           '<circle cx="232" cy="164" r="13" fill="#B8D4CF"/>')
+    wells = "".join(f'<circle cx="{x}" cy="{y}" r="14" fill="{c}"/>' for x, y, c in ((132, 132, "#2F8FA0"), (162, 98, "#C79A3B"), (208, 94, "#CB7A5C"), (250, 118, "#6A5BA0"), (138, 178, "#5E8C49")))
+    brush = ('<path d="M268 222 L320 150" stroke="#8A6420" stroke-width="9" stroke-linecap="round"/>'
+             '<path d="M262 230 C256 236 248 236 244 232 C250 228 254 222 262 220 Z" fill="#2E5C61"/>')
+    stroke = '<path d="M40 232 C90 210 140 246 196 226" fill="none" stroke="#2F8FA0" stroke-width="10" stroke-linecap="round" opacity=".55"/>'
+    return _frame("#BFD9D6", "#D2E5E2", stroke + pal + wells + brush, "cp-crea")
+
+
+def recognition():
+    # one figure among others, a warm light and a small star above
+    def person(x, y, s, c):
+        return f'<circle cx="{x}" cy="{y-46*s:.0f}" r="{15*s:.0f}" fill="{c}"/><path d="M{x-24*s:.0f} {y} C{x-24*s:.0f} {y-30*s:.0f} {x+24*s:.0f} {y-30*s:.0f} {x+24*s:.0f} {y} Z" fill="{c}"/>'
+    glow = '<circle cx="190" cy="150" r="70" fill="#F3E2A8" opacity=".55"/>'
+    people = person(110, 216, .9, "#8C7F6A") + person(270, 216, .9, "#8C7F6A") + person(190, 214, 1.25, "#7A4E2E")
+    star = '<path d="M190 52 L197 68 L214 70 L201 81 L205 98 L190 89 L175 98 L179 81 L166 70 L183 68 Z" fill="#C79A3B"/>'
+    ground = '<path d="M0 216 C100 206 260 206 360 216 L360 260 L0 260 Z" fill="#D9B98F"/>'
+    return _frame("#EBD3B5", "#F1E0C8", glow + ground + people + star, "cp-recog")
+
+
+NEED_ART = {"creativity": creativity, "recognition": recognition}
