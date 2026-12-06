@@ -78,6 +78,23 @@ E = [
  ("need/intimacy", "need/touch", 2, "e", "Both are about closeness with another person. The studies on each are small or show patterns in large groups.", "See the Intimacy and reproduction page"),
  ("need/intimacy", "need/meaning", 4, "e", "Among 5,556 adults in ten countries, parents were about as happy day to day as non-parents and reported slightly more meaning in life.", "See the Intimacy and reproduction page"),
  ("feel/tired", "need/food", 4, "e", "Eating a lot of ultra-processed food goes with worse mood. That is a link, not a proven cause.", "See the Tired page"),
+ # ---- series added 2026-12-06: sleep, loneliness, work, light, food, art, sound, body
+ ("need/movement", "feel/tense", 1, "s", "Across about a thousand trials, being more active eased anxiety by a medium amount. Walking, strength work and yoga all helped.", "Singh et al. 2023, British Journal of Sports Medicine (97 reviews, 1,039 trials)"),
+ ("door/cbt", "need/sleep", 1, "s", "A form of this therapy made for sleep works well for insomnia. The gain shrinks slowly but is still there a year later.", "van Straten et al. 2018 (87 trials); van der Zweerde et al. 2019 (30 trials), Sleep Medicine Reviews"),
+ ("need/belonging", "need/sleep", 2, "p", "Lonely people sleep worse, and poor sleep makes people lonelier later. The link runs both ways.", "Hom et al. 2020, Clinical Psychological Science (84 articles); Griffin et al. 2020"),
+ ("need/belonging", "feel/sad", 2, "p", "Loneliness came before low mood in a five-year study, even after counting stress and support. Later studies found it can also run back.", "Cacioppo et al. 2010, Psychology and Aging; Health and Retirement Study analyses"),
+ ("door/mindfulness", "need/sleep", 2, "p", "In trials with people who slept badly, mindfulness helped sleep a little more than other activities of the same length. Evidence still weak.", "Rusch et al. 2019, Annals of the New York Academy of Sciences (18 trials)"),
+ ("door/nature", "emotion/joy", 2, "p", "Time in nature lifted good feelings clearly and lowered bad ones a little. Real places did more than videos of them.", "McMahan and Estes 2015 (32 studies); Browning et al. 2020, Frontiers in Psychology"),
+ ("need/control", "feel/sad", 2, "p", "Having little say over your own work, plus heavy demands, goes with more low mood over time. Researchers still argue how much is cause.", "Theorell et al. 2015, BMC Public Health; Madsen et al. 2017, Psychological Medicine"),
+ ("need/rhythm-light", "feel/sad", 2, "p", "Bright morning light, added to usual care, helped more people recover from depression that is not tied to winter.", "Menegaz de Almeida et al. 2025, JAMA Psychiatry (11 trials)"),
+ ("need/food", "feel/sad", 2, "p", "Eating better lowered low mood a little in trials. It did not change anxiety.", "Firth et al. 2019, Psychosomatic Medicine (16 trials)"),
+ ("need/creativity", "emotion/joy", 2, "p", "On the day after making something, people felt more lively and more like they were flourishing. Not the other way round.", "Conner, DeYoung and Silvia 2018, Journal of Positive Psychology (658 people, daily diaries)"),
+ ("feel/pain", "feel/sad", 2, "p", "Long pain and low mood feed each other: each makes the other more likely later.", "English and US ageing studies, 2024, General Hospital Psychiatry"),
+ ("need/safe-place", "need/sleep", 2, "p", "Traffic and plane noise at night breaks sleep. A quiet bedroom is part of a safe place.", "WHO Environmental Noise Guidelines 2018; Basner and McGuire 2018"),
+ ("door/music", "mindbody/stress", 3, "s", "Listening to or making music lowered stress in body and mind, most clearly heart rate.", "de Witte et al. 2020, Health Psychology Review (104 trials)"),
+ ("need/movement", "mindbody/inflammation", 3, "p", "Regular exercise lowered a common inflammation marker (CRP) by a small amount.", "Fedewa et al. 2017, British Journal of Sports Medicine (83 trials)"),
+ ("emotion/awe", "need/belonging", 4, "p", "Awe makes the self feel smaller, and in experiments people then acted more generously.", "Piff et al. 2015, Journal of Personality and Social Psychology (5 studies)"),
+ ("door/kindness", "feel/sad", 4, "e", "Volunteers had less low mood in long studies, but trials have not confirmed it yet.", "Jenkinson et al. 2013, BMC Public Health"),
 ]
 
 
@@ -130,11 +147,11 @@ def block(node, names, root, check):
         for tgt, _, ev, txt, src in rr:
             kind, nm = names[tgt]
             e = EV[ev]
-            h += f'<li><a href="{root}{tgt}.html"><b>{nm}</b></a><span class="xk">{kind}</span><span class="ev {e[1]}">{e[0]}</span><br>{txt}</li>'
+            h += f'<li><a href="{root}{tgt}.html"><b>{nm}</b></a><span class="xk">{kind}</span><span class="ev {e[1]}">{e[0]}</span><br>{txt}' + ('' if src.startswith('See the') else f'<small class="xs">Source: {src}</small>') + '</li>'
         h += '</ul>'
     return h + '<p class="vnote"><a href="' + root + 'connections.html">See the whole map of connections →</a></p></section>'
 
-CSS = """<style>.xmap{margin:34px 0 8px}.xmap h3.xt{margin:22px 0 6px;font-size:1.05rem}.xl{list-style:none;padding:0;margin:0}.xl li{padding:10px 0;border-top:1px solid #DCD2BA}.xl li:first-child{border-top:0}.xk{display:inline-block;margin-left:8px;font-size:.78rem;color:#5C5545;border:1px solid #DCD2BA;border-radius:99px;padding:0 8px}.xl .ev{margin-left:8px}
+CSS = """<style>.xmap{margin:34px 0 8px}.xmap h3.xt{margin:22px 0 6px;font-size:1.05rem}.xl{list-style:none;padding:0;margin:0}.xl li{padding:10px 0;border-top:1px solid #DCD2BA}.xl li:first-child{border-top:0}.xk{display:inline-block;margin-left:8px;font-size:.78rem;color:#5C5545;border:1px solid #DCD2BA;border-radius:99px;padding:0 8px}.xl .ev{margin-left:8px}.xl .xs{display:block;margin-top:3px;font-size:.8rem;color:#5C5545}
 .xth{list-style:none;padding:0;margin:14px 0 0;border-left:3px solid var(--a,#8A6420);margin-left:6px}.xth li{position:relative;padding:8px 0 8px 18px}.xth li:before{content:"";position:absolute;left:-8px;top:15px;width:13px;height:13px;border-radius:50%;background:var(--a,#8A6420)}.xth li+li:after{content:"↓";position:absolute;left:-25px;top:-10px;display:none}
 .xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.xcard{border:1px solid #DCD2BA;border-radius:14px;padding:6px 16px 14px;background:#FBF6E8}</style>"""
 

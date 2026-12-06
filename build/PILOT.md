@@ -47,3 +47,5 @@ only after the illustrated pages are covered (add them to the translator and tes
 - illustrated/space_words.py writes the atlas into space.js as the check-in vocabulary (run after editing atlas_data).
 - tree2d.py now has the sky (bright/hard feelings from the atlas), fruit (practices), sap (body-mind routes), depth and the richer 'my tree'.
 - atlas_links.py puts the atlas band on feelings.html and emotions.html. search_v2 knows the atlas (atlas/<id> in intent.py).
+
+- 2026-12-06 links series: 16 new sourced edges in illustrated/links.py (77 total). Per-page link blocks now show each source. After editing links.E run: illustrated/xmap_refresh.py (idempotent), connections_v2.py, tree2d.py, search_v2.py, search_index.py.
