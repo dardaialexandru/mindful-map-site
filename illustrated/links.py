@@ -54,7 +54,7 @@ E = [
  # ---- tier 4
  ("need/belonging", "mindbody/inflammation", 4, "e", "Loneliness has been linked to higher IL-6 and CRP in several studies, but results are mixed, measures differ, and no cause is shown.", "Pourriyahi et al. 2021, narrative review"),
  ("need/touch", "mindbody/hormones", 4, "e", "Popular stories say touch works through oxytocin. Tests of the oxytocin spray found almost no effect on trust (7 experiments, 481 people).", "Nave et al. 2015"),
- ("mindbody/vagus", "mindbody/regulation", 4, "e", "Handling feelings and the body's calm go together, but the link is observed, not proven.", "See the Heart rhythm page"),
+ ("mindbody/vagus", "mindbody/regulation", 4, "p", "People whose heart rhythm varies more at rest tend to be a little better at steering their feelings. The link is real but small, and it is not proof of cause.", "Holzman and Bridgett 2017, Neuroscience and Biobehavioral Reviews (meta-analysis)"),
  ("emotion/awe", "need/meaning", 4, "e", "Awe may touch how you see your place in the world. This is early.", "See the Awe page"),
  ("emotion/awe", "door/nature", 4, "e", "Real places were one of the triggers of awe in studies.", "See the Awe page"),
  ("mindbody/inflammation", "feel/sad", 4, "e", "In some people with depression there is mild inflammation. We do not know which causes which.", "See the Inflammation page"),
@@ -95,6 +95,22 @@ E = [
  ("need/movement", "mindbody/inflammation", 3, "p", "Regular exercise lowered a common inflammation marker (CRP) by a small amount.", "Fedewa et al. 2017, British Journal of Sports Medicine (83 trials)"),
  ("emotion/awe", "need/belonging", 4, "p", "Awe makes the self feel smaller, and in experiments people then acted more generously.", "Piff et al. 2015, Journal of Personality and Social Psychology (5 studies)"),
  ("door/kindness", "feel/sad", 4, "e", "Volunteers had less low mood in long studies, but trials have not confirmed it yet.", "Jenkinson et al. 2013, BMC Public Health"),
+ # ---- second series 2026-12-06: body routes, work and money, touch, inner work
+ ("need/competence", "feel/sad", 1, "p", "Planning small things that give a sense of doing something well, or of pleasure, worked well against low mood. Many of the trials were of low quality.", "Ekers et al. 2014, PLOS ONE (26 trials of behavioural activation)"),
+ ("mindbody/relaxation", "feel/tense", 1, "p", "Learning to relax (tensing and letting go, calm self-talk, meditation) lowered anxiety by a medium to large amount. Meditation did best.", "Manzoni et al. 2008, BMC Psychiatry (27 studies)"),
+ ("need/sleep", "mindbody/regulation", 2, "p", "Short sleep made it harder to calm a feeling down on purpose. Most of these studies were with young people.", "Palmer et al. 2021, Sleep (three meta-analyses in one)"),
+ ("need/sleep", "emotion/anger", 2, "p", "After two short nights, people got angrier at an irritating noise and stopped getting used to it. Diaries showed the same in daily life.", "Krizan and Hisler 2019, Journal of Experimental Psychology: General"),
+ ("mindbody/relaxation", "need/sleep", 2, "p", "Relaxation is one of the parts of the therapy for insomnia, and the parts helped on their own too.", "van Straten et al. 2018, Sleep Medicine Reviews (87 trials)"),
+ ("door/reappraisal", "feel/tense", 2, "p", "Seeing a situation differently was one of the strongest ways to change a feeling in experiments. Hiding a feeling worked poorly, and going over it again and again goes with more anxiety and low mood.", "Webb, Miles and Sheeran 2012, Psychological Bulletin (306 comparisons); Aldao et al. 2010"),
+ ("need/stability", "feel/sad", 2, "p", "People in debt are much more likely to be depressed. It is not clear which comes first, and it may go both ways.", "Richardson et al. 2013, Clinical Psychology Review (65 papers)"),
+ ("need/recognition", "feel/sad", 2, "p", "Giving a lot at work and getting little back, in pay, respect or prospects, raised the risk of depression in later years.", "Rugulies et al. 2017, Scandinavian Journal of Work, Environment and Health (8 cohorts)"),
+ ("need/movement", "mindbody/vagus", 3, "p", "In people who moved little, regular training raised the heart's calming activity at rest.", "Casanova-Lizón et al. 2022, International Journal of Environmental Research and Public Health"),
+ ("need/belonging", "mindbody/stress", 3, "p", "People who felt supported caught colds less often when they had many quarrels. Support softened what stress does to the body's defences.", "Cohen et al. 2015, Psychological Science (about 400 adults exposed to a cold virus)"),
+ ("need/touch", "mindbody/stress", 3, "p", "In the same study, frequent hugs explained about a third of that protection, and huggers who got ill had milder symptoms.", "Cohen et al. 2015, Psychological Science"),
+ ("need/touch", "feel/tense", 4, "e", "Holding a partner's hand while waiting for a small shock quietened the brain's threat response, most in happy couples. A stranger's hand helped less. Only 16 people.", "Coan, Schaefer and Davidson 2006, Psychological Science"),
+ ("emotion/awe", "mindbody/inflammation", 4, "e", "People who often feel awe had lower levels of an inflammation signal (IL-6). It was a survey, so we do not know the direction.", "Stellar et al. 2015, Emotion"),
+ ("need/meaning", "need/sleep", 4, "e", "Older adults with a stronger sense of purpose had fewer sleep problems over the following years.", "Kim, Hershner and Strecher 2015, Journal of Behavioral Medicine; Turner et al. 2017"),
+ ("door/gratitude", "need/sleep", 4, "e", "Grateful people slept better, and it seemed to work through kinder thoughts at bedtime. One survey, not a trial.", "Wood et al. 2009, Journal of Psychosomatic Research"),
 ]
 
 

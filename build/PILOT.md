@@ -49,3 +49,4 @@ only after the illustrated pages are covered (add them to the translator and tes
 - atlas_links.py puts the atlas band on feelings.html and emotions.html. search_v2 knows the atlas (atlas/<id> in intent.py).
 
 - 2026-12-06 links series: 16 new sourced edges in illustrated/links.py (77 total). Per-page link blocks now show each source. After editing links.E run: illustrated/xmap_refresh.py (idempotent), connections_v2.py, tree2d.py, search_v2.py, search_index.py.
+- 2026-12-06 second links series: 15 new edges + vagus/regulation edge updated (92 total). Relaxation, heart rhythm and handling feelings now reach needs; breathing still has no need link (no good evidence found).
