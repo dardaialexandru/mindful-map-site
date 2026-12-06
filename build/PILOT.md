@@ -31,3 +31,9 @@ only after the illustrated pages are covered (add them to the translator and tes
 - Duality bands (hard side <-> bright side) on the 7 feeling pages and their bright pages: illustrated/duality.py (idempotent).
 - Phone versions of the need-page 'At a glance' charts: illustrated/narrow_glance.py (idempotent; run after any need page rebuild).
 - tree.html, bodymap.html and guide.html keep their own interactive design.
+
+## Your space (Dec 2026)
+- /space.js + /space.css: journal store (localStorage tmm-journal, tmm-plans), the check-in (pleasantness x energy pad, then a precise word), crisis words, .ics reminders, backup/restore.
+- illustrated/space_build.py builds journal.html, sessions.html and session/{flat,tense,lonely}.html (content and sources inside).
+- illustrated/home_v4.py adds the check-in, the sessions band and 'Your space' to index.html (run after home_v3).
+- illustrated/session_links.py links feeling pages to their session. search_v2 suggests sessions too.

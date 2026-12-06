@@ -4,8 +4,8 @@ Needs Pagefind: npm i pagefind@1 in /tmp/pf (or set PAGEFIND to the binary)."""
 import re, os, glob, subprocess, sys
 
 SKIP = {"404.html", "search.html", "privacy.html", "harmony.html", "harta-76b9b376edab.html"}
-KIND = {"need": "Need", "feel": "Feeling", "emotion": "Emotion", "mindbody": "Body and mind", "door": "Practice"}
-IGNORE = ['<section class="sbar"', '<section class="xmap"', '<section class="blk src"', '<section class="blk tool"', '<nav class="bnav"']
+KIND = {"need": "Need", "feel": "Feeling", "emotion": "Emotion", "mindbody": "Body and mind", "door": "Practice", "session": "Session"}
+IGNORE = ['<div class="sp" id="sp"', '<div class="jr-card rv" id="jr-ci"', '<section class="sbar"', '<section class="xmap"', '<section class="blk src"', '<section class="blk tool"', '<nav class="bnav"']
 
 
 def pages():
@@ -19,8 +19,10 @@ def mark(path):
     s = open(path, encoding="utf-8").read()
     o = s
     kind = KIND.get(path.split("/")[0], "Guide") if "/" in path else "Guide"
-    if path == "your-map.html":
+    if path in ("your-map.html", "journal.html"):
         kind = "Tool"
+    if path == "sessions.html":
+        kind = "Session"
     m = re.search(r"<main\b[^>]*>", s)
     if not m:
         return False

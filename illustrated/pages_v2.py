@@ -295,7 +295,7 @@ def build_help():
 PARTS = [
     ("I", "Start here", "How the map works and why you can trust it.", "#8A6420",
      [("1", "Welcome", "index.html"), ("2", "How we know", "how-we-know.html"), ("3", "A guided reflection", "guide.html")],
-     [("Your map", "your-map.html"), ("Search in your own words", "search.html")]),
+     [("Your journal", "journal.html"), ("Ten-minute sessions", "sessions.html"), ("Your map", "your-map.html"), ("Search in your own words", "search.html")]),
     ("II", "How you feel", "Begin where you are: the feelings that bring people here, and where you may feel them in the body.", "#B5546B",
      [("4", "When it hurts", "feelings.html"), ("5", "Emotions", "emotions.html"), ("6", "Where you feel it: the body map", "bodymap.html")], []),
     ("III", "What you need", "The needs of the body and of the mind that may sit behind a feeling.", "#5B63A6",
@@ -588,7 +588,7 @@ def build_privacy():
     glance = ('<div class="pv-tiles">'
               '<div class="pv-tile rv"><small>Cookies</small><b>None</b><span>This website does not set cookies.</span></div>'
               '<div class="pv-tile rv"><small>Trackers</small><b>None</b><span>No analytics or advertising trackers.</span></div>'
-              '<div class="pv-tile rv"><small>Your notes and maps</small><b>Stay with you</b><span>Practice logs, Your map and search stay in your browser.</span></div>'
+              '<div class="pv-tile rv"><small>Your notes and maps</small><b>Stay with you</b><span>Your journal, sessions, practice logs, Your map and search stay in your browser.</span></div>'
               '<div class="pv-tile rv"><small>Email</small><b>Only if you sign up</b><span>Used to send the map and a weekly email. Unsubscribe any time.</span></div></div>')
     b = sec(1, "At a glance", E(upd), glance)
     b += sec(2, "In full", "Plain words, section by section.", f'<div class="pv-cards" style="max-width:860px">{body}</div>', "blk tint")

@@ -52,3 +52,13 @@ header.top .brand{flex:none}header.top .wm1{white-space:nowrap}
 @media(max-width:560px){header.top .brand{font-size:1.12rem;gap:7px}header.top .brand svg{width:34px;height:34px}header.top>.wrap{gap:8px!important}}
 @media(max-width:360px){header.top .wm1{white-space:normal}}
 @media(max-width:560px){.nav2{gap:4px!important}.nav2 .sos{padding:6px 9px!important}}
+/* ---- your space: journal button in the header ---- */
+.njr{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#5E4416;background:#F3E7C9;border:1px solid #E2CF9F;border-radius:999px;padding:7px 13px;text-decoration:none;white-space:nowrap}
+.njr svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.njr:hover,.njr[aria-current]{background:#8A6420;border-color:#8A6420;color:#fff}.njr:focus-visible{outline:3px solid #C79A3B;outline-offset:2px}
+@media(max-width:1300px) and (min-width:1181px){.nav2 .nv{padding-left:9px;padding-right:9px}}
+@media(max-width:560px){.njr span{display:none}.njr{padding:7px 9px}}
+@media(max-width:1300px) and (min-width:1181px){.njr span{display:none}.njr{padding:7px 9px}}
+@media(max-width:440px){.nav2 .nmenu span{display:none}.nav2 .nmenu{padding:7px 9px}}
+@media(max-width:440px){header.top .brand .wm1{font-size:1rem}header.top .brand svg{width:30px;height:30px}.nav2{gap:4px}.nav2 .sos{padding:6px 9px;font-size:.84rem}.njr,.nsr,.nav2 .nmenu{padding:6px 8px}}
+@media(max-width:370px){header.top .brand .wm1{display:none}}

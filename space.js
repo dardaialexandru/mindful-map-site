@@ -1,0 +1,180 @@
+/* The Mindful Map: your space. Journal store and the quick check-in, shared by Start, Journal and Sessions.
+   Everything stays in this browser (localStorage). Nothing is sent anywhere. */
+(function () {
+  "use strict";
+  var KEY = "tmm-journal", PLAN = "tmm-plans";
+  function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v } catch (e) { return d } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true } catch (e) { return false } }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] }) }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7) }
+  var root = (function () { var s = document.currentScript && document.currentScript.getAttribute("src") || "/space.js"; return s.replace(/space\.js.*$/, "") })();
+
+  /* ---------- words: where each sits (pleasantness v, energy e, from -1 to 1) and where it leads ---------- */
+  var W = [
+    ["excited", .7, .85, "emotion/joy"], ["joyful", .85, .5, "emotion/joy"], ["proud", .6, .45, "need/competence"], ["inspired", .6, .7, "need/creativity"],
+    ["energised", .45, .9, "need/movement"], ["hopeful", .5, .3, "need/meaning"], ["playful", .75, .65, "need/creativity"], ["amazed", .6, .75, "emotion/awe"],
+    ["calm", .55, -.6, "emotion/calm"], ["content", .7, -.3, "emotion/joy"], ["relaxed", .6, -.72, "mindbody/relaxation"], ["grateful", .75, -.1, "door/gratitude"],
+    ["at ease", .45, -.5, "emotion/calm"], ["rested", .4, -.62, "need/sleep"], ["safe", .5, -.4, "need/safe-place"], ["peaceful", .7, -.75, "emotion/calm"], ["close to someone", .7, .05, "need/belonging"],
+    ["anxious", -.6, .72, "feel/tense", "tense"], ["stressed", -.55, .6, "feel/tense", "tense"], ["angry", -.8, .82, "emotion/anger", "tense"], ["frustrated", -.6, .5, "emotion/anger", "tense"],
+    ["irritated", -.45, .4, "emotion/anger", "tense"], ["overwhelmed", -.72, .7, "feel/tense", "tense"], ["on edge", -.5, .75, "feel/tense", "tense"], ["afraid", -.75, .6, "feel/tense", "tense"], ["restless", -.3, .62, "feel/tense", "tense"],
+    ["sad", -.7, -.42, "feel/sad", "flat"], ["tired", -.3, -.82, "feel/tired", "flat"], ["lonely", -.62, -.38, "feel/lonely", "lonely"], ["bored", -.3, -.5, "need/creativity", "flat"],
+    ["flat", -.42, -.62, "feel/sad", "flat"], ["disappointed", -.6, -.2, "feel/sad", "flat"], ["hopeless", -.9, -.6, "feel/pointless", "flat"], ["drained", -.5, -.85, "feel/tired", "flat"],
+    ["stuck", -.5, -.3, "feel/stuck", "flat"], ["in pain", -.7, -.1, "feel/pain"], ["left out", -.55, -.15, "feel/lonely", "lonely"], ["grieving", -.8, -.45, "emotion/grief"],
+    ["okay", .05, 0, ""], ["mixed", -.05, .15, ""], ["numb", -.2, -.75, "feel/sad", "flat"]
+  ];
+  var WORD = {}; W.forEach(function (w) { WORD[w[0]] = { v: w[1], e: w[2], page: w[3], s: w[4] || "" } });
+  var SESS = { tense: ["When your mind won't settle", "session/tense.html"], flat: ["When everything feels flat", "session/flat.html"], lonely: ["When you feel alone", "session/lonely.html"] };
+  var TAGS = [["sleep", "Sleep", "need/sleep"], ["move", "Movement", "need/movement"], ["food", "Food", "need/food"], ["out", "Outdoors and light", "need/rhythm-light"],
+    ["people", "People", "need/belonging"], ["partner", "Partner", "need/intimacy"], ["work", "Work", "need/recognition"], ["money", "Money", "need/stability"],
+    ["home", "Home", "need/safe-place"], ["health", "Body and health", "feel/pain"], ["screens", "Screens", "life"], ["making", "Making or learning", "need/creativity"]];
+  var TAG = {}; TAGS.forEach(function (t) { TAG[t[0]] = { n: t[1], page: t[2] } });
+  var CRISIS = ["suicid", "kill myself", "end my life", "want to die", "better off dead", "self harm", "hurt myself", "harm myself", "cut myself", "no reason to live", "take my life",
+    "sinucid", "sa ma omor", "vreau sa mor", "imi iau viata", "nu mai vreau sa traiesc", "autovatam", "sa ma ranesc", "quiero morir", "matarme", "quitarme la vida", "no quiero vivir", "hacerme dano", "autolesion"];
+  function norm(s) { return (" " + s + " ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'`´]/g, "").replace(/[^a-z0-9]+/g, " ") }
+  function crisis(text) { var t = norm(text); return CRISIS.some(function (c) { return t.indexOf(" " + c) > -1 }) }
+  function quad(v, e) { return v >= 0 ? (e >= 0 ? "hp" : "lp") : (e >= 0 ? "hu" : "lu") }
+  var QN = { hp: "Pleasant, high energy", lp: "Pleasant, low energy", hu: "Unpleasant, high energy", lu: "Unpleasant, low energy" };
+  var QC = { hp: "#D9A53A", lp: "#6FA07E", hu: "#C9674A", lu: "#5B6FA6" };
+  function colourOf(v, e) {  /* mix the four corner colours */
+    function hx(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)] }
+    var x = (v + 1) / 2, y = (e + 1) / 2, a = hx(QC.lu), b = hx(QC.lp), c = hx(QC.hu), d = hx(QC.hp), o = [];
+    for (var i = 0; i < 3; i++) o.push(Math.round((a[i] * (1 - x) + b[i] * x) * (1 - y) + (c[i] * (1 - x) + d[i] * x) * y));
+    return "rgb(" + o.join(",") + ")";
+  }
+
+  /* ---------- store ---------- */
+  var S = {
+    all: function () { return load(KEY, []) },
+    add: function (en) { var l = S.all(); en.id = en.id || uid(); en.t = en.t || Date.now(); l.push(en); return save(KEY, l.slice(-3000)) ? en : null },
+    update: function (id, patch) { var l = S.all(); l.forEach(function (x) { if (x.id === id) for (var k in patch) x[k] = patch[k] }); return save(KEY, l) },
+    remove: function (id) { return save(KEY, S.all().filter(function (x) { return x.id !== id })) },
+    plans: function () { return load(PLAN, []) },
+    addPlan: function (p) { var l = S.plans(); p.id = uid(); p.t = Date.now(); l.push(p); save(PLAN, l.slice(-200)); return p },
+    setPlan: function (id, patch) { var l = S.plans(); l.forEach(function (x) { if (x.id === id) for (var k in patch) x[k] = patch[k] }); save(PLAN, l) },
+    /* everything else this site keeps on this device, read only, for the timeline */
+    others: function () {
+      var out = [];
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k.indexOf("tmm-log-") === 0) load(k, []).forEach(function (x) { out.push({ t: x.d, kind: "practice", slug: k.slice(8), a: x.a, b: x.b, f: x.f || {} }) });
+        }
+      } catch (e) { }
+      load("tmm-breath-log", []).forEach(function (x) { out.push({ t: x.d, kind: "practice", slug: "breathing", a: x.a, b: x.b, f: {} }) });
+      load("tmm-map", []).forEach(function (x) { out.push({ t: x.d, kind: "map", v: x.v }) });
+      return out;
+    },
+    exportAll: function () {
+      var o = { app: "The Mindful Map", version: 1, exported: new Date().toISOString(), data: {} };
+      try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf("tmm-") === 0 && k !== "tmm-shown") o.data[k] = localStorage.getItem(k) } } catch (e) { }
+      return JSON.stringify(o, null, 1);
+    },
+    importAll: function (text) {
+      var o = JSON.parse(text); if (!o || o.app !== "The Mindful Map" || typeof o.data !== "object") throw new Error("not ours");
+      var n = 0;
+      Object.keys(o.data).forEach(function (k) {
+        if (k.indexOf("tmm-") !== 0 || typeof o.data[k] !== "string") return;
+        if (k === KEY || k === PLAN || k.indexOf("tmm-log-") === 0 || k === "tmm-breath-log" || k === "tmm-map") {   /* merge lists, keep both */
+          var cur = load(k, []), inc = JSON.parse(o.data[k]); if (!Array.isArray(inc)) return;
+          var seen = {}; cur.forEach(function (x) { seen[(x.id || "") + "|" + (x.t || x.d)] = 1 });
+          inc.forEach(function (x) { var s = (x.id || "") + "|" + (x.t || x.d); if (!seen[s]) { cur.push(x); n++ } });
+          cur.sort(function (a, b) { return (a.t || a.d) - (b.t || b.d) }); save(k, cur);
+        } else if (localStorage.getItem(k) == null) { try { localStorage.setItem(k, o.data[k]) } catch (e) { } }
+      });
+      return n;
+    }
+  };
+
+  /* ---------- calendar reminder (.ics): no account, no server, works in every calendar app ---------- */
+  function ics(title, desc, hhmm, url, repeat) {
+    var d = new Date(), p = hhmm.split(":"); d.setHours(+p[0], +p[1], 0, 0); if (d < new Date()) d.setDate(d.getDate() + 1);
+    function f(x) { return x.getFullYear() + ("0" + (x.getMonth() + 1)).slice(-2) + ("0" + x.getDate()).slice(-2) + "T" + ("0" + x.getHours()).slice(-2) + ("0" + x.getMinutes()).slice(-2) + "00" }
+    var end = new Date(d.getTime() + 5 * 60000), now = new Date();
+    function fold(s) { return s.replace(/[\\;,]/g, function (c) { return "\\" + c }).replace(/\n/g, "\\n") }
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//The Mindful Map//EN", "BEGIN:VEVENT", "UID:" + uid() + "@themindfulmap.org",
+      "DTSTAMP:" + now.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z", "DTSTART:" + f(d), "DTEND:" + f(end),
+      "SUMMARY:" + fold(title), "DESCRIPTION:" + fold(desc + (url ? "\n" + url : "")), url ? "URL:" + url : "",
+      repeat ? "RRULE:FREQ=DAILY" : "", "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:" + fold(title), "END:VALARM", "END:VEVENT", "END:VCALENDAR"].filter(Boolean);
+    var blob = new Blob([lines.join("\r\n")], { type: "text/calendar" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = (repeat ? "mindful-map-check-in" : "mindful-map-plan") + ".ics"; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove() }, 1000);
+  }
+  function download(name, text, type) { var b = new Blob([text], { type: type || "application/json" }), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove() }, 1000) }
+
+  /* ---------- the check-in: a pad (how pleasant x how much energy), then the precise word ---------- */
+  function checkin(host, opt) {
+    opt = opt || {}; var st = { v: null, e: null, w: "", tags: [], note: "" };
+    var full = !opt.compact;
+    host.classList.add("ci");
+    host.innerHTML =
+      '<div class="ci-step ci-s1"><p class="ci-q">' + esc(opt.q || "How are you, right now?") + '</p>' +
+      '<div class="ci-padw"><span class="ci-ax ci-top">More energy</span><span class="ci-ax ci-bot">Less energy</span><span class="ci-ax ci-l">Unpleasant</span><span class="ci-ax ci-r">Pleasant</span>' +
+      '<div class="ci-pad" tabindex="0" role="group" aria-label="Tap where you are: left is unpleasant, right is pleasant, up is more energy, down is less"><i class="ci-g"></i><b class="ci-dot" hidden></b><span class="ci-hint">Tap where you are</span></div></div>' +
+      '<div class="ci-sr"><label>How pleasant <input type="range" class="ci-rv" min="-10" max="10" value="0"></label><label>How much energy <input type="range" class="ci-re" min="-10" max="10" value="0"></label></div></div>' +
+      '<div class="ci-step ci-s2" hidden><p class="ci-q2">Which word fits best? <small>A precise word helps more than a general one.</small></p><div class="ci-words" role="group" aria-label="Words"></div>' +
+      '<div class="ci-own"><input type="text" class="ci-ownw" maxlength="40" placeholder="Or your own word" aria-label="Your own word"></div></div>' +
+      (full ? '<div class="ci-step ci-s3" hidden><p class="ci-q2">What is part of it? <small>Optional. Pick any.</small></p><div class="ci-tags" role="group" aria-label="What is part of it">' +
+        TAGS.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="false">' + esc(t[1]) + '</button>' }).join("") + '</div>' +
+        '<textarea class="ci-note" rows="2" maxlength="2000" placeholder="A note, if you want: what happened, what helped" aria-label="A note"></textarea></div>' : '') +
+      '<div class="ci-act" hidden><button type="button" class="ci-save">' + esc(opt.saveLabel || "Save to my journal") + '</button><span class="ci-msg" role="status"></span></div>' +
+      '<div class="ci-out" hidden></div>';
+    var pad = host.querySelector(".ci-pad"), dot = host.querySelector(".ci-dot"), rv = host.querySelector(".ci-rv"), re = host.querySelector(".ci-re");
+    function place(v, e, fromInput) {
+      st.v = Math.max(-1, Math.min(1, v)); st.e = Math.max(-1, Math.min(1, e));
+      dot.hidden = false; dot.style.left = ((st.v + 1) / 2 * 100) + "%"; dot.style.top = ((1 - (st.e + 1) / 2) * 100) + "%"; dot.style.background = colourOf(st.v, st.e);
+      host.querySelector(".ci-hint").hidden = true;
+      if (!fromInput) { rv.value = Math.round(st.v * 10); re.value = Math.round(st.e * 10) }
+      words(); host.querySelector(".ci-s2").hidden = false; host.querySelector(".ci-act").hidden = false;
+      var s3 = host.querySelector(".ci-s3"); if (s3) s3.hidden = false;
+      if (opt.onPlace) opt.onPlace(st);
+    }
+    function words() {
+      var near = W.map(function (w) { return [w, Math.hypot(w[1] - st.v, (w[2] - st.e) * 0.9)] }).sort(function (a, b) { return a[1] - b[1] }).slice(0, 8).map(function (x) { return x[0] });
+      if (st.w && near.every(function (w) { return w[0] !== st.w }) && WORD[st.w]) near[7] = [st.w, WORD[st.w].v, WORD[st.w].e];
+      host.querySelector(".ci-words").innerHTML = near.map(function (w) { return '<button type="button" data-w="' + esc(w[0]) + '" aria-pressed="' + (st.w === w[0]) + '" style="--wc:' + colourOf(w[1], w[2]) + '">' + esc(w[0]) + '</button>' }).join("");
+    }
+    function fromEvent(ev) { var r = pad.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height; place(x * 2 - 1, (1 - y) * 2 - 1) }
+    var drag = false;
+    pad.addEventListener("pointerdown", function (ev) { drag = true; try { pad.setPointerCapture(ev.pointerId) } catch (e) { } fromEvent(ev) });
+    pad.addEventListener("pointermove", function (ev) { if (drag) fromEvent(ev) });
+    pad.addEventListener("pointerup", function () { drag = false });
+    pad.addEventListener("keydown", function (ev) {
+      var k = ev.key, v = st.v == null ? 0 : st.v, e = st.e == null ? 0 : st.e, d = .1;
+      if (k === "ArrowLeft") v -= d; else if (k === "ArrowRight") v += d; else if (k === "ArrowUp") e += d; else if (k === "ArrowDown") e -= d; else return;
+      ev.preventDefault(); place(v, e);
+    });
+    rv.addEventListener("input", function () { place(rv.value / 10, st.e == null ? 0 : st.e, true) });
+    re.addEventListener("input", function () { place(st.v == null ? 0 : st.v, re.value / 10, true) });
+    host.querySelector(".ci-words").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; st.w = b.getAttribute("data-w"); host.querySelector(".ci-ownw").value = ""; words(); if (opt.onWord) opt.onWord(st) });
+    host.querySelector(".ci-ownw").addEventListener("input", function (ev) { st.w = ev.target.value.trim().toLowerCase(); words() });
+    var tg = host.querySelector(".ci-tags");
+    if (tg) tg.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; var t = b.getAttribute("data-t"), i = st.tags.indexOf(t); if (i > -1) st.tags.splice(i, 1); else st.tags.push(t); b.setAttribute("aria-pressed", i < 0) });
+    host.querySelector(".ci-save").addEventListener("click", function () {
+      if (st.v == null) return;
+      var n = host.querySelector(".ci-note"); st.note = n ? n.value.trim() : "";
+      var en = S.add({ v: +st.v.toFixed(2), e: +st.e.toFixed(2), w: st.w, tags: st.tags.slice(), note: st.note, src: opt.src || "check-in" });
+      var msg = host.querySelector(".ci-msg");
+      if (!en) { msg.textContent = "This browser is not keeping data, so it could not be saved."; return }
+      msg.textContent = "Saved."; host.querySelector(".ci-save").disabled = true;
+      var out = host.querySelector(".ci-out"); out.hidden = false; out.innerHTML = after(en, opt); if (opt.onSave) opt.onSave(en);
+    });
+    return st;
+  }
+  /* what to show after a check-in: a next step that fits */
+  function after(en, opt) {
+    var rel = (opt && opt.rel) || "", h = "";
+    if (crisis(en.note || "") || crisis(en.w || "")) h += helpCard(rel);
+    var info = WORD[en.w] || {}, q = quad(en.v, en.e), s = info.s;
+    if (!s && en.v < -.15) s = q === "hu" ? "tense" : "flat";
+    if (s) h += '<a class="ci-next" href="' + rel + SESS[s][1] + '"><small>Ten minutes that may help</small><b>' + esc(SESS[s][0]) + '</b><span>A short guided session with one small plan at the end.</span></a>';
+    if (info.page) h += '<a class="ci-next soft" href="' + rel + info.page + '.html"><small>Read more</small><b>' + esc(en.w.charAt(0).toUpperCase() + en.w.slice(1)) + ' on the map</b><span>What it is, and what may help.</span></a>';
+    if (!s && en.v >= -.15) h += '<p class="ci-keep">Worth keeping: notice what helped today. Over time your journal shows what goes with your better days.</p>';
+    h += '<a class="ci-jl" href="' + rel + 'journal.html">Open my journal →</a>';
+    return h;
+  }
+  function helpCard(rel) {
+    return '<div class="ci-help" role="alert"><b>Please talk to someone now.</b> You do not have to carry this alone. Emergency <a href="tel:112">112</a> · Spain <a href="tel:024">024</a> · Romania <a href="tel:0374456420">0374 456 420</a> · <a href="' + rel + 'help.html">all help lines →</a></div>';
+  }
+
+  window.TMM = { store: S, checkin: checkin, after: after, words: W, word: WORD, tags: TAGS, tag: TAG, sessions: SESS, quad: quad, QN: QN, QC: QC, colourOf: colourOf, crisis: crisis, helpCard: helpCard, ics: ics, download: download, esc: esc, root: root };
+})();
