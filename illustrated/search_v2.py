@@ -28,6 +28,12 @@ def data():
         P["emotion/" + slug] = {"n": v["name"], "d": v["lede"], "lv": v["lv"], "k": "Emotion"}
     for slug, v in D["mindbody"].items():
         P["mindbody/" + slug] = {"n": v["name"], "d": v["lede"], "lv": v["lv"], "k": "Body and mind"}
+    import atlas_data as AD
+    AD.DOORS.update({n["id"]: [x["href"][5:-5] for x in n["doors"]] for n in nd})
+    AT = AD.build(D["feel"])
+    LV = {k: v["lv"] for k, v in P.items() if k.startswith("need/")}
+    for i, x in AT.items():
+        P["atlas/" + i] = {"n": x["n"], "d": x["d"], "k": "Feeling · the atlas", "u": "atlas.html#" + i, "nd": [[n, LV.get(n, 1)] for n in x["nd"]]}
     import links
     EV = {"s": 3, "p": 2, "e": 1}
     for a, b, t, e, x, src in links.E:  # emotions and body routes lead on to needs through the map's own links
@@ -105,7 +111,7 @@ function find(toks,st){var out=[];for(var i=0;i<toks.length;i++){if(!hit(toks[i]
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function ev(lv){var t={1:"Thin evidence",2:"Some evidence",3:"Solid evidence"}[lv];return lv?'<span class="sr-ev l'+lv+'"><i><span></span></i>'+t+'</span>':""}
 function card(id,extra,why){var p=P[id];if(!p)return "";var c=p.c?' style="--ic:'+p.c+'"':"";
- return '<a class="sr-card" href="'+id+'.html"'+c+'><small>'+esc(p.k)+'</small><b>'+esc(p.n)+'</b><span class="d">'+esc(p.d)+'</span>'+(extra||"")+(why?'<span class="why">'+why+'</span>':"")+ev(p.lv)+'</a>'}
+ return '<a class="sr-card" href="'+(p.u||id+'.html')+'"'+c+'><small>'+esc(p.k)+'</small><b>'+esc(p.n)+'</b><span class="d">'+esc(p.d)+'</span>'+(extra||"")+(why?'<span class="why">'+why+'</span>':"")+ev(p.lv)+'</a>'}
 function understand(q){
  var toks=norm(q).split(" ").filter(Boolean),sc={},heard=[],seen={},crisis=false;
  XS.forEach(function(st){if(find(toks,st).length)crisis=true});
@@ -119,13 +125,13 @@ function rank(u){var sc=u.sc,need={},door={},why={};
  Object.keys(sc).forEach(function(k){if(k[0]==="_")return;var v=sc[k];
   if(/^need\//.test(k))add(need,k,v*1.2);
   if(/^door\//.test(k)){add(door,k,v*1.5);(P[k].nd||[]).forEach(function(n){add(need,n,v*.3)})}
-  if(/^feel\//.test(k))(P[k].nd||[]).forEach(function(n,i){add(need,n[0],v*Math.max(.35,.85-.12*i),P[k].n)});
+  if(/^(feel|atlas)\//.test(k))(P[k].nd||[]).forEach(function(n,i){add(need,n[0],v*Math.max(.35,.85-.12*i),P[k].n)});
   if(/^(emotion|mindbody)\//.test(k))(P[k].nd||[]).forEach(function(n){add(need,n[0],v*(.3+.1*n[1]),P[k].n)})});
  var nl=Object.keys(need).sort(function(a,b){return need[b]-need[a]||(P[b].lv||0)-(P[a].lv||0)}).filter(function(k){return need[k]>=.5}).slice(0,3);
  nl.forEach(function(n,i){Object.keys(P).forEach(function(d){if(!/^door\//.test(d))return;if((P[d].nd||[]).indexOf(n)>-1)add(door,d,need[n]*.5*(1-.15*i)+(P[d].lv||0)*.08)})});
  var dl=Object.keys(door).sort(function(a,b){return door[b]-door[a]}).slice(0,3);
  function top(re,n){return Object.keys(sc).filter(function(k){return re.test(k)}).sort(function(a,b){return sc[b]-sc[a]}).slice(0,n)}
- return {need:nl,door:dl,feel:top(/^(feel|emotion)\//,2),mb:top(/^mindbody\//,2),why:why,scn:need}}
+ return {need:nl,door:dl,feel:top(/^(feel|emotion|atlas)\//,2),mb:top(/^mindbody\//,2),why:why,scn:need}}
 function quoteOf(k,u){var w=u.sc["_w"+k];return w?'You wrote “'+esc(w[0])+'”':""}
 function render(q){
  var u=understand(q),r=rank(u),h="";

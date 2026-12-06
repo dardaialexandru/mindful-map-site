@@ -41,3 +41,9 @@ only after the illustrated pages are covered (add them to the translator and tes
 ## The drawn tree (Dec 2026)
 - illustrated/tree2d.py builds tree.html (drawn 2D tree + panel) and puts the compact tree in the Start hero (replaces the 3D iframe and the legend).
 - The old 3D tree lives on at tree-3d.html (linked from tree.html). Run tree2d.py after home_v4.py.
+
+## Feelings atlas and the richer tree (Dec 2026)
+- illustrated/atlas_data.py (58 feelings: content, other sides, needs, practices) -> atlas_build.py builds atlas.html.
+- illustrated/space_words.py writes the atlas into space.js as the check-in vocabulary (run after editing atlas_data).
+- tree2d.py now has the sky (bright/hard feelings from the atlas), fruit (practices), sap (body-mind routes), depth and the richer 'my tree'.
+- atlas_links.py puts the atlas band on feelings.html and emotions.html. search_v2 knows the atlas (atlas/<id> in intent.py).

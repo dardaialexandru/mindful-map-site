@@ -7,7 +7,7 @@ TOP = [("start", "Start", "index.html#start"), ("feel", "How you feel", "feeling
        ("body", "Body and mind", "mindbody.html"), ("do", "What you can do", "doors.html"), ("conn", "Connections", "connections.html")]
 PARTS = [("Start here", [("Welcome", "index.html"), ("How we know", "how-we-know.html"), ("A guided reflection", "guide.html")]),
          ("Your space", [("Your journal", "journal.html"), ("Ten-minute sessions", "sessions.html"), ("Your map", "your-map.html"), ("Search in your own words", "search.html")]),
-         ("How you feel", [("When it hurts", "feelings.html"), ("Emotions", "emotions.html"), ("Body map", "bodymap.html")]),
+         ("How you feel", [("When it hurts", "feelings.html"), ("The feelings atlas", "atlas.html"), ("Emotions", "emotions.html"), ("Body map", "bodymap.html")]),
          ("What you need", [("The tree", "tree.html"), ("Needs of the body", "needs-body.html"), ("Needs of the mind", "needs-mind.html")]),
          ("How body and mind talk", [("Mind and body", "mindbody.html")]),
          ("What you can do", [("Things to try", "doors.html")]),
@@ -19,7 +19,7 @@ def section(path):
     p = path.replace("\\", "/")
     if p in ("journal.html", "sessions.html", "your-map.html") or p.startswith("session/"): return "space"
     if p in ("index.html", "how-we-know.html", "guide.html"): return "start"
-    if p in ("feelings.html", "emotions.html", "bodymap.html") or p.startswith(("feel/", "emotion/")): return "feel"
+    if p in ("feelings.html", "emotions.html", "bodymap.html", "atlas.html") or p.startswith(("feel/", "emotion/")): return "feel"
     if p in ("tree.html", "tree-3d.html", "needs-body.html", "needs-mind.html") or p.startswith("need/"): return "need"
     if p == "mindbody.html" or p.startswith("mindbody/"): return "body"
     if p == "doors.html" or p.startswith("door/"): return "do"

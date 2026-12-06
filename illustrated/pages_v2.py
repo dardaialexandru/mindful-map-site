@@ -297,7 +297,7 @@ PARTS = [
      [("1", "Welcome", "index.html"), ("2", "How we know", "how-we-know.html"), ("3", "A guided reflection", "guide.html")],
      [("Your journal", "journal.html"), ("Ten-minute sessions", "sessions.html"), ("Your map", "your-map.html"), ("Search in your own words", "search.html")]),
     ("II", "How you feel", "Begin where you are: the feelings that bring people here, and where you may feel them in the body.", "#B5546B",
-     [("4", "When it hurts", "feelings.html"), ("5", "Emotions", "emotions.html"), ("6", "Where you feel it: the body map", "bodymap.html")], []),
+     [("4", "When it hurts", "feelings.html"), ("5", "Emotions", "emotions.html"), ("6", "Where you feel it: the body map", "bodymap.html")], [("The feelings atlas: 58 feelings", "atlas.html")]),
     ("III", "What you need", "The needs of the body and of the mind that may sit behind a feeling.", "#5B63A6",
      [("7", "Needs of the body", "needs-body.html"), ("8", "Needs of the mind", "needs-mind.html")], [("The tree of existence", "tree.html")]),
     ("IV", "How body and mind talk", "The routes between the two: breathing, stress, inflammation, hormones, the heart and the gut.", "#A07A3A",

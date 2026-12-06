@@ -214,3 +214,25 @@ L = {
 NEG = ["not", "never", "no", "dont", "didnt", "isnt", "arent", "wasnt", "cant", "nu", "n", "nici", "niciodata", "nunca", "ni", "tampoco"]
 # A denied pleasant emotion points to its hard side ("not happy" reads as sad).
 FLIP = {"emotion/joy": "feel/sad", "emotion/calm": "feel/tense"}
+
+# ---------------- the feelings atlas (atlas.html#id)
+L.update({
+    "atlas/shame": ["shame", "ashamed", "embarrass", "humiliat", "rusine", "rusinat", "umilit", "jenat", "verguenza", "avergonzad", "humillad"],
+    "atlas/guilt": ["guilt", "guilty", "my fault", "vinovat", "vina mea", "culpa", "culpable"],
+    "atlas/envy": ["envy", "envious", "jealous", "invidi", "gelos", "envidia", "celos"],
+    "atlas/pride": ["proud", "pride", "mandru", "mandra", "mandrie", "orgullo", "orgullos"],
+    "atlas/curiosity": ["curious", "curiosity", "curios", "curioasa", "curiozitat", "curiosidad"],
+    "atlas/hope": ["hope", "hopeful", "sperant", "sper$", "esperanza", "ilusion"],
+    "atlas/love": ["love$", "in love", "loving", "iubesc", "iubire", "dragoste", "indragostit", "amor$", "enamorad"],
+    "atlas/relief": ["relieved", "relief", "usurat", "usurare", "alivio", "aliviad"],
+    "atlas/disgust": ["disgust", "gross", "revolt", "dezgust", "scarb", "asco$", "repugn"],
+    "atlas/resentment": ["resent", "bitter", "grudge", "ranchiun", "pica pe", "rencor", "resentid"],
+    "atlas/helplessness": ["helpless", "powerless", "neputincios", "neajutorat", "impotente", "indefens"],
+    "atlas/confidence": ["confident", "self confidence", "increzator", "incredere in mine", "sigur pe mine", "confianza en mi", "seguro de mi"],
+    "atlas/amusement": ["funny", "laugh", "amused", "amuzat", "amuzant", "divertid", "risa$", "me rio"],
+    "atlas/inspiration": ["inspired", "inspiring", "inspirat", "inspirad"],
+    "atlas/contentment": ["satisfied", "fulfilled", "satisfacut", "implinit", "satisfech", "pleno$"],
+    "atlas/boredom": ["bored", "boring", "plictis", "aburr"],
+    "atlas/numb": ["numb", "feel nothing", "amortit", "nu simt nimic", "entumecid", "no siento nada"],
+    "atlas/gratitude": ["grateful", "thankful", "recunoscator", "agradecid"],
+})
