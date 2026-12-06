@@ -20,7 +20,7 @@ def section(path):
     if p in ("journal.html", "sessions.html", "your-map.html") or p.startswith("session/"): return "space"
     if p in ("index.html", "how-we-know.html", "guide.html"): return "start"
     if p in ("feelings.html", "emotions.html", "bodymap.html") or p.startswith(("feel/", "emotion/")): return "feel"
-    if p in ("tree.html", "needs-body.html", "needs-mind.html") or p.startswith("need/"): return "need"
+    if p in ("tree.html", "tree-3d.html", "needs-body.html", "needs-mind.html") or p.startswith("need/"): return "need"
     if p == "mindbody.html" or p.startswith("mindbody/"): return "body"
     if p == "doors.html" or p.startswith("door/"): return "do"
     if p == "connections.html": return "conn"

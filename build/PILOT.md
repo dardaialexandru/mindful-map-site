@@ -37,3 +37,7 @@ only after the illustrated pages are covered (add them to the translator and tes
 - illustrated/space_build.py builds journal.html, sessions.html and session/{flat,tense,lonely}.html (content and sources inside).
 - illustrated/home_v4.py adds the check-in, the sessions band and 'Your space' to index.html (run after home_v3).
 - illustrated/session_links.py links feeling pages to their session. search_v2 suggests sessions too.
+
+## The drawn tree (Dec 2026)
+- illustrated/tree2d.py builds tree.html (drawn 2D tree + panel) and puts the compact tree in the Start hero (replaces the 3D iframe and the legend).
+- The old 3D tree lives on at tree-3d.html (linked from tree.html). Run tree2d.py after home_v4.py.
