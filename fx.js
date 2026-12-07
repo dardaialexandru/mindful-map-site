@@ -57,3 +57,14 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  });
 }
 })();
+
+/* reveal: every .rv block appears when it comes into view (some pages had no script of their own) */
+(function(){var els=[].slice.call(document.querySelectorAll('.rv:not(.in)'));if(!els.length)return;
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(e){io.observe(e)});
+/* never leave content hidden: anything still hidden after printing or a jump is shown */
+addEventListener('beforeprint',function(){els.forEach(function(e){e.classList.add('in')})});})();
+/* safety net: anything already on screen or above it is shown, even if an observer missed it */
+(function(){var t=0;function sweep(){t=0;document.querySelectorAll('.rv:not(.in),.fx-pre').forEach(function(e){if(e.getBoundingClientRect().top<innerHeight){e.classList.add('in','fx-in');e.classList.remove('fx-pre')}})}
+addEventListener('scroll',function(){if(!t)t=setTimeout(sweep,250)},{passive:true});addEventListener('load',function(){setTimeout(sweep,1200)})})();
