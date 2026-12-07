@@ -40,11 +40,13 @@
   }
 
   /* ---------- store ---------- */
+  /* every change to the journal tells the page, so all its parts stay in step */
+  function tell() { try { document.dispatchEvent(new CustomEvent("tmm-change")) } catch (e) { } }
   var S = {
     all: function () { return load(KEY, []) },
-    add: function (en) { var l = S.all(); en.id = en.id || uid(); en.t = en.t || Date.now(); l.push(en); return save(KEY, l.slice(-3000)) ? en : null },
-    update: function (id, patch) { var l = S.all(); l.forEach(function (x) { if (x.id === id) for (var k in patch) x[k] = patch[k] }); return save(KEY, l) },
-    remove: function (id) { return save(KEY, S.all().filter(function (x) { return x.id !== id })) },
+    add: function (en) { var l = S.all(); en.id = en.id || uid(); en.t = en.t || Date.now(); l.push(en); var ok = save(KEY, l.slice(-3000)); tell(); return ok ? en : null },
+    update: function (id, patch) { var l = S.all(); l.forEach(function (x) { if (x.id === id) for (var k in patch) { if (patch[k] === null) delete x[k]; else x[k] = patch[k] } }); var ok = save(KEY, l); tell(); return ok },
+    remove: function (id) { var ok = save(KEY, S.all().filter(function (x) { return x.id !== id })); tell(); return ok },
     plans: function () { return load(PLAN, []) },
     addPlan: function (p) { var l = S.plans(); p.id = uid(); p.t = Date.now(); l.push(p); save(PLAN, l.slice(-200)); return p },
     setPlan: function (id, patch) { var l = S.plans(); l.forEach(function (x) { if (x.id === id) for (var k in patch) x[k] = patch[k] }); save(PLAN, l) },
@@ -71,7 +73,7 @@
       var n = 0;
       Object.keys(o.data).forEach(function (k) {
         if (k.indexOf("tmm-") !== 0 || typeof o.data[k] !== "string") return;
-        if (k === KEY || k === PLAN || k.indexOf("tmm-log-") === 0 || k === "tmm-breath-log" || k === "tmm-map") {   /* merge lists, keep both */
+        if (k === KEY || k === PLAN || k.indexOf("tmm-log-") === 0 || k === "tmm-breath-log" || k === "tmm-map" || k === "tmm-exp" || k === "tmm-review") {   /* merge lists, keep both */
           var cur = load(k, []), inc = JSON.parse(o.data[k]); if (!Array.isArray(inc)) return;
           var seen = {}; cur.forEach(function (x) { seen[(x.id || "") + "|" + (x.t || x.d)] = 1 });
           inc.forEach(function (x) { var s = (x.id || "") + "|" + (x.t || x.d); if (!seen[s]) { cur.push(x); n++ } });
@@ -110,7 +112,7 @@
       '<div class="ci-sr"><label>How pleasant <input type="range" class="ci-rv" min="-10" max="10" value="0"></label><label>How much energy <input type="range" class="ci-re" min="-10" max="10" value="0"></label></div></div>' +
       '<div class="ci-step ci-s2" hidden><p class="ci-q2">Which word fits best? <small>A precise word helps more than a general one.</small></p><div class="ci-words" role="group" aria-label="Words"></div>' +
       '<div class="ci-own"><input type="text" class="ci-ownw" maxlength="40" placeholder="Or your own word" aria-label="Your own word"></div></div>' +
-      '<div class="ci-step ci-sx" hidden><p class="ci-q2">Where are you, and what are you doing? <small>Optional, one tap each. It builds <a href="' + root + 'harmony.html">your harmony space</a>.</small></p>' +
+      '<div class="ci-step ci-sx" hidden><p class="ci-q2">Where are you, and what are you doing? <small>Optional, one tap each. It builds <a href="' + root + 'journal.html#space">your space in the journal</a>.</small></p>' +
         CTX.map(function (r) { return '<div class="ci-cx" data-k="' + r[0] + '" role="group" aria-label="' + esc(r[1]) + '"><span>' + esc(r[1]) + '</span>' + r[2].map(function (o) { return '<button type="button" data-v="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + '</button>' }).join("") + '</div>' }).join("") + '</div>' +
       (full ? '<div class="ci-step ci-s3" hidden><p class="ci-q2">What is part of it? <small>Optional. Pick any.</small></p><div class="ci-tags" role="group" aria-label="What is part of it">' +
         TAGS.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="false">' + esc(t[1]) + '</button>' }).join("") + '</div>' +

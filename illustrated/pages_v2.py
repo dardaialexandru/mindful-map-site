@@ -292,22 +292,21 @@ def build_help():
 
 
 # ------------------------------------------------------------------ contents
-PARTS = [
-    ("I", "Start here", "How the map works and why you can trust it.", "#8A6420",
-     [("1", "Welcome", "index.html"), ("2", "How we know", "how-we-know.html"), ("3", "A guided reflection", "guide.html")],
-     [("Your journal", "journal.html"), ("Your harmony space", "harmony.html"), ("Ten-minute sessions", "sessions.html"), ("Your map", "your-map.html"), ("Search in your own words", "search.html")]),
-    ("II", "How you feel", "Begin where you are: the feelings that bring people here, and where you may feel them in the body.", "#B5546B",
-     [("4", "When it hurts", "feelings.html"), ("5", "Emotions", "emotions.html"), ("6", "Where you feel it: the body map", "bodymap.html")], [("The feelings atlas: 58 feelings", "atlas.html")]),
-    ("III", "What you need", "The needs of the body and of the mind that may sit behind a feeling.", "#5B63A6",
-     [("7", "Needs of the body", "needs-body.html"), ("8", "Needs of the mind", "needs-mind.html")], [("The tree of existence", "tree.html")]),
-    ("IV", "How body and mind talk", "The routes between the two: breathing, stress, inflammation, hormones, the heart and the gut.", "#A07A3A",
-     [("9", "Mind and body", "mindbody.html")], []),
-    ("V", "What you can do", "Twelve practices to try, each with how sure research is and a small tool.", "#3F8A7E",
-     [("10", "Things to try", "doors.html")], []),
-    ("VI", "Life around you", "What shapes you before and beyond your own choices.", "#723F46",
-     [("11", "Life around you", "life.html"), ("12", "Background and life stages", "background.html")], [("Soul (not open yet)", "soul.html")]),
-    ("VII", "The whole picture", "How it all connects, and where to turn.", "#6A5BA0",
-     [("13", "How it all connects", "connections.html"), ("14", "Get help now", "help.html")], []),
+PARTS = [   # (roman, name, line, colour, chapters (number, title, href, old chapter numbers for sub-chapters), tools)
+    ("I", "Start", "Where to begin, and why you can trust the map.", "#8A6420",
+     [("1", "Welcome", "index.html", []), ("2", "How we know", "how-we-know.html", [])], [("Search in your own words", "search.html"), ("Get help now", "help.html")]),
+    ("II", "The map · 1 · Feelings", "How you feel is where the map starts: twelve feelings with a full guide, 58 in the atlas, and where you feel them.", "#B5546B",
+     [("3", "Feelings", "feelings.html", ["4", "5"]), ("4", "The feelings atlas", "atlas.html", []), ("5", "The body map", "bodymap.html", ["6"])], []),
+    ("III", "The map · 2 · Needs", "What may sit behind a feeling: seven needs of the body, seven of the mind.", "#5B63A6",
+     [("6", "Needs", "needs.html", ["7", "8"])], [("The tree: everything in one picture", "tree.html")]),
+    ("IV", "The map · 3 · Body and mind", "The routes between the two: breathing, stress, inflammation, hormones, the heart and the gut.", "#A07A3A",
+     [("7", "How body and mind talk", "mindbody.html", ["9"])], []),
+    ("V", "The map · 4 · What helps", "Twelve practices, each with how sure research is and a small tool.", "#3F8A7E",
+     [("8", "What helps", "doors.html", ["10"])], []),
+    ("VI", "The map · Roots", "What shapes you before and beyond your own choices.", "#723F46",
+     [("9", "What you were given", "background.html", ["12"]), ("10", "Life around you", "life.html", ["life"]), ("11", "Soul", "soul.html", [])], [("How it all connects, as a list", "connections.html")]),
+    ("VII", "Your journal", "The map, applied to you: note, see, understand, try, review.", "#6A5BA0",
+     [("12", "Your journal", "journal.html", []), ("13", "Ten-minute sessions", "sessions.html", []), ("14", "Score your needs", "your-map.html", [])], [("A guided reflection", "guide.html")]),
 ]
 
 
@@ -353,19 +352,17 @@ def build_contents():
     parts = ""
     for roman, name, line, col, chapters, tools in PARTS:
         chs = ""
-        for n, t, h in chapters:
-            if n == "11":
-                items = LIFE_SUB
-            else:
-                items = [(num, nm, hr) for ch, num, nm, hr in subs if ch == n]
-            ul = ("<ul>" + "".join(f'<li><a href="{hr}"><i>{num}</i>{E(nm)}</a></li>' for num, nm, hr in items) + "</ul>") if items else ""
+        for n, t, h, olds in chapters:
+            items = [(num, nm, hr) for num, nm, hr in LIFE_SUB] if "life" in olds else [(num, nm, hr) for ch, num, nm, hr in subs if ch in olds]
+            items = [(nm, hr.replace("emotions.html", "feelings.html#emotions").replace("needs-body.html", "needs.html#body").replace("needs-mind.html", "needs.html#mind")) for num, nm, hr in items]
+            ul = ("<ul>" + "".join(f'<li><a href="{hr}">{E(nm)}</a></li>' for nm, hr in items) + "</ul>") if items else ""
             chs += f'<div class="toc-c"><a href="{h}"><span>{n}</span><b>{E(t)}</b></a>{ul}</div>'
         tl = ('<div class="toc-t">' + "".join(f'<a href="{h}">{E(t)}</a>' for t, h in tools) + "</div>") if tools else ""
         parts += f'<section class="toc-p rv" style="--ic:{col}"><div class="toc-n">{roman}<small>Part</small></div><div><h2>{name}</h2><p>{line}</p><div class="toc-ch">{chs}</div>{tl}</div></section>'
-    h = hero("THE WHOLE MAP", "Contents", "The map is laid out like a book: start with how you feel, find the needs that may sit behind it, see how body and mind talk, choose something to try, and place it all in the life around you.",
-             art_contents(), ("7 parts", "14 chapters", "Every page has Before and Next"))
-    b = css + sec("", "Seven parts, in reading order", 'Read in order, or open any chapter on its own. <a href="search.html">Search</a> finds any page.', f'<div class="toc">{parts}</div>')
-    shell("contents.html", "Contents | The Mindful Map", "The map laid out like a book: seven parts and fourteen chapters, from how you feel to what you can do, in reading order.",
+    h = hero("EVERYTHING ON THE SITE", "Contents", "The site has two halves. The map: how you feel, the needs that may sit behind it, how body and mind talk, what helps, and the roots. Your journal: the map applied to you.",
+             art_contents(), ("The map: four steps and the roots", "Your journal: five steps", "Every page says how sure research is"))
+    b = css + sec("", "In reading order", 'Read in order, or open any part on its own. <a href="tree.html">The tree</a> shows the whole map in one picture; <a href="search.html">search</a> finds any page.', f'<div class="toc">{parts}</div>')
+    shell("contents.html", "Contents | The Mindful Map", "Everything on The Mindful Map in reading order: the map (feelings, needs, body and mind, what helps, roots) and your journal.",
           ("#5E7F5A", "#ECEFE7", "#46543E"), h, b)
 
 
@@ -463,7 +460,7 @@ LIFE = [  # group id, title, bright, hard, line, [(old topic, id, icon, title, o
         ("Work", "work", "work", "Work", None, [("Stability", "need/stability.html"), ("Control", "need/control.html"), ("Recognition", "need/recognition.html"), ("Stress", "mindbody/stress.html")]),
     ]),
     ("habits", "Daily habits", "Small routines that last.", "Habits that crowd out sleep and mood.", "What you do on an ordinary day.", [
-        ("Habits", "habits", "loop", "Habits", None, [("Things to try", "doors.html")]),
+        ("Habits", "habits", "loop", "Habits", None, [("What helps", "doors.html")]),
         ("Screens and social media", "screens-and-social-media", "phone", "Screens and social media", None, []),
         ("ALCOHOL", "alcohol", "glass", "Alcohol", None, [("Sleep", "need/sleep.html"), ("Sad", "feel/sad.html")]),
     ]),
@@ -529,7 +526,7 @@ def build_background():
              '<div class="pv-meta"><span class="k">Read next:</span>' + links_html([("Hormones and signals", "mindbody/hormones.html"), ("The body map", "bodymap.html")]) + '</div></article>', "blk tint")
     b += sec(3, "What you can still shape", "The rest comes from life experiences and surroundings.",
              '<div class="pv-tiles"><a class="pv-tile rv" href="your-map.html"><small>An interactive space</small><b>Draw your map</b><span>See which of your fourteen needs are met and where there is most room.</span></a>'
-             '<a class="pv-tile rv" href="doors.html"><small>What you can do</small><b>Things to try</b><span>Twelve practices, each with how sure research is and a small tool.</span></a>'
+             '<a class="pv-tile rv" href="doors.html"><small>The map · 4</small><b>What helps</b><span>Twelve practices, each with how sure research is and a small tool.</span></a>'
              '<a class="pv-tile rv" href="life.html"><small>Chapter 11</small><b>Life around you</b><span>People, work, habits and health: what feeds a need and what drains it.</span></a></div>')
     lis, note = sources_of("background.html")
     b += src_block(lis, note)

@@ -351,7 +351,7 @@ function cal(){var box=$("jr-cal"),l=checkins(),by={};l.forEach(function(x){var 
  box.innerHTML=h;$("jr-calc").textContent=l.length?(l.length+" check-in"+(l.length>1?"s":"")+" so far"):"Your days will fill in here."}
 function mix(){var l=checkins().filter(function(x){return x.t>Date.now()-14*DAY}),n={hp:0,lp:0,hu:0,lu:0};l.forEach(function(x){n[T.quad(x.v,x.e)]++});var tot=l.length||1;
  $("jr-mix").innerHTML=l.length?["hp","lp","hu","lu"].map(function(q){return'<div><span>'+T.QN[q]+'</span><i style="width:'+(n[q]/tot*100)+'%;background:'+T.QC[q]+'"></i><b>'+n[q]+'</b></div>'}).join(""):'<p class="jr-empty">After a few check-ins you will see how your last two weeks were spread.</p>'}
-function ins(){var l=checkins(),box=$("jr-ins");if(l.length<10){box.innerHTML='<p class="jr-empty">After ten check-ins, this shows what tends to come with your more pleasant and less pleasant moments. You have '+l.length+'.</p>';return}
+function ins(){var l=checkins(),box=$("jr-ins");if(!box)return;if(l.length<10){box.innerHTML='<p class="jr-empty">After ten check-ins, this shows what tends to come with your more pleasant and less pleasant moments. You have '+l.length+'.</p>';return}
  var mean=function(a){return a.reduce(function(s,x){return s+x.v},0)/a.length},out=[];
  T.tags.forEach(function(t){var w=l.filter(function(x){return(x.tags||[]).indexOf(t[0])>-1}),wo=l.filter(function(x){return(x.tags||[]).indexOf(t[0])<0});if(w.length<3||wo.length<3)return;var d=mean(w)-mean(wo);if(Math.abs(d)>=.2)out.push([t,d,w.length])});
  out.sort(function(a,b){return Math.abs(b[1])-Math.abs(a[1])});
@@ -361,20 +361,21 @@ function wordsUsed(){var l=S.all().filter(function(x){return x.w&&x.t>Date.now()
  $("jr-wc").innerHTML=k.length?k.slice(0,16).map(function(w){var o=T.word[w],col=o?T.colourOf(o.v,o.e):"#8A7A5A";return'<span style="background:'+col+'">'+esc(w)+(c[w]>1?" · "+c[w]:"")+'</span>'}).join(""):'<p class="jr-empty">The words you choose will gather here.</p>'}
 function plans(){var l=S.plans().slice(-8).reverse(),box=$("jr-plans");if(!l.length){box.innerHTML='<li style="grid-template-columns:1fr"><span class="jr-empty">Plans you make in a <a href="sessions.html">session</a> appear here, to tick off.</span></li>';return}
  box.innerHTML=l.map(function(p){return'<li class="'+(p.done?"done":"")+'"><input type="checkbox" data-id="'+p.id+'" '+(p.done?"checked":"")+' aria-label="Done"><span>'+esc(p.text)+'<small>'+esc((T.sessions[p.src]||[""])[0])+(p.when?" · "+esc(p.when):"")+'</small></span></li>'}).join("");
- box.querySelectorAll("input").forEach(function(i){i.addEventListener("change",function(){S.setPlan(i.dataset.id,{done:i.checked});plans()})})}
+ box.querySelectorAll("input").forEach(function(i){i.addEventListener("change",function(){S.setPlan(i.dataset.id,{done:i.checked,dt:i.checked?Date.now():null});plans()})})}
 function tl(){var j=S.all().map(function(x){x.kind="journal";return x}),o=S.others(),full=j.concat(o).sort(function(a,b){return b.t-a.t}),all=full.slice(0,tl.n||20),box=$("jr-tl");
  if(!all.length){box.innerHTML='<li class="jr-empty">Nothing yet. Your first check-in is at the top of this page.</li>';return}
  var h="",last="";all.forEach(function(x){var day=fmtD(x.t);if(day!==last){h+='<li class="jr-day">'+day+'</li>';last=day}
   if(x.kind==="journal"){var c=x.v!=null?T.colourOf(x.v,x.e):"var(--a)",title=x.v!=null?(x.w?x.w.charAt(0).toUpperCase()+x.w.slice(1):T.QN[T.quad(x.v,x.e)]):(x.title||"Session");
-   h+='<li class="jr-e"><i style="background:'+c+'"></i><div><b>'+esc(title)+'</b><small>'+fmtT(x.t)+(x.src&&x.src.indexOf("session:")===0?" · session":"")+(x.b!=null&&x.a!=null?" · "+x.b+" → "+x.a:"")+'</small>'+(x.note?'<p>'+esc(x.note)+'</p>':"")+((x.tags||[]).length||x.c?'<div class="tg">'+(x.c&&T.cx?["l","p","w","d","ch"].filter(function(k){return x.c[k]&&T.cx[k]}).map(function(k){return'<span class="cx">'+esc(T.cx[k].o[x.c[k]]||x.c[k])+'</span>'}).join(""):"")+(x.tags||[]).map(function(t){return'<span>'+esc((T.tag[t]||{n:t}).n)+'</span>'}).join("")+'</div>':"")+'</div><button type="button" data-del="'+x.id+'">Delete</button></li>'}
+   h+='<li class="jr-e"><i style="background:'+c+'"></i><div><b>'+esc(title)+'</b><small>'+fmtT(x.t)+(x.src&&x.src.indexOf("session:")===0?" · session":"")+(x.b!=null&&x.a!=null?" · "+x.b+" → "+x.a:"")+'</small>'+(x.note?'<p>'+esc(x.note)+'</p>':"")+((x.tags||[]).length||x.c?'<div class="tg">'+(x.c&&T.cx?["l","p","w","d","ch"].filter(function(k){return x.c[k]&&T.cx[k]}).map(function(k){return'<span class="cx">'+esc(T.cx[k].o[x.c[k]]||x.c[k])+'</span>'}).join(""):"")+(x.tags||[]).map(function(t){return'<span>'+esc((T.tag[t]||{n:t}).n)+'</span>'}).join("")+'</div>':"")+'</div><span class="jr-act"><button type="button" data-edit="'+x.id+'">Edit</button><button type="button" data-del="'+x.id+'">Delete</button></span></li>'}
   else if(x.kind==="practice"){h+='<li class="jr-e ext"><i style="background:#C7BFA8"></i><div><b>'+esc(NAME[x.slug]||x.slug)+'</b><small>'+fmtT(x.t)+' · practice'+(x.a!=null?" · felt "+x.a+"/10 after":"")+'</small></div><a href="door/'+esc(x.slug)+'.html" class="sp-small">Open</a></li>'}
   else{h+='<li class="jr-e ext"><i style="background:#C79A3B"></i><div><b>Your map</b><small>'+fmtT(x.t)+' · a snapshot of your fourteen needs</small></div><a href="your-map.html" class="sp-small">Open</a></li>'}});
  if(full.length>all.length)h+='<li style="list-style:none"><button type="button" class="sp-btn ghost" id="jr-more">Show older entries ('+(full.length-all.length)+')</button></li>';
  box.innerHTML=h;var mo=$("jr-more");if(mo)mo.addEventListener("click",function(){tl.n=(tl.n||20)+30;tl()});box.querySelectorAll("[data-del]").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap again to delete";return}S.remove(b.dataset.del);draw()})})}
+document.addEventListener("tmm-change",function(){clearTimeout(draw.t);draw.t=setTimeout(draw,30)});
 $("jr-exp").addEventListener("click",function(){T.download("mindful-map-journal-"+new Date().toISOString().slice(0,10)+".json",S.exportAll())});
 $("jr-imp").addEventListener("change",function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var n=S.importAll(r.result);$("jr-km").textContent="Imported "+n+" entr"+(n===1?"y":"ies")+".";draw()}catch(e){$("jr-km").textContent="That file is not a Mindful Map backup."}};r.readAsText(f);ev.target.value=""});
 $("jr-rem").addEventListener("click",function(){var t=$("jr-time").value||"20:00";T.ics("Check in with yourself","Thirty seconds: how are you right now?",t,location.origin+"/journal.html",true);$("jr-km").textContent="Open the downloaded file to add a daily reminder at "+t+" to your calendar."});
-$("jr-wipe").addEventListener("click",function(){var b=$("jr-wipe");if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap again: this deletes your journal and plans";return}try{localStorage.removeItem("tmm-journal");localStorage.removeItem("tmm-plans")}catch(e){}b.dataset.sure="";b.textContent="Delete my journal";draw();$("jr-km").textContent="Your journal and plans were deleted from this device."});
+$("jr-wipe").addEventListener("click",function(){var b=$("jr-wipe");if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap again: this deletes your journal, plans, experiments and reviews";return}try{["tmm-journal","tmm-plans","tmm-exp","tmm-exp-log","tmm-review"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}try{document.dispatchEvent(new CustomEvent("tmm-change"))}catch(e){}b.dataset.sure="";b.textContent="Delete my journal";draw();$("jr-km").textContent="Your journal, plans, experiments and reviews were deleted from this device."});
 draw();
 })();</script>'''
 
@@ -413,7 +414,7 @@ def build_journal():
 
 
 if __name__ == "__main__":
-    build_journal()
+    import journal_build; journal_build.build()   # the journal is built by journal_build.py now
     build_hub()
     for s in SESSIONS:
         build_session(s)

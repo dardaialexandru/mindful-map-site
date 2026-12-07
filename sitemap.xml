@@ -23,8 +23,7 @@
   <url><loc>https://themindfulmap.org/door/music.html</loc></url>
   <url><loc>https://themindfulmap.org/door/breathing.html</loc></url>
   <url><loc>https://themindfulmap.org/mindbody.html</loc></url>
-  <url><loc>https://themindfulmap.org/emotions.html</loc></url>
-  <url><loc>https://themindfulmap.org/mindbody/breathing.html</loc></url>
+    <url><loc>https://themindfulmap.org/mindbody/breathing.html</loc></url>
   <url><loc>https://themindfulmap.org/mindbody/relaxation.html</loc></url>
   <url><loc>https://themindfulmap.org/mindbody/stress.html</loc></url>
   <url><loc>https://themindfulmap.org/mindbody/inflammation.html</loc></url>
@@ -61,13 +60,11 @@
   <url><loc>https://themindfulmap.org/contents.html</loc></url>
   <url><loc>https://themindfulmap.org/guide.html</loc></url>
   <url><loc>https://themindfulmap.org/feelings.html</loc></url>
-  <url><loc>https://themindfulmap.org/needs-body.html</loc></url>
-  <url><loc>https://themindfulmap.org/needs-mind.html</loc></url>
-<url><loc>https://themindfulmap.org/bodymap.html</loc></url>
+  <url><loc>https://themindfulmap.org/needs.html</loc></url>
+  <url><loc>https://themindfulmap.org/bodymap.html</loc></url>
 <url><loc>https://themindfulmap.org/tree.html</loc></url>
 <url><loc>https://themindfulmap.org/search.html</loc></url>
 <url><loc>https://themindfulmap.org/journal.html</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://themindfulmap.org/harmony.html</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://themindfulmap.org/sessions.html</loc><lastmod>2026-12-06</lastmod></url>
 <url><loc>https://themindfulmap.org/session/flat.html</loc><lastmod>2026-12-06</lastmod></url>
 <url><loc>https://themindfulmap.org/session/tense.html</loc><lastmod>2026-12-06</lastmod></url>

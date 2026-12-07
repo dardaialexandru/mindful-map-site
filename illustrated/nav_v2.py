@@ -3,27 +3,25 @@ with every part, a search button and Get help. Replaces <nav class="main"> in ev
 Styles in /fx.css (section 'nav v2'), behaviour in /nav.js. Usage (repo root): python3 illustrated/nav_v2.py"""
 import glob, re, os
 
-TOP = [("start", "Start", "index.html#start"), ("feel", "How you feel", "feelings.html"), ("need", "What you need", "index.html#needs"),
-       ("body", "Body and mind", "mindbody.html"), ("do", "What you can do", "doors.html"), ("conn", "Connections", "connections.html")]
-PARTS = [("Start here", [("Welcome", "index.html"), ("How we know", "how-we-know.html"), ("A guided reflection", "guide.html")]),
-         ("Your space", [("Your journal", "journal.html"), ("Your harmony space", "harmony.html"), ("Ten-minute sessions", "sessions.html"), ("Your map", "your-map.html"), ("Search in your own words", "search.html")]),
-         ("How you feel", [("When it hurts", "feelings.html"), ("The feelings atlas", "atlas.html"), ("Emotions", "emotions.html"), ("Body map", "bodymap.html")]),
-         ("What you need", [("The tree", "tree.html"), ("Needs of the body", "needs-body.html"), ("Needs of the mind", "needs-mind.html")]),
-         ("How body and mind talk", [("Mind and body", "mindbody.html")]),
-         ("What you can do", [("Things to try", "doors.html")]),
-         ("Life around you", [("Life around you", "life.html"), ("Background and life stages", "background.html")]),
-         ("The whole picture", [("How it all connects", "connections.html"), ("Get help now", "help.html")])]
+TOP = [("start", "Start", "index.html"), ("map", "The map", "tree.html"), ("space", "Your journal", "journal.html"), ("know", "How we know", "how-we-know.html")]
+# one logic for the whole site: the map (feelings -> needs -> body and mind -> what helps, and the roots) and your journal (note, see, understand, try, review)
+PARTS = [("The map", [("The tree: everything in one picture", "tree.html"), ("How it all connects, as a list", "connections.html")]),
+         ("1 · Feelings", [("Feelings", "feelings.html"), ("The feelings atlas: 58 feelings", "atlas.html"), ("The body map: where you feel it", "bodymap.html")]),
+         ("2 · Needs", [("Needs: body and mind", "needs.html"), ("Needs of the body", "needs.html#body"), ("Needs of the mind", "needs.html#mind")]),
+         ("3 · Body and mind", [("How body and mind talk", "mindbody.html")]),
+         ("4 · What helps", [("What helps: twelve practices", "doors.html")]),
+         ("Roots", [("What you were given", "background.html"), ("Life around you", "life.html"), ("Soul", "soul.html")]),
+         ("Your journal", [("Today", "journal.html#today"), ("Your space", "journal.html#space"), ("Patterns", "journal.html#patterns"), ("Experiments", "journal.html#try"), ("Your week", "journal.html#week"), ("Score your needs", "your-map.html"), ("Ten-minute sessions", "sessions.html"), ("A guided reflection", "guide.html")]),
+         ("About", [("How we know", "how-we-know.html"), ("Search in your own words", "search.html"), ("Privacy", "privacy.html"), ("Get help now", "help.html")])]
 
 
 def section(path):
     p = path.replace("\\", "/")
-    if p in ("journal.html", "harmony.html", "sessions.html", "your-map.html") or p.startswith("session/"): return "space"
-    if p in ("index.html", "how-we-know.html", "guide.html"): return "start"
-    if p in ("feelings.html", "emotions.html", "bodymap.html", "atlas.html") or p.startswith(("feel/", "emotion/")): return "feel"
-    if p in ("tree.html", "tree-3d.html", "needs-body.html", "needs-mind.html") or p.startswith("need/"): return "need"
-    if p == "mindbody.html" or p.startswith("mindbody/"): return "body"
-    if p == "doors.html" or p.startswith("door/"): return "do"
-    if p == "connections.html": return "conn"
+    if p in ("journal.html", "sessions.html", "your-map.html", "guide.html") or p.startswith("session/"): return "space"
+    if p == "index.html": return "start"
+    if p == "how-we-know.html": return "know"
+    if p in ("tree.html", "tree-3d.html", "connections.html", "feelings.html", "atlas.html", "bodymap.html", "needs.html", "mindbody.html", "doors.html", "life.html", "background.html", "soul.html") \
+            or p.startswith(("feel/", "emotion/", "need/", "mindbody/", "door/")): return "map"
     return ""
 
 
@@ -41,9 +39,8 @@ def nav(path):
              "".join(f'<a class="mt" href="{r}{h}"' + (' aria-current="page"' if k == cur else "") + f'>{t}</a>' for k, t, h in TOP) +
              f'</div><div class="mgrid">{cols}</div><div class="mfoot"><a href="{r}contents.html">The full contents, chapter by chapter →</a><a href="{r}search.html">{SEARCH}Search the map</a></div></div></div>')
     return (f'<nav class="nav2" aria-label="Main"><div class="nvl">{items}</div>'
-            f'<a class="njr" href="{r}journal.html"' + (' aria-current="page"' if cur == "space" else "") + f'>{BOOK}<span>Journal</span></a>'
             f'<a class="nsr" href="{r}search.html" aria-label="Search">{SEARCH}</a>'
-            f'<button type="button" class="nmenu" aria-expanded="false" aria-controls="mpanel" aria-label="Contents: all parts of the map">{BARS}<span>Contents</span></button>'
+            f'<button type="button" class="nmenu" aria-expanded="false" aria-controls="mpanel" aria-label="Menu: all parts of the site">{BARS}<span>Menu</span></button>'
             f'<a class="sos" href="{r}help.html">Get help</a>{panel}</nav>')
 
 

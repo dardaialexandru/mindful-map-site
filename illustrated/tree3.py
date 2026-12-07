@@ -37,7 +37,7 @@ SHORT = {"emotion/joy": "Joy", "door/cbt": "Talking therapy (CBT)", "door/breath
          "root/background": "What you were given", "root/life": "Life around you", "root/soul": "Soul"}
 PHONE = {"need/rhythm-light": "Rhythm & light", "need/safe-place": "Safe place", "door/cbt": "Therapy (CBT)"}
 KIND_TXT = {"hard": "A hard feeling", "bright": "A good feeling", "mind": "A need of the mind", "body": "A need of the body",
-            "door": "Something you can do", "route": "A link between body and mind", "root": "What shaped you"}
+            "door": "Something that helps", "route": "A link between body and mind", "root": "What shaped you"}
 COL = {"hard": "#7F8DAE", "bright": "#E0A82E", "door": "#D9653B", "route": "#B07A2A", "root": "#8A6A45"}
 
 
@@ -238,7 +238,7 @@ def wide(d):
         f'<path d="M600,600 C600,{(600+L.P[i]["y"])/2:.0f} {L.cx(i):.0f},{L.P[i]["y"]+60:.0f} {L.cx(i):.0f},{L.P[i]["y"]}"/>' for i in MIND) + "</g>")
     g.append(cap(600, 214, "NEEDS OF THE MIND · THE CROWN", cls="t3-cap c"))
     g.append('<g stroke="#6E4E30" stroke-width="2.2" fill="none" stroke-linecap="round">' + "".join(stems) + "</g>")
-    g.append(cap(140, 178, "WHAT YOU CAN DO · THE FRUIT", "start") + cap(1060, 178, "WHAT YOU CAN DO · THE FRUIT", "end"))
+    g.append(cap(140, 178, "WHAT HELPS · THE FRUIT", "start") + cap(1060, 178, "WHAT HELPS · THE FRUIT", "end"))
     g.append('<rect x="472" y="636" width="256" height="26" rx="13" fill="#5E4329"/>' + cap(600, 654, "HOW BODY AND MIND TALK", cls="t3-cap s"))
     return L, "".join(g)
 
@@ -260,7 +260,7 @@ def narrow(d):
         f'<path d="M210,{yc+290} C210,{yc+250} {L.cx(i):.0f},{L.P[i]["y"]+40} {L.cx(i):.0f},{L.P[i]["y"]}"/>' for i in MIND) + "</g>"
     yb = yc + 340
     yf = L.flow(FRUIT_L + FRUIT_R, lab, 14, 406, yb + 44, fs, gap=7, rg=33)
-    band = f'<rect x="4" y="{yb}" width="412" height="{yf - yb + 26}" rx="18" fill="#F7E9DC" stroke="#EBCDB4" stroke-width="1.5"/>' + cap(210, yb + 22, "WHAT YOU CAN DO · THE FRUIT")
+    band = f'<rect x="4" y="{yb}" width="412" height="{yf - yb + 26}" rx="18" fill="#F7E9DC" stroke="#EBCDB4" stroke-width="1.5"/>' + cap(210, yb + 22, "WHAT HELPS · THE FRUIT")
     yr = yf + 70
     for k, i in enumerate(ROUTES): L.put(i, 210, yr + 34 + k * 34, "c", lab(i), 12)
     for k, i in enumerate(BODY_L): L.put(i, 134, yr + 34 + (2 * k) * 34, "r", lab(i), fs)
@@ -395,8 +395,8 @@ JS = r'''<script>(function(){
 document.querySelectorAll(".t3[data-live]").forEach(function(root){
 var D=JSON.parse(root.querySelector(".t3-data").textContent),N=D.nodes,ED=D.edges,A=D.A,panel=root.querySelector(".t3-p"),R=root.dataset.rel||"";
 var svgs=[].slice.call(root.querySelectorAll(".t3-svg")),sel=null,feel=null,ev=1,all=false,mine=false,dock=root.querySelector(".t3-dock");
-var EVT={3:"Solid evidence",2:"Some evidence",1:"Early evidence"},KT={hard:"A hard feeling",bright:"A good feeling",mind:"A need of the mind",body:"A need of the body",door:"Something you can do",route:"A link between body and mind",root:"What shaped you"};
-var GR=[["How it can feel",["hard","bright"]],["Needs",["mind","body"]],["In the body",["route"]],["What can help",["door"]]];
+var EVT={3:"Solid evidence",2:"Some evidence",1:"Early evidence"},KT={hard:"A hard feeling",bright:"A good feeling",mind:"A need of the mind",body:"A need of the body",door:"Something that helps",route:"A link between body and mind",root:"What shaped you"};
+var GR=[["How it can feel",["hard","bright"]],["Needs",["mind","body"]],["In the body",["route"]],["What helps",["door"]]];
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 /* fit each tag to the real width of its text, then remember where its centre is */
 function fit(){svgs.forEach(function(svg){var P={};svg.querySelectorAll(".t3-n").forEach(function(a){var t=a.querySelector(".tx"),r=a.querySelector(".bg"),h=+r.getAttribute("height"),tl;
@@ -486,7 +486,7 @@ def legend():
     return ('<ul class="t3-leg">'
             f'<li>{I("hard")}{I("bright")}<span><b>Sky:</b> how you feel, hard or good</span></li>'
             f'<li>{I("mind","#3F6FA0")}<span><b>Crown:</b> needs of the mind</span></li>'
-            f'<li>{I("door")}<span><b>Fruit:</b> things you can do</span></li>'
+            f'<li>{I("door")}<span><b>Fruit:</b> what helps</span></li>'
             f'<li>{I("route")}<span><b>Trunk:</b> how body and mind talk</span></li>'
             f'<li>{I("body","#6F8F3F")}<span><b>Branches:</b> needs of the body</span></li>'
             f'<li>{I("root")}<span><b>Roots:</b> what shaped you</span></li></ul>'
@@ -500,7 +500,7 @@ def widget(d, rel=""):
     A = d["A"]
     opts = ('<option value="">Find on the tree, or start from a feeling…</option>'
             + "".join(f'<optgroup label="{lbl}">' + "".join(f'<option value="{i}">{E(N[i]["n"])}</option>' for i in sorted(ids, key=lambda i: N[i]["n"])) + '</optgroup>'
-                      for lbl, ids in (("How it can feel", HARD + BRIGHT), ("Needs", MIND + BODY_L + BODY_R), ("In the body", ROUTES), ("What can help", FRUIT_L + FRUIT_R)))
+                      for lbl, ids in (("How it can feel", HARD + BRIGHT), ("Needs", MIND + BODY_L + BODY_R), ("In the body", ROUTES), ("What helps", FRUIT_L + FRUIT_R)))
             + '<optgroup label="All feelings in the atlas">' + "".join(f'<option value="atlas:{k}">{E(A[k]["n"])}</option>' for k in sorted(A, key=lambda k: A[k]["n"])) + '</optgroup>')
     bar = ('<div class="t3-bar">'
            f'<select class="t3-find" aria-label="Find on the tree, or start from a feeling">{opts}</select>'
@@ -539,7 +539,7 @@ def build_tree_page(d):
     s = re.sub(r'<script>\(function\(\)\{\ndocument\.querySelectorAll\("\.t[23]".*?\}\)\(\);</script>', lambda m: JS, s, count=1, flags=re.S)
     if JS[:80] not in s:
         s = s.replace("</main>", JS + "</main>", 1)
-    why = ('<p class="txt rv">A tree is a simple picture of something true about wellbeing: what you see above ground rests on what you do not see. Feelings come first, like the weather around a tree. Under them sit needs: of the mind in the crown, of the body on the low branches. Between them, in the trunk, run the routes by which body and mind talk. The fruit is what you can do. The roots are what shaped you.</p>'
+    why = ('<p class="txt rv">A tree is a simple picture of something true about wellbeing: what you see above ground rests on what you do not see. Feelings come first, like the weather around a tree. Under them sit needs: of the mind in the crown, of the body on the low branches. Between them, in the trunk, run the routes by which body and mind talk. The fruit is what helps. The roots are what shaped you.</p>'
            f'<p class="txt rv">Every line is a link that research has found, {len(d["edges"])} in all. A line\'s style says how sure we are: solid, dashed or dotted. Lines appear only for what you tap, so the picture stays readable; “Show every link” draws them all at once.</p>'
            '<p class="txt rv">Prefer to turn it in your hands? <a href="tree-3d.html">See the tree in 3D →</a> It needs a newer phone or computer.</p>')
     s = re.sub(r'(<h2[^>]*>Why a tree</h2>.*?)<p class="txt rv">A tree is.*?3D →</a>[^<]*</p>', lambda m: m.group(1) + why, s, count=1, flags=re.S)

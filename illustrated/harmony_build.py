@@ -115,7 +115,7 @@ CSS = r'''<style>
 .hs-f button i{font-style:normal;color:#9A8A68;font-weight:700;margin-left:4px}
 .hs-f button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.hs-f button[aria-pressed=true] i{color:#F4CB62}
 .hs-f button:disabled{opacity:.4;cursor:default}
-.hs-p{position:sticky;top:84px}
+.hs-p{position:sticky;top:64px}
 @media(max-width:980px){.hs-p{position:static}}
 .hs-p .k{font:700 .7rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#6F8C67;margin:14px 0 6px}
 .hs-stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
@@ -153,16 +153,18 @@ var T=window.TMM,S=T.store,esc=T.esc,R=T.root||"",$=function(i){return document.
 var CX=T.cx,CTX=T.ctx,LINKS=__LINKS__,NAMES=__NAMES__,NOTES=__NOTES__,SRC=__SRC__;
 var DP=[["night","Night",0,5],["early","Early morning",5,9],["morn","Morning",9,12],["after","Afternoon",12,17],["eve","Evening",17,21],["late","Late evening",21,24]];
 var DPN={};DP.forEach(function(d){DPN[d[0]]=d[1]});
-var DIM=[["l","Loudest layer"],["p","Where"],["w","With whom"],["d","Doing"],["ch","Choice"],["dp","Time of day"],["wk","Week"]];
-var LAB={l:CX.l.o,p:CX.p.o,w:CX.w.o,d:CX.d.o,ch:CX.ch.o,dp:DPN,wk:{day:"Weekday",end:"Weekend"}};
+var DIM=[["l","Loudest layer"],["p","Where"],["w","With whom"],["d","Doing"],["ch","Choice"],["tg","Part of it"],["dp","Time of day"],["wk","Week"]];
+var TGN={};Object.keys(T.tag||{}).forEach(function(k){TGN[k]=T.tag[k].n});
+function has(x,k,v){return k==="tg"?(x.tg||[]).indexOf(v)>-1:x.c[k]===v}
+var LAB={l:CX.l.o,p:CX.p.o,w:CX.w.o,d:CX.d.o,ch:CX.ch.o,tg:TGN,dp:DPN,wk:{day:"Weekday",end:"Weekend"}};
 var SHORT={l:{mind:"Mind",body:"Body",spirit:"Spirit",calm:"All quiet"}};
 function lab(k,v){return (SHORT[k]&&SHORT[k][v])||LAB[k][v]||v}
 function phr(k,v){var o={l:function(){return v==="calm"?"all is fairly quiet in you":lab(k,v).toLowerCase()+" is loudest"},p:function(){return{home:"you are at home",work:"you are at work or study",way:"you are on the way",out:"you are outdoors",in:"you are somewhere else inside"}[v]},
  w:function(){return v==="alone"?"you are alone":"you are with "+{partner:"your partner",family:"family",friends:"friends",others:"colleagues or others"}[v]},d:function(){return"you are "+lab(k,v).toLowerCase()},
- ch:function(){return v==="yes"?"it is your choice":"you had to"},dp:function(){return"it is "+lab(k,v).toLowerCase()},wk:function(){return v==="end"?"it is the weekend":"it is a weekday"}};return o[k]()}
+ ch:function(){return v==="yes"?"it is your choice":"you had to"},dp:function(){return"it is "+lab(k,v).toLowerCase()},tg:function(){return"“"+lab(k,v).toLowerCase()+"” is part of it"},wk:function(){return v==="end"?"it is the weekend":"it is a weekday"}};return o[k]()}
 /* ---------- data: your moments, or a made-up example ---------- */
 function mine(){return S.all().filter(function(x){return x.v!=null&&x.t}).map(norm)}
-function norm(x){var d=new Date(x.t),h=d.getHours()+d.getMinutes()/60,c=x.c||{},o={t:x.t,v:x.v,e:x.e==null?0:x.e,w:x.w||"",h:h,c:{}};for(var k in c)o.c[k]=c[k];
+function norm(x){var d=new Date(x.t),h=d.getHours()+d.getMinutes()/60,c=x.c||{},o={t:x.t,v:x.v,e:x.e==null?0:x.e,w:x.w||"",h:h,c:{},tg:(x.tags||[]).slice(),id:x.id};for(var k in c)o.c[k]=c[k];
  o.c.dp=DP.filter(function(p){return h>=p[2]&&h<p[3]})[0][0];var wd=d.getDay();o.c.wk=(wd===0||wd===6)?"end":"day";return o}
 function example(){var r=7,rnd=function(){r=(r*16807)%2147483647;return(r-1)/2147483646},L=[],now=Date.now(),start=now-24*864e5;
  var plan=[["mind","work","others","work","no",10,-.25,.3],["body","way","alone","screens","no",8.3,-.45,-.2],["mind","home","alone","screens","yes",22.5,-.35,-.35],["spirit","out","friends","talk","yes",18.5,.65,.35],
@@ -173,7 +175,7 @@ function example(){var r=7,rnd=function(){r=(r*16807)%2147483647;return(r-1)/214
   L.push(norm({t:dt.getTime()+h*36e5,v:Math.max(-1,Math.min(1,p[6]+boost+(rnd()-.5)*.6)),e:Math.max(-1,Math.min(1,p[7]+(rnd()-.5)*.5)),w:"",c:{l:p[0],p:p[1],w:p[2],d:p[3],ch:p[4]}}))}
  return L.filter(function(x){return x.t<=now}).sort(function(a,b){return a.t-b.t})}
 var src="mine",M=[],flt={},sel=null;
-function load(){var my=mine();var withC=my.filter(function(x){return x.c.l||x.c.p||x.c.w||x.c.d}).length;
+function load(){var my=mine();var withC=my.filter(function(x){return x.c.l||x.c.p||x.c.w||x.c.d||x.tg.length}).length;
  $("hs-nm").textContent=my.length;if(src==="mine"&&!my.length)src="ex";M=src==="ex"?example():my;
  document.querySelectorAll("[data-src]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.src===src)});
  $("hs-ban").innerHTML=src==="ex"?"<b>This is a made-up example</b>, so you can see how it works. Your own space fills as you check in with the new “where and what” step. Nothing leaves this device.":
@@ -182,7 +184,7 @@ function load(){var my=mine();var withC=my.filter(function(x){return x.c.l||x.c.
 /* ---------- stats ---------- */
 function mean(a){return a.reduce(function(s,x){return s+x},0)/(a.length||1)}
 function sd(a){var m=mean(a);return Math.sqrt(a.reduce(function(s,x){return s+(x-m)*(x-m)},0)/Math.max(1,a.length-1))}
-function slice(f){return M.filter(function(x){for(var k in f)if(x.c[k]!==f[k])return false;return true})}
+function slice(f){return M.filter(function(x){for(var k in f)if(!has(x,k,f[k]))return false;return true})}
 function compare(sub){var all=M.map(function(x){return x.v}),a=sub.map(function(x){return x.v}),n=a.length;if(n<1)return null;var mu=mean(all),s=sd(all)||.5,d=mean(a)-mu,z=n>1?d/(s/Math.sqrt(n)):0;
  return{n:n,m:mean(a),d:d,z:z,pos:a.filter(function(v){return v>.05}).length,e:mean(sub.map(function(x){return x.e}))-mean(M.map(function(x){return x.e})),cl:n<4?-1:Math.abs(z)>=2&&Math.abs(d)>=.15?2:Math.abs(z)>=1?1:0}}
 function clar(c){return c.cl<0?'<span class="hs-clar c0">Too few moments yet</span>':c.cl===2?'<span class="hs-clar c2">Clear in your moments</span>':c.cl===1?'<span class="hs-clar c1">A hint</span>':'<span class="hs-clar c0">No clear difference</span>'}
@@ -205,13 +207,13 @@ function draw(){var h='',col=T.colourOf;
  M.forEach(function(m,i){var p=pos(m);m._p=p;h+='<g class="dot" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(moLabel(m))+'"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(5+3*(m.e+1)/2).toFixed(1)+'" fill="'+col(m.v,m.e)+'"/></g>'});
  h+='</g>';var svg=$("hs-svg");svg.innerHTML=h;svg.querySelectorAll(".dot").forEach(function(g){var f=function(){pick(+g.dataset.i)};g.addEventListener("click",f);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})});mark()}
 function moLabel(m){var d=new Date(m.t),s=d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})+", "+d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"});return(m.w?m.w+", ":"")+s}
-function mark(){var on=M.map(function(m){for(var k in flt)if(m.c[k]!==flt[k])return false;return true}),any=Object.keys(flt).length>0;$("hs").classList.toggle("f",any||sel!=null);
+function mark(){var on=M.map(function(m){for(var k in flt)if(!has(m,k,flt[k]))return false;return true}),any=Object.keys(flt).length>0;$("hs").classList.toggle("f",any||sel!=null);
  document.querySelectorAll("#hs-svg .dot").forEach(function(g){var i=+g.dataset.i;g.classList.toggle("on",sel!=null?i===sel:on[i]);g.classList.toggle("sel",i===sel)});
  document.querySelectorAll("#hs-svg .tk").forEach(function(t){var i=+t.dataset.i;t.classList.toggle("on",sel!=null?i===sel:on[i])});
  var ln=document.querySelector("#hs-svg .ln");ln.innerHTML="";if(sel!=null){var m=M[sel],a=m.h/24*Math.PI*2-Math.PI/2;ln.innerHTML='<line x1="'+m._p[0].toFixed(1)+'" y1="'+m._p[1].toFixed(1)+'" x2="'+(320+Math.cos(a)*274).toFixed(1)+'" y2="'+(320+Math.sin(a)*274).toFixed(1)+'" stroke="#2E2A22" stroke-width="1.6" stroke-dasharray="3 4"/>'}}
 /* ---------- filters ---------- */
-function chips(){var h="";DIM.forEach(function(d){var k=d[0],vals=k==="dp"?DP.map(function(p){return p[0]}):k==="wk"?["day","end"]:CTX.filter(function(r){return r[0]===k})[0][2].map(function(o){return o[0]});
-  h+='<div class="row"><span>'+d[1]+'</span>'+vals.map(function(v){var n=M.filter(function(x){return x.c[k]===v}).length;return'<button type="button" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(flt[k]===v)+'"'+(n?"":" disabled")+'>'+esc(lab(k,v))+'<i>'+n+'</i></button>'}).join("")+'</div>'});
+function chips(){var h="";DIM.forEach(function(d){var k=d[0],vals=k==="dp"?DP.map(function(p){return p[0]}):k==="wk"?["day","end"]:k==="tg"?Object.keys(TGN):CTX.filter(function(r){return r[0]===k})[0][2].map(function(o){return o[0]});
+  h+='<div class="row"><span>'+d[1]+'</span>'+vals.map(function(v){var n=M.filter(function(x){return has(x,k,v)}).length;if(k==="tg"&&!n)return"";return'<button type="button" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(flt[k]===v)+'"'+(n?"":" disabled")+'>'+esc(lab(k,v))+'<i>'+n+'</i></button>'}).join("")+'</div>'});
  var box=$("hs-f");box.innerHTML=h;box.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.k,v=b.dataset.v;if(flt[k]===v)delete flt[k];else flt[k]=v;sel=null;chips();mark();panel()})})}
 function linkList(k,v){var l=(LINKS[k]||{})[v]||[];return l.length?'<div class="hs-links">'+l.map(function(p){return'<a href="'+R+(p==="life"?"life.html":p+".html")+'">'+esc(NAMES[p]||p)+' →</a>'}).join("")+'</div>':""}
 function note(k,v){var n=NOTES[k+":"+v];if(!n)return"";var s=n[1]&&SRC[n[1]];return'<div class="hs-note">'+esc(n[0])+(s?'<small>'+esc(s[1])+'</small>':"")+'</div>'}
@@ -235,14 +237,15 @@ function panel(){var p=$("hs-p"),keys=Object.keys(flt);
 function wireP(){var p=$("hs-p");p.querySelectorAll("[data-clear]").forEach(function(b){b.addEventListener("click",function(){flt={};sel=null;chips();mark();panel()})})}
 function pick(i){sel=sel===i?null:i;mark();panel();if(innerWidth<=980&&sel!=null)$("hs-p").scrollIntoView({behavior:"smooth",block:"nearest"})}
 /* ---------- your if-then signature ---------- */
-function sig(){var out=[];DIM.forEach(function(d){var k=d[0];var vals={};M.forEach(function(x){if(x.c[k])vals[x.c[k]]=1});Object.keys(vals).forEach(function(v){var f={};f[k]=v;var c=compare(slice(f));if(c&&c.cl>=1&&c.n<M.length)out.push({k:k,v:v,c:c})})});
- out.sort(function(a,b){return Math.abs(b.c.z)-Math.abs(a.c.z)});var up=out.filter(function(o){return o.c.d>0}).slice(0,4),dn=out.filter(function(o){return o.c.d<0}).slice(0,4),box=$("hs-sig");
+function sigList(){var out=[];DIM.forEach(function(d){var k=d[0];var vals={};M.forEach(function(x){if(k==="tg")x.tg.forEach(function(t){vals[t]=1});else if(x.c[k])vals[x.c[k]]=1});Object.keys(vals).forEach(function(v){var f={};f[k]=v;var c=compare(slice(f));if(c&&c.cl>=1&&c.n<M.length)out.push({k:k,v:v,c:c})})});
+ out.sort(function(a,b){return Math.abs(b.c.z)-Math.abs(a.c.z)});return out}
+function sig(){var out=sigList();var up=out.filter(function(o){return o.c.d>0}).slice(0,4),dn=out.filter(function(o){return o.c.d<0}).slice(0,4),box=$("hs-sig");
  if(M.length<10){box.innerHTML='<p class="hs-empty">Your signature appears after about ten check-ins that say where and what. You have '+M.length+'.</p>';return}
  if(!up.length&&!dn.length){box.innerHTML='<p class="hs-empty">Nothing stands out yet. That is an answer too: so far, your moments feel much the same across places and times.</p>';return}
  var li=function(o,cls){return'<li class="'+cls+'"><button type="button" data-k="'+o.k+'" data-v="'+o.v+'"><span class="ar">'+(cls==="up"?"↑":"↓")+'</span><span><b>If '+esc(phr(o.k,o.v))+'</b>, then your moments tend to be '+(cls==="up"?"more":"less")+' pleasant than usual <small style="color:#8A7A5A">('+o.c.pos+' of '+o.c.n+' pleasant)</small></span>'+clar(o.c)+'</button></li>'};
  box.innerHTML=(up.length?'<p class="k" style="font:700 .72rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A6420">Brighter for you</p><ul class="hs-sig">'+up.map(function(o){return li(o,"up")}).join("")+'</ul>':"")+
   (dn.length?'<p class="k" style="font:700 .72rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#56607A;margin-top:16px">Heavier for you</p><ul class="hs-sig">'+dn.map(function(o){return li(o,"dn")}).join("")+'</ul>':"");
- box.querySelectorAll("button[data-k]").forEach(function(b){b.addEventListener("click",function(){flt={};flt[b.dataset.k]=b.dataset.v;sel=null;chips();mark();panel();$("hs").scrollIntoView({behavior:"smooth",block:"start"})})})}
+ box.querySelectorAll("button[data-k]").forEach(function(b){b.addEventListener("click",function(){window.HS.filter(b.dataset.k,b.dataset.v)})})}
 /* ---------- your week ---------- */
 function week(){var days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],box=$("hs-wk");if(M.length<5){box.innerHTML='<p class="hs-empty">Your week fills in after a few check-ins.</p>';return}
  var h='<table><thead><tr><th></th>'+DP.map(function(p){return'<th>'+p[1]+'</th>'}).join("")+'</tr></thead><tbody>';
@@ -259,7 +262,8 @@ function choices(){var box=$("hs-ch"),pairs=[];for(var i=0;i+1<M.length;i++){var
   '<p style="font-size:.84rem;color:#6B6350;margin:8px 0 0">How many points the next check-in moved (pleasantness runs from −10 to +10), when it came within twelve hours of a hard moment. Hard moments often get better on their own, so compare the rows with each other, not with zero.</p>'}
 /* ---------- wiring ---------- */
 document.querySelectorAll("[data-src]").forEach(function(b){b.addEventListener("click",function(){src=b.dataset.src;load()})});
-var ci=$("hs-ci");if(ci)T.checkin(ci,{src:"harmony",saveLabel:"Add this moment",onSave:function(){src="mine";setTimeout(load,60)}});
+document.addEventListener("tmm-change",function(){src="mine";setTimeout(load,40)});
+window.HS={load:load,lab:lab,phr:phr,has:has,norm:norm,DP:DP,mean:mean,clar:clar,mineSig:function(){var k=M,ks=src;M=mine();var r=M.length>=10?sigList():[];M=k;return r},filter:function(k,v){flt={};flt[k]=v;sel=null;chips();mark();panel();$("space").scrollIntoView({behavior:"smooth",block:"start"})}};
 load();
 })();</script>'''
 
@@ -317,4 +321,4 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    print("harmony.html is retired: the harmony space lives in the journal (journal_build.py); harmony.html redirects to journal.html#space")
