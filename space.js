@@ -17,6 +17,14 @@
     ["people", "People", "need/belonging"], ["partner", "Partner", "need/intimacy"], ["work", "Work", "need/recognition"], ["money", "Money", "need/stability"],
     ["home", "Home", "need/safe-place"], ["health", "Body and health", "feel/pain"], ["screens", "Screens", "life"], ["making", "Making or learning", "need/creativity"]];
   var TAG = {}; TAGS.forEach(function (t) { TAG[t[0]] = { n: t[1], page: t[2] } });
+  /* context of a moment: the dimensions of the harmony space (layer, place, company, doing, choice). Time is saved by itself. */
+  var CTX = [
+    ["l", "What is loudest in you?", [["mind", "Mind: thoughts"], ["body", "Body: energy, tension"], ["spirit", "Spirit: heart, meaning"], ["calm", "All fairly quiet"]]],
+    ["p", "Where are you?", [["home", "Home"], ["work", "Work or study"], ["way", "On the way"], ["out", "Outdoors, nature"], ["in", "Somewhere else inside"]]],
+    ["w", "With whom?", [["alone", "Alone"], ["partner", "Partner"], ["family", "Family"], ["friends", "Friends"], ["others", "Colleagues or others"]]],
+    ["d", "Doing what?", [["work", "Working"], ["rest", "Resting"], ["move", "Moving"], ["eat", "Eating"], ["talk", "Talking"], ["screens", "Screens"], ["make", "Making or learning"], ["care", "Caring for someone"], ["chores", "Chores"], ["reflect", "Reflecting or praying"]]],
+    ["ch", "Was it your choice?", [["yes", "My choice"], ["no", "I had to"]]]];
+  var CX = {}; CTX.forEach(function (r) { CX[r[0]] = { q: r[1], o: {} }; r[2].forEach(function (o) { CX[r[0]].o[o[0]] = o[1] }) });
   var CRISIS = ["suicid", "kill myself", "end my life", "want to die", "better off dead", "self harm", "hurt myself", "harm myself", "cut myself", "no reason to live", "take my life",
     "sinucid", "sa ma omor", "vreau sa mor", "imi iau viata", "nu mai vreau sa traiesc", "autovatam", "sa ma ranesc", "quiero morir", "matarme", "quitarme la vida", "no quiero vivir", "hacerme dano", "autolesion"];
   function norm(s) { return (" " + s + " ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'`´]/g, "").replace(/[^a-z0-9]+/g, " ") }
@@ -92,7 +100,7 @@
 
   /* ---------- the check-in: a pad (how pleasant x how much energy), then the precise word ---------- */
   function checkin(host, opt) {
-    opt = opt || {}; var st = { v: null, e: null, w: "", tags: [], note: "" };
+    opt = opt || {}; var st = { v: null, e: null, w: "", tags: [], note: "", c: {} };
     var full = !opt.compact;
     host.classList.add("ci");
     host.innerHTML =
@@ -102,6 +110,8 @@
       '<div class="ci-sr"><label>How pleasant <input type="range" class="ci-rv" min="-10" max="10" value="0"></label><label>How much energy <input type="range" class="ci-re" min="-10" max="10" value="0"></label></div></div>' +
       '<div class="ci-step ci-s2" hidden><p class="ci-q2">Which word fits best? <small>A precise word helps more than a general one.</small></p><div class="ci-words" role="group" aria-label="Words"></div>' +
       '<div class="ci-own"><input type="text" class="ci-ownw" maxlength="40" placeholder="Or your own word" aria-label="Your own word"></div></div>' +
+      '<div class="ci-step ci-sx" hidden><p class="ci-q2">Where are you, and what are you doing? <small>Optional, one tap each. It builds <a href="' + root + 'harmony.html">your harmony space</a>.</small></p>' +
+        CTX.map(function (r) { return '<div class="ci-cx" data-k="' + r[0] + '" role="group" aria-label="' + esc(r[1]) + '"><span>' + esc(r[1]) + '</span>' + r[2].map(function (o) { return '<button type="button" data-v="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + '</button>' }).join("") + '</div>' }).join("") + '</div>' +
       (full ? '<div class="ci-step ci-s3" hidden><p class="ci-q2">What is part of it? <small>Optional. Pick any.</small></p><div class="ci-tags" role="group" aria-label="What is part of it">' +
         TAGS.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="false">' + esc(t[1]) + '</button>' }).join("") + '</div>' +
         '<textarea class="ci-note" rows="2" maxlength="2000" placeholder="A note, if you want: what happened, what helped" aria-label="A note"></textarea></div>' : '') +
@@ -115,6 +125,7 @@
       if (!fromInput) { rv.value = Math.round(st.v * 10); re.value = Math.round(st.e * 10) }
       words(); host.querySelector(".ci-s2").hidden = false; host.querySelector(".ci-act").hidden = false;
       var s3 = host.querySelector(".ci-s3"); if (s3) s3.hidden = false;
+      var sx = host.querySelector(".ci-sx"); if (sx) sx.hidden = false;
       if (opt.onPlace) opt.onPlace(st);
     }
     function words() {
@@ -136,12 +147,14 @@
     re.addEventListener("input", function () { place(st.v == null ? 0 : st.v, re.value / 10, true) });
     host.querySelector(".ci-words").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; st.w = b.getAttribute("data-w"); host.querySelector(".ci-ownw").value = ""; words(); if (opt.onWord) opt.onWord(st) });
     host.querySelector(".ci-ownw").addEventListener("input", function (ev) { st.w = ev.target.value.trim().toLowerCase(); words() });
+    host.querySelectorAll(".ci-cx").forEach(function (row) { row.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; var k = row.getAttribute("data-k"), v = b.getAttribute("data-v"), on = st.c[k] !== v;
+      if (on) st.c[k] = v; else delete st.c[k]; row.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", on && x === b) }) }) });
     var tg = host.querySelector(".ci-tags");
     if (tg) tg.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; var t = b.getAttribute("data-t"), i = st.tags.indexOf(t); if (i > -1) st.tags.splice(i, 1); else st.tags.push(t); b.setAttribute("aria-pressed", i < 0) });
     host.querySelector(".ci-save").addEventListener("click", function () {
       if (st.v == null) return;
       var n = host.querySelector(".ci-note"); st.note = n ? n.value.trim() : "";
-      var en = S.add({ v: +st.v.toFixed(2), e: +st.e.toFixed(2), w: st.w, tags: st.tags.slice(), note: st.note, src: opt.src || "check-in" });
+      var rec = { v: +st.v.toFixed(2), e: +st.e.toFixed(2), w: st.w, tags: st.tags.slice(), note: st.note, src: opt.src || "check-in" }; if (Object.keys(st.c).length) rec.c = JSON.parse(JSON.stringify(st.c)); var en = S.add(rec);
       var msg = host.querySelector(".ci-msg");
       if (!en) { msg.textContent = "This browser is not keeping data, so it could not be saved."; return }
       msg.textContent = "Saved."; host.querySelector(".ci-save").disabled = true;
@@ -166,5 +179,5 @@
     return '<div class="ci-help" role="alert"><b>Please talk to someone now.</b> You do not have to carry this alone. Emergency <a href="tel:112">112</a> · Spain <a href="tel:024">024</a> · Romania <a href="tel:0374456420">0374 456 420</a> · <a href="' + rel + 'help.html">all help lines →</a></div>';
   }
 
-  window.TMM = { store: S, checkin: checkin, after: after, words: W, word: WORD, tags: TAGS, tag: TAG, sessions: SESS, quad: quad, QN: QN, QC: QC, colourOf: colourOf, crisis: crisis, helpCard: helpCard, ics: ics, download: download, esc: esc, root: root };
+  window.TMM = { ctx: CTX, cx: CX, store: S, checkin: checkin, after: after, words: W, word: WORD, tags: TAGS, tag: TAG, sessions: SESS, quad: quad, QN: QN, QC: QC, colourOf: colourOf, crisis: crisis, helpCard: helpCard, ics: ics, download: download, esc: esc, root: root };
 })();

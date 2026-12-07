@@ -19,7 +19,7 @@ def mark(path):
     s = open(path, encoding="utf-8").read()
     o = s
     kind = KIND.get(path.split("/")[0], "Guide") if "/" in path else "Guide"
-    if path in ("your-map.html", "journal.html"):
+    if path in ("your-map.html", "journal.html", "harmony.html"):
         kind = "Tool"
     if path == "sessions.html":
         kind = "Session"

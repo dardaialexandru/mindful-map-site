@@ -28,7 +28,7 @@ CSS = '''<style>
 .sess-c:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(46,42,34,.14)}.sess-c:focus-visible{outline:3px solid #C79A3B;outline-offset:3px}
 .sess-c .a{background:var(--it)}.sess-c .a svg{width:100%;height:100%;object-fit:cover;display:block}
 .sess-c .t{padding:14px 16px}.sess-c small{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ic)}.sess-c b{display:block;font-family:var(--serif);font-size:1.25rem;line-height:1.15;margin:3px 0}.sess-c em{font-style:normal;font-weight:700;color:var(--ic);font-size:.88rem}
-.yspace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.yspace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px}
 .ys{display:flex;flex-direction:column;text-decoration:none;color:#fff;border-radius:26px;padding:24px 24px 22px;box-shadow:0 20px 46px rgba(46,42,34,.18);min-height:230px;transition:transform .2s}
 .ys:hover{transform:translateY(-3px)}.ys:focus-visible{outline:3px solid #C79A3B;outline-offset:3px}
 .ys small{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}.ys b{font-family:var(--serif);font-size:1.7rem;line-height:1.1;margin:6px 0 8px;color:#fff}.ys span{opacity:.93}.ys em{font-style:normal;font-weight:700;margin-top:auto;padding-top:14px;color:#F2D79A}
@@ -77,7 +77,7 @@ def run():
     # your space replaces the single map band
     ys = ('<div class="yspace">'
           '<a class="ys" href="journal.html" style="background:linear-gradient(150deg,#5E4416,#8A6420)"><small>Your space</small><b>Your journal</b><span>Thirty seconds a day. See your own patterns and keep the plans from your sessions.</span><em>Open →</em></a>'
-          '<a class="ys" href="sessions.html" style="background:linear-gradient(150deg,#2F4B34,#3F6446)"><small>Your space</small><b>Ten-minute sessions</b><span>For low mood, worry and loneliness. Each ends with one small plan.</span><em>Choose one →</em></a>'
+          '<a class="ys" href="harmony.html" style="background:linear-gradient(150deg,#4A3D66,#6E5A93)"><small>Your space</small><b>Your harmony space</b><span>Mind, body and spirit in time and place: when, where and with whom you feel better.</span><em>Open →</em></a><a class="ys" href="sessions.html" style="background:linear-gradient(150deg,#2F4B34,#3F6446)"><small>Your space</small><b>Ten-minute sessions</b><span>For low mood, worry and loneliness. Each ends with one small plan.</span><em>Choose one →</em></a>'
           '<a class="ys" href="your-map.html" style="background:linear-gradient(150deg,#364C61,#3F6FA0)"><small>Your space</small><b>Your map</b><span>Fourteen needs, one wheel: what is working, and where there is most room.</span><em>Draw it →</em></a></div>')
     s = re.sub(r'<div class="ymband".*?</svg></div>', ys, s, count=1, flags=re.S)
     s = re.sub(r'<div class="yspace">.*?</a></div>(?=</div></section>)', ys, s, count=1, flags=re.S)

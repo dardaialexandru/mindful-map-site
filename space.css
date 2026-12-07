@@ -100,3 +100,12 @@ textarea.sp-in{resize:vertical;min-height:5em}.sp-in:focus{outline:0;border-colo
 .sp-quote{border-left:4px solid var(--a);padding:4px 0 4px 14px;margin:12px 0;font-family:var(--serif);font-size:1.2rem;color:var(--d)}
 @media(max-width:560px){.sp-card{padding:20px 18px;border-radius:20px}.sp-scale{gap:3px}.sp-scale button{border-radius:8px;font-size:.85rem}}
 .ci [hidden],.sp [hidden],.jr-card [hidden],.jr-tools [hidden]{display:none!important}
+
+.ci-sx{display:grid;gap:9px}
+.ci-cx{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ci-cx>span{flex:0 0 100%;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft,#6B6350)}
+.ci-cx button{font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;border:1.5px solid var(--line,#DCD2BA);background:#fff;color:var(--ink);border-radius:999px;padding:5px 11px}
+.ci-cx button[aria-pressed=true]{border-color:#5E7F5A;background:#E4EBDC}
+.ci-cx button:focus-visible{outline:3px solid #C79A3B;outline-offset:2px}
+
+.jr-e .tg span.cx{background:#E4EBDC;border-color:#BFD0B4}
