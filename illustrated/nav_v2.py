@@ -7,9 +7,9 @@ TOP = [("start", "Start", "index.html"), ("map", "The map", "tree.html"), ("spac
 # one logic for the whole site: the map (feelings -> needs -> body and mind -> what helps, and the roots) and your journal (note, see, understand, try, review)
 PARTS = [("The map", [("The tree: everything in one picture", "tree.html"), ("How it all connects, as a list", "connections.html")]),
          ("1 · Feelings", [("Feelings", "feelings.html"), ("The feelings atlas: 58 feelings", "atlas.html"), ("The body map: where you feel it", "bodymap.html")]),
-         ("2 · Needs", [("Needs: body and mind", "needs.html"), ("Needs of the body", "needs.html#body"), ("Needs of the mind", "needs.html#mind")]),
+         ("2 · Needs", [("Needs: body and mind", "needs.html"), ("Needs of the body", "needs.html#body"), ("Needs of the mind", "needs.html#mind"), ("Which need is running low?", "need-check.html")]),
          ("3 · Body and mind", [("How body and mind talk", "mindbody.html")]),
-         ("4 · What helps", [("What helps: twelve practices", "doors.html")]),
+         ("4 · What helps", [("What helps: twelve practices", "doors.html"), ("The calm check: viral tricks vs evidence", "calm-check.html")]),
          ("Roots", [("What you were given", "background.html"), ("Life around you", "life.html"), ("Soul", "soul.html")]),
          ("Your journal", [("Today", "journal.html#today"), ("Your space", "journal.html#space"), ("Patterns", "journal.html#patterns"), ("Experiments", "journal.html#try"), ("Your week", "journal.html#week"), ("Score your needs", "your-map.html"), ("Ten-minute sessions", "sessions.html"), ("A guided reflection", "guide.html")]),
          ("About", [("How we know", "how-we-know.html"), ("Search in your own words", "search.html"), ("Privacy", "privacy.html"), ("Get help now", "help.html")])]
@@ -20,7 +20,7 @@ def section(path):
     if p in ("journal.html", "sessions.html", "your-map.html", "guide.html") or p.startswith("session/"): return "space"
     if p == "index.html": return "start"
     if p == "how-we-know.html": return "know"
-    if p in ("tree.html", "tree-3d.html", "connections.html", "feelings.html", "atlas.html", "bodymap.html", "needs.html", "mindbody.html", "doors.html", "life.html", "background.html", "soul.html") \
+    if p in ("tree.html", "tree-3d.html", "connections.html", "feelings.html", "atlas.html", "bodymap.html", "needs.html", "mindbody.html", "doors.html", "need-check.html", "calm-check.html", "life.html", "background.html", "soul.html") \
             or p.startswith(("feel/", "emotion/", "need/", "mindbody/", "door/")): return "map"
     return ""
 
