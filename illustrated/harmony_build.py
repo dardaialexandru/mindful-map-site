@@ -144,6 +144,7 @@ CSS = r'''<style>
 .hs-dim{background:#FFFDF8;border:1px solid #E6DCC6;border-radius:18px;padding:16px 18px}
 .hs-dim h3{margin:0 0 6px;font-size:1.1rem;display:flex;gap:8px;align-items:center}.hs-dim p{margin:0 0 8px;font-size:.93rem}
 .hs-dim .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:.8rem;font-weight:800}
+button.ci-next{font:inherit;cursor:pointer}
 .hs-empty{color:var(--mut);font-size:.92rem;background:#F7F2E7;border-radius:12px;padding:12px 14px}
 .hs-mo{font-size:.92rem}.hs-mo b{font-family:var(--serif);font-size:1.15rem}
 </style>'''
@@ -176,11 +177,11 @@ function example(){var r=7,rnd=function(){r=(r*16807)%2147483647;return(r-1)/214
  return L.filter(function(x){return x.t<=now}).sort(function(a,b){return a.t-b.t})}
 var src="mine",M=[],flt={},sel=null;
 function load(){var my=mine();var withC=my.filter(function(x){return x.c.l||x.c.p||x.c.w||x.c.d||x.tg.length}).length;
- $("hs-nm").textContent=my.length;if(src==="mine"&&!my.length)src="ex";M=src==="ex"?example():my;
+ $("hs-nm").textContent=my.length;var none=$("hs-none"),body=$("hs-body");if(none&&body){var empty=!my.length&&src!=="ex";none.hidden=!empty;body.hidden=empty}else if(src==="mine"&&!my.length)src="ex";M=src==="ex"?example():my;
  document.querySelectorAll("[data-src]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.src===src)});
  $("hs-ban").innerHTML=src==="ex"?"<b>This is a made-up example</b>, so you can see how it works. Your own space fills as you check in with the new “where and what” step. Nothing leaves this device.":
   (withC<8?"You have <b>"+my.length+"</b> moment"+(my.length===1?"":"s")+", <b>"+withC+"</b> with a place or activity. Patterns start to show from about two weeks of check-ins; until then, read them as hints.":"Your own moments: <b>"+my.length+"</b>, of which <b>"+withC+"</b> say where and what. Everything here is computed on this device.");
- flt={};sel=null;draw();chips();panel();sig();week();choices()}
+ flt={};sel=null;draw();chips();panel();var keep=M;M=my;sig();week();choices();M=keep}
 /* ---------- stats ---------- */
 function mean(a){return a.reduce(function(s,x){return s+x},0)/(a.length||1)}
 function sd(a){var m=mean(a);return Math.sqrt(a.reduce(function(s,x){return s+(x-m)*(x-m)},0)/Math.max(1,a.length-1))}
@@ -240,7 +241,8 @@ function pick(i){sel=sel===i?null:i;mark();panel();if(innerWidth<=980&&sel!=null
 function sigList(){var out=[];DIM.forEach(function(d){var k=d[0];var vals={};M.forEach(function(x){if(k==="tg")x.tg.forEach(function(t){vals[t]=1});else if(x.c[k])vals[x.c[k]]=1});Object.keys(vals).forEach(function(v){var f={};f[k]=v;var c=compare(slice(f));if(c&&c.cl>=1&&c.n<M.length)out.push({k:k,v:v,c:c})})});
  out.sort(function(a,b){return Math.abs(b.c.z)-Math.abs(a.c.z)});return out}
 function sig(){var out=sigList();var up=out.filter(function(o){return o.c.d>0}).slice(0,4),dn=out.filter(function(o){return o.c.d<0}).slice(0,4),box=$("hs-sig");
- if(M.length<10){box.innerHTML='<p class="hs-empty">Your signature appears after about ten check-ins that say where and what. You have '+M.length+'.</p>';return}
+ var more=$("hs-more");if(more)more.hidden=M.length<10;
+ if(M.length<10){box.innerHTML='<p class="hs-empty" style="font-size:1rem">Your patterns appear after about ten check-ins that say where and what. You have <b>'+M.length+'</b>.</p><p style="margin:12px 0 0"><a class="ci-next" href="#today" style="display:inline-block">Note how you are now</a></p>';return}
  if(!up.length&&!dn.length){box.innerHTML='<p class="hs-empty">Nothing stands out yet. That is an answer too: so far, your moments feel much the same across places and times.</p>';return}
  var li=function(o,cls){return'<li class="'+cls+'"><button type="button" data-k="'+o.k+'" data-v="'+o.v+'"><span class="ar">'+(cls==="up"?"↑":"↓")+'</span><span><b>If '+esc(phr(o.k,o.v))+'</b>, then your moments tend to be '+(cls==="up"?"more":"less")+' pleasant than usual <small style="color:#8A7A5A">('+o.c.pos+' of '+o.c.n+' pleasant)</small></span>'+clar(o.c)+'</button></li>'};
  box.innerHTML=(up.length?'<p class="k" style="font:700 .72rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A6420">Brighter for you</p><ul class="hs-sig">'+up.map(function(o){return li(o,"up")}).join("")+'</ul>':"")+
@@ -263,7 +265,7 @@ function choices(){var box=$("hs-ch"),pairs=[];for(var i=0;i+1<M.length;i++){var
 /* ---------- wiring ---------- */
 document.querySelectorAll("[data-src]").forEach(function(b){b.addEventListener("click",function(){src=b.dataset.src;load()})});
 document.addEventListener("tmm-change",function(){src="mine";setTimeout(load,40)});
-window.HS={load:load,lab:lab,phr:phr,has:has,norm:norm,DP:DP,mean:mean,clar:clar,mineSig:function(){var k=M,ks=src;M=mine();var r=M.length>=10?sigList():[];M=k;return r},filter:function(k,v){flt={};flt[k]=v;sel=null;chips();mark();panel();$("space").scrollIntoView({behavior:"smooth",block:"start"})}};
+window.HS={load:load,lab:lab,phr:phr,has:has,norm:norm,DP:DP,mean:mean,clar:clar,mineSig:function(){var k=M,ks=src;M=mine();var r=M.length>=10?sigList():[];M=k;return r},filter:function(k,v){if(src!=="mine"){src="mine";load()}flt={};flt[k]=v;sel=null;if(location.hash!=="#space"){try{history.pushState(null,"","#space")}catch(x){}window.dispatchEvent(new HashChangeEvent("hashchange"))}chips();mark();panel()}};
 load();
 })();</script>'''
 

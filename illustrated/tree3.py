@@ -211,7 +211,7 @@ def wide(d):
     g = []
     g.append(cloud(150, 26, 1.25) + cloud(640, 22, .8) + sun(1030, 30, 20))
     g.append('<line x1="850" y1="40" x2="850" y2="130" stroke="#D8CDB4" stroke-width="2" stroke-dasharray="3 6"/>')
-    g.append(cap(420, 38, "HOW YOU FEEL · THE HARD SIDE") + cap(1030, 62, "THE BRIGHT SIDE"))
+    g.append(cap(420, 38, "HOW YOU FEEL · THE HARD SIDE", "middle", cls="t3-cap zx") + cap(1030, 62, "THE BRIGHT SIDE", "middle", cls="t3-cap zx"))
     # roots and ground
     g.append('<g stroke="#B79A70" stroke-linecap="round" fill="none" opacity=".8">'
              '<path d="M560,940 C520,980 420,990 372,1018" stroke-width="9"/><path d="M600,945 C600,975 600,995 600,1018" stroke-width="8"/>'
@@ -219,7 +219,7 @@ def wide(d):
              '<path d="M730,985 C760,1000 800,1002 836,996" stroke-width="3"/><path d="M590,975 C570,990 545,995 520,1000" stroke-width="3"/></g>')
     g.append('<ellipse cx="600" cy="942" rx="470" ry="40" fill="url(#gr_W)"/><ellipse cx="600" cy="940" rx="330" ry="16" fill="#DCC99C"/>')
     g.append('<g stroke="#9DB58E" stroke-width="2" stroke-linecap="round">' + "".join(f'<path d="M{x},{938} l{(-3,3,-2,2)[k%4]},-9"/>' for k, x in enumerate(range(300, 905, 23))) + "</g>")
-    g.append(cap(600, 992, "WHAT SHAPED YOU · THE ROOTS"))
+    g.append(cap(600, 992, "WHAT SHAPED YOU · THE ROOTS", "middle", cls="t3-cap zx"))
     # trunk
     g.append('<path d="M566,560 C562,700 556,830 512,942 L688,942 C644,830 638,700 634,560Z" fill="url(#tk_W)"/>'
              '<g stroke="#4E3722" stroke-width="2.2" fill="none" opacity=".35" stroke-linecap="round"><path d="M586,600 C582,720 578,830 556,930"/><path d="M614,610 C618,730 624,830 642,930"/><path d="M600,640 C598,740 600,840 598,935"/></g>')
@@ -237,9 +237,9 @@ def wide(d):
     g.append('<g stroke="#7A5A3A" stroke-width="5" fill="none" stroke-linecap="round" opacity=".4">' + "".join(
         f'<path d="M600,600 C600,{(600+L.P[i]["y"])/2:.0f} {L.cx(i):.0f},{L.P[i]["y"]+60:.0f} {L.cx(i):.0f},{L.P[i]["y"]}"/>' for i in MIND) + "</g>")
     g.append(cap(600, 214, "NEEDS OF THE MIND · THE CROWN", cls="t3-cap c"))
-    g.append('<g stroke="#6E4E30" stroke-width="2.2" fill="none" stroke-linecap="round">' + "".join(stems) + "</g>")
-    g.append(cap(140, 178, "WHAT HELPS · THE FRUIT", "start") + cap(1060, 178, "WHAT HELPS · THE FRUIT", "end"))
-    g.append('<rect x="472" y="636" width="256" height="26" rx="13" fill="#5E4329"/>' + cap(600, 654, "HOW BODY AND MIND TALK", cls="t3-cap s"))
+    g.append('<g class="zx" stroke="#6E4E30" stroke-width="2.2" fill="none" stroke-linecap="round">' + "".join(stems) + "</g>")
+    g.append(cap(140, 178, "WHAT HELPS · THE FRUIT", "start", cls="t3-cap zx") + cap(1060, 178, "WHAT HELPS · THE FRUIT", "end", cls="t3-cap zx"))
+    g.append('<rect class="zx" x="472" y="636" width="256" height="26" rx="13" fill="#5E4329"/>' + cap(600, 654, "HOW BODY AND MIND TALK", cls="t3-cap s zx"))
     return L, "".join(g)
 
 
@@ -247,9 +247,9 @@ def narrow(d):
     N = d["nodes"]; L = Lay(420); fs = 13
     lab = lambda i: N[i]["p"]
     g = [cloud(70, 20, .7) + sun(372, 26, 13)]
-    g.append(cap(210, 26, "HOW YOU FEEL · THE HARD SIDE"))
+    g.append(cap(210, 26, "HOW YOU FEEL · THE HARD SIDE", "middle", cls="t3-cap zx"))
     y = L.flow(HARD, lab, 8, 412, 52, fs, gap=7, rg=33)
-    g.append(cap(210, y + 36, "THE BRIGHT SIDE"))
+    g.append(cap(210, y + 36, "THE BRIGHT SIDE", "middle", cls="t3-cap zx"))
     y = L.flow(BRIGHT, lab, 8, 412, y + 60, fs, gap=7)
     yc = y + 66
     circ = [(210, yc + 118, 128), (104, yc + 156, 96), (316, yc + 156, 96), (210, yc + 196, 118)]
@@ -260,7 +260,7 @@ def narrow(d):
         f'<path d="M210,{yc+290} C210,{yc+250} {L.cx(i):.0f},{L.P[i]["y"]+40} {L.cx(i):.0f},{L.P[i]["y"]}"/>' for i in MIND) + "</g>"
     yb = yc + 340
     yf = L.flow(FRUIT_L + FRUIT_R, lab, 14, 406, yb + 44, fs, gap=7, rg=33)
-    band = f'<rect x="4" y="{yb}" width="412" height="{yf - yb + 26}" rx="18" fill="#F7E9DC" stroke="#EBCDB4" stroke-width="1.5"/>' + cap(210, yb + 22, "WHAT HELPS · THE FRUIT")
+    band = f'<rect class="zx" x="4" y="{yb}" width="412" height="{yf - yb + 26}" rx="18" fill="#F7E9DC" stroke="#EBCDB4" stroke-width="1.5"/>' + cap(210, yb + 22, "WHAT HELPS · THE FRUIT", "middle", cls="t3-cap zx")
     yr = yf + 70
     for k, i in enumerate(ROUTES): L.put(i, 210, yr + 34 + k * 34, "c", lab(i), 12)
     for k, i in enumerate(BODY_L): L.put(i, 134, yr + 34 + (2 * k) * 34, "r", lab(i), fs)
@@ -271,10 +271,10 @@ def narrow(d):
     br = "".join(f'<path d="M{210 + (-1 if i in BODY_L else 1) * 14},{L.P[i]["y"]+20} Q{(210 + L.P[i]["x"]) / 2:.0f},{L.P[i]["y"]} {L.P[i]["x"]},{L.P[i]["y"]}" stroke="#6E4E30" stroke-width="7" fill="none" stroke-linecap="round"/>'
                  for i in BODY_L + BODY_R)
     g.append(trunk + br + crown + branches + cap(210, yc + 26, "NEEDS OF THE MIND · THE CROWN", cls="t3-cap c") + band)
-    g.append(f'<rect x="104" y="{yr-8}" width="212" height="22" rx="11" fill="#5E4329"/>' + cap(210, yr + 7, "HOW BODY AND MIND TALK", cls="t3-cap s"))
+    g.append(f'<rect class="zx" x="104" y="{yr-8}" width="212" height="22" rx="11" fill="#5E4329"/>' + cap(210, yr + 7, "HOW BODY AND MIND TALK", cls="t3-cap s zx"))
     g.append(f'<ellipse cx="210" cy="{yg+2}" rx="200" ry="20" fill="url(#gr_N)"/><ellipse cx="210" cy="{yg}" rx="140" ry="9" fill="#DCC99C"/>'
              f'<g stroke="#B79A70" stroke-linecap="round" fill="none" opacity=".8"><path d="M190,{yg+4} C170,{yg+30} 120,{yg+36} 96,{yg+58}" stroke-width="6"/><path d="M230,{yg+4} C250,{yg+30} 300,{yg+36} 324,{yg+58}" stroke-width="6"/><path d="M210,{yg+6} L210,{yg+58}" stroke-width="5"/></g>')
-    g.append(cap(210, yg + 44, "WHAT SHAPED YOU"))
+    g.append(cap(210, yg + 44, "WHAT SHAPED YOU", "middle", cls="t3-cap zx"))
     yy = L.flow(ROOTS, lab, 8, 412, yg + 76, fs, gap=7)
     L.H = yy + 30
     return L, "".join(g)
@@ -338,6 +338,7 @@ CSS = r'''<style>
 .t3-n:focus-visible .bg{stroke:#2F6FB0;stroke-width:3}
 .t3-n,.t3-art,.t3-links path{transition:opacity .25s}
 .t3.focus .t3-n:not(.on){opacity:.16}
+.t3.simple:not(.focus) .t3-n:not(.k-mind):not(.k-body),.t3.simple.focus .t3-n:not(.k-mind):not(.k-body):not(.on),.t3.simple:not(.focus) .zx{display:none}
 .t3.focus .t3-art{opacity:.55}
 .t3-n.sel .bg{fill:var(--ink);stroke:var(--ink)}.t3-n.sel .tx{fill:#fff}
 .t3-n .bd{display:none}.t3-n.on.num .bd{display:block}.t3-n .bd circle{fill:var(--ink);stroke:#fff;stroke-width:2}.t3-n .bd text{fill:#fff;font-weight:700}
@@ -399,10 +400,10 @@ var EVT={3:"Solid evidence",2:"Some evidence",1:"Early evidence"},KT={hard:"A ha
 var GR=[["How it can feel",["hard","bright"]],["Needs",["mind","body"]],["In the body",["route"]],["What helps",["door"]]];
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 /* fit each tag to the real width of its text, then remember where its centre is */
-function fit(){svgs.forEach(function(svg){var P={};svg.querySelectorAll(".t3-n").forEach(function(a){var t=a.querySelector(".tx"),r=a.querySelector(".bg"),h=+r.getAttribute("height"),tl;
- try{tl=t.getComputedTextLength()}catch(e){tl=0}if(!tl){P[a.dataset.id]=null;return}var w=h*.98+tl+h*.5,x=+a.dataset.x,x0=a.dataset.a==="c"?x-w/2:a.dataset.a==="r"?x-w:x,y0=+a.getAttribute("transform").split(" ")[1].replace(")","");
+function fit(){svgs.forEach(function(svg){var P={};svg.querySelectorAll(".t3-n:not([data-fit])").forEach(function(a){var t=a.querySelector(".tx"),r=a.querySelector(".bg"),h=+r.getAttribute("height"),tl;
+ try{tl=t.getComputedTextLength()}catch(e){tl=0}if(!tl){P[a.dataset.id]=null;return}a.setAttribute("data-fit","1");var w=h*.98+tl+h*.5,x=+a.dataset.x,x0=a.dataset.a==="c"?x-w/2:a.dataset.a==="r"?x-w:x,y0=+a.getAttribute("transform").split(" ")[1].replace(")","");
  r.setAttribute("width",w.toFixed(1));a.setAttribute("transform","translate("+x0.toFixed(1)+" "+y0+")");a.querySelector(".bd").setAttribute("transform","translate("+(w-4).toFixed(1)+" 2)");P[a.dataset.id]=[x0+w/2,y0+h/2]});
- var old=JSON.parse(svg.dataset.pos);Object.keys(P).forEach(function(k){if(P[k])old[k]=P[k]});svg._p=old})}
+ var old=svg._p||JSON.parse(svg.dataset.pos);Object.keys(P).forEach(function(k){if(P[k])old[k]=P[k]});svg._p=old})}
 function linksOf(id){var o=[];ED.forEach(function(e){if(e[2]<ev)return;if(e[0]===id)o.push({o:e[1],lv:e[2],t:e[3],s:e[4]});else if(e[1]===id)o.push({o:e[0],lv:e[2],t:e[3],s:e[4]})});
  var ord=function(k){for(var g=0;g<GR.length;g++)if(GR[g][1].indexOf(N[k].k)>-1)return g;return 9};
  return o.sort(function(a,b){return ord(a.o)-ord(b.o)||b.lv-a.lv||N[a.o].n.localeCompare(N[b.o].n)})}
@@ -410,7 +411,9 @@ function curve(a,b,k){var dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,bend=
  return "M"+a[0].toFixed(1)+","+a[1].toFixed(1)+" Q"+mx.toFixed(1)+","+my.toFixed(1)+" "+b[0].toFixed(1)+","+b[1].toFixed(1)}
 function draw(pairs,mode){svgs.forEach(function(svg){var g=svg.querySelector(".t3-links"),P=svg._p||JSON.parse(svg.dataset.pos),h="";g.setAttribute("class","t3-links"+(mode?" "+mode:""));
  pairs.forEach(function(p,k){var a=P[p[0]],b=P[p[1]];if(!a||!b)return;h+='<path class="l'+p[2]+'" data-o="'+p[1]+'" data-a="'+p[0]+'" d="'+curve(a,b,k)+'"/>'});g.innerHTML=h})}
-function mark(ids,nums){root.classList.toggle("focus",!!ids);root.querySelectorAll(".t3-n").forEach(function(a){var i=a.dataset.id,on=!!ids&&ids.indexOf(i)>-1;a.classList.toggle("on",on);a.classList.toggle("sel",i===sel);
+function crop(){svgs.forEach(function(svg){if(!svg.classList.contains("n"))return;var vb=svg.dataset.vb||(svg.dataset.vb=svg.getAttribute("viewBox")),p=vb.split(" ").map(Number),nv=null;if(root.classList.contains("simple")&&!root.classList.contains("focus")){var P=JSON.parse(svg.dataset.pos),y=1e9;for(var k in P)if(k.indexOf("need/")===0)y=Math.min(y,P[k][1]);if(y<1e9){var top=Math.max(p[1],y-110);nv=[p[0],top,p[2],p[3]-(top-p[1])].join(" ")}}set(svg,nv||vb)})}
+function set(svg,v){if(svg.getAttribute("viewBox")===v)return;var r=svg.getBoundingClientRect(),h0=r.height;svg.setAttribute("viewBox",v);var d=svg.getBoundingClientRect().height-h0;if(h0&&d&&r.top<0)scrollBy(0,d)}
+function mark(ids,nums){root.classList.toggle("focus",!!ids);crop();root.querySelectorAll(".t3-n").forEach(function(a){var i=a.dataset.id,on=!!ids&&ids.indexOf(i)>-1;a.classList.toggle("on",on);a.classList.toggle("sel",i===sel);
  var n=nums&&nums[i];a.classList.toggle("num",!!n);a.querySelector(".bd text").textContent=n||""})}
 function chip(lv){return '<span class="t3-ev e'+lv+'">'+(lv===3?"Solid":lv===2?"Some":"Early")+'</span>'}
 function ico(k,c){var s='<svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true">';if(k==="mind"||k==="body")s+='<path transform="translate(13 13) rotate(28) scale(.42)" d="M0,-24 C15,-13 17,7 0,23 C-17,7 -15,-13 0,-24Z" fill="'+c+'"/>';
@@ -421,7 +424,7 @@ function ico(k,c){var s='<svg width="22" height="22" viewBox="0 0 26 26" aria-hi
  else s+='<path transform="translate(13 11)" d="M0,-10 L0,1 M0,1 C-2,6 -7,7 -10,11 M0,1 C1,6 0,9 1,12 M0,1 C3,5 8,6 10,10" stroke="#8A6A45" stroke-width="2.4" fill="none" stroke-linecap="round"/>';return s+'</svg>'}
 function setHash(id){try{history.replaceState(null,"",id?"#"+id.replace("/","-"):location.pathname+location.search)}catch(e){}}
 function select(id,keep){if(!N[id])return;if(sel===id&&!keep){reset();return}sel=id;feel=null;var n=N[id],ls=linksOf(id),nums={},ids=[id];
- ls.forEach(function(l,k){nums[l.o]=k+1;ids.push(l.o)});mark(ids,nums);draw(ls.map(function(l){return[id,l.o,l.lv]}),"");
+ ls.forEach(function(l,k){nums[l.o]=k+1;ids.push(l.o)});mark(ids,nums);fit();draw(ls.map(function(l){return[id,l.o,l.lv]}),"");
  var c3=ls.filter(function(l){return l.lv===3}).length,c2=ls.filter(function(l){return l.lv===2}).length,c1=ls.length-c3-c2;
  var h='<button type="button" class="x" data-home="1">Clear</button><h3>'+ico(n.k,n.c)+esc(n.n)+'</h3><p class="kd">'+KT[n.k]+'</p><p>'+esc(n.d)+'</p>';
  if(mine&&D.my&&D.my[id.slice(5)]!=null&&(n.k==="mind"||n.k==="body"))h+='<p class="td">On your last map: <b>'+D.my[id.slice(5)]+' of 10</b>.</p>';
@@ -433,7 +436,7 @@ function select(id,keep){if(!N[id])return;if(sel===id&&!keep){reset();return}sel
    h+='<p class="gh">'+g[0]+'</p><ol>'+part.map(function(l){return'<li data-o="'+l.o+'"><button type="button" data-go="'+l.o+'"><span class="num">'+nums[l.o]+'</span><span class="nm">'+esc(N[l.o].n)+'</span>'+chip(l.lv)+'</button><p>'+esc(l.t)+'</p><small>'+(/^See the /.test(l.s)?esc(l.s):"Source: "+esc(l.s))+'</small></li>'}).join("")+'</ol>'})}
  h+='<a class="go" href="'+R+n.u+'">Open '+esc(n.n)+' →</a>';panel.innerHTML=h;wire();setHash(id);dockOn(n.n,ls.length)}
 function showFeel(f){var F=A[f];if(!F)return;sel=null;feel=f;var nums={},ids=[];F.nd.forEach(function(i,k){if(N[i]){nums[i]=k+1;ids.push(i)}});(F.h||[]).forEach(function(d){if(N["door/"+d])ids.push("door/"+d)});
- mark(ids,nums);draw([],"");var o=A[F.o];
+ mark(ids,nums);fit();draw([],"");var o=A[F.o];
  var h='<button type="button" class="x" data-home="1">Clear</button><h3>'+ico(F.v>=0?"bright":"hard")+esc(F.n)+'</h3><p class="kd">From the feelings atlas</p><p>'+esc(F.d)+'</p>';
  if(o)h+='<div class="sw"><div><small>'+(F.v>=0?"Bright side":"Hard side")+'</small><b>'+esc(F.n)+'</b></div><div>⇄</div><button type="button" data-feel="'+F.o+'"><small>Its other side</small><b>'+esc(o.n)+'</b></button></div>';
  if(F.nd.length)h+='<p class="gh">'+(F.v>=0?"Needs that tend to come with it":"Needs that may sit behind it")+'</p><ol>'+F.nd.filter(function(i){return N[i]}).map(function(i){return'<li><button type="button" data-go="'+i+'"><span class="num">'+nums[i]+'</span><span class="nm">'+esc(N[i].n)+'</span></button></li>'}).join("")+'</ol>';
@@ -457,7 +460,9 @@ root.querySelectorAll(".t3-n").forEach(function(a){a.addEventListener("click",fu
  a.addEventListener("mouseleave",function(){if(sel||feel)return;drawAll()})});
 root.addEventListener("keydown",function(e){if(e.key==="Escape")reset()});
 root.querySelectorAll(".t3-ev-f button").forEach(function(b){b.addEventListener("click",function(){ev=+b.dataset.ev;root.querySelectorAll(".t3-ev-f button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});if(sel)select(sel,true);else if(!feel)drawAll()})});
-var ta=root.querySelector(".t3-all");if(ta)ta.addEventListener("click",function(){all=!all;ta.setAttribute("aria-pressed",all);if(!sel&&!feel)drawAll()});
+var tw=root.querySelector(".t3-whole");function whole(on){root.classList.toggle("simple",!on);crop();if(tw){tw.setAttribute("aria-pressed",on);tw.textContent=on?"Show only the needs":"Show the whole map"}fit();if(sel)select(sel,true);else if(!feel)drawAll()}
+if(tw)tw.addEventListener("click",function(){whole(root.classList.contains("simple"))});
+var ta=root.querySelector(".t3-all");if(ta)ta.addEventListener("click",function(){all=!all;ta.setAttribute("aria-pressed",all);if(all&&root.classList.contains("simple"))whole(true);if(!sel&&!feel)drawAll()});
 var fd=root.querySelector(".t3-find");if(fd)fd.addEventListener("change",function(){var v=fd.value;if(!v)return;if(v.indexOf("atlas:")===0)showFeel(v.slice(6));else select(v,true);toStage()});
 /* my tree: Your map scores, practices you have tried */
 function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}}
@@ -470,7 +475,7 @@ function applyMine(on){mine=on;root.classList.toggle("mine",on);root.querySelect
 function bindMine(){var t=panel.querySelector(".t3-mine");if(!t)return;if(!D.my&&!tried.length){t.outerHTML='<a class="go" href="'+R+'your-map.html">Draw your map to see your own tree →</a>';return}
  t.setAttribute("aria-pressed",mine);t.textContent=mine?"Showing my tree":"Show my tree";t.addEventListener("click",function(){applyMine(!mine);t.setAttribute("aria-pressed",mine);t.textContent=mine?"Showing my tree":"Show my tree"})}
 panel.dataset.home=panel.innerHTML;
-function start(){fit();var h=decodeURIComponent(location.hash.slice(1)).replace("-","/");if(N[h])select(h,true);else wire()}
+function start(){fit();crop();var h=decodeURIComponent(location.hash.slice(1)).replace("-","/");if(N[h])select(h,true);else wire()}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit();if(sel)select(sel,true)});start();
 window.addEventListener("hashchange",function(){var h=decodeURIComponent(location.hash.slice(1)).replace("-","/");if(N[h]&&h!==sel)select(h,true)});
 });
@@ -506,10 +511,10 @@ def widget(d, rel=""):
            f'<select class="t3-find" aria-label="Find on the tree, or start from a feeling">{opts}</select>'
            '<span class="lb">Evidence</span><span class="seg t3-ev-f" role="group" aria-label="Which links to show">'
            '<button type="button" data-ev="1" aria-pressed="true">All</button><button type="button" data-ev="2" aria-pressed="false">Some and solid</button><button type="button" data-ev="3" aria-pressed="false">Solid only</button></span>'
-           '<button type="button" class="tg t3-all" aria-pressed="false">Show every link</button></div>')
+           '<button type="button" class="tg t3-whole" aria-pressed="false">Show the whole map</button><button type="button" class="tg t3-all" aria-pressed="false">Show every link</button></div>')
     ne = len(d["edges"])
     home = ('<h3>How to read the tree</h3>'
-            f'<p>Everything on the map, on one tree. Tap any label: everything else fades, and only its links stay, as lines. There are {ne} links in all.</p>'
+            f'<p>It starts with the fourteen needs. <b>Tap one</b>: the feelings, practices and body routes linked to it appear, with lines. <b>Show the whole map</b> puts all 49 topics on the tree; there are {ne} links in all.</p>'
             + legend() +
             '<p style="font-size:.88rem;color:#6B6350;margin:12px 0 0">The line says how sure research is, not how strong the effect is. Numbers on the tree match the list here.</p>'
             '<p style="margin:14px 0 0"><button type="button" class="tg t3-mine" aria-pressed="false" style="border:1px solid #D9CCB0;background:#FFFDF8;border-radius:999px;padding:7px 13px;font:600 .84rem/1 &quot;Source Sans 3&quot;,system-ui,sans-serif;cursor:pointer">Show my tree</button></p>'
@@ -517,7 +522,7 @@ def widget(d, rel=""):
             '<p style="font-size:.8rem;color:#8A7A5A;margin:6px 0 0">Your tree uses Your map and the practices you have tried, on this device only.</p>')
     data = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     dock = '<div class="t3-dock" role="status"><b></b><button type="button" class="dt">Details ↓</button><button type="button" class="cl" aria-label="Clear">✕</button></div>'
-    return (f'<div class="t3" data-live="1" data-rel="{rel}">{CSS}{bar}<div class="t3-grid"><div class="t3-stage">{sw}{sn}</div>'
+    return (f'<div class="t3 simple" data-live="1" data-rel="{rel}">{CSS}{bar}<div class="t3-grid"><div class="t3-stage">{sw}{sn}</div>'
             f'<aside class="t3-p" aria-live="polite">{home}</aside></div>{dock}<script type="application/json" class="t3-data">{data}</script></div>')
 
 
@@ -536,7 +541,7 @@ def build_tree_page(d):
     i = s.index('<section class="blk"><div class="wrap"><div class="t'); j = s.index("</section>", i) + len("</section>")
     s = s[:i] + '<section class="blk"><div class="wrap">' + widget(d) + '</div></section>' + s[j:]
     # the page script: swap the old tree script for the new one
-    s = re.sub(r'<script>\(function\(\)\{\ndocument\.querySelectorAll\("\.t[23]".*?\}\)\(\);</script>', lambda m: JS, s, count=1, flags=re.S)
+    s = re.sub(r'<script>\(function\(\)\{\ndocument\.querySelectorAll\("\.t[23](?:\[data-live\])?".*?\}\)\(\);</script>', lambda m: JS, s, count=1, flags=re.S)
     if JS[:80] not in s:
         s = s.replace("</main>", JS + "</main>", 1)
     why = ('<p class="txt rv">A tree is a simple picture of something true about wellbeing: what you see above ground rests on what you do not see. Feelings come first, like the weather around a tree. Under them sit needs: of the mind in the crown, of the body on the low branches. Between them, in the trunk, run the routes by which body and mind talk. The fruit is what helps. The roots are what shaped you.</p>'
@@ -551,12 +556,12 @@ def build_tree_page(d):
 
 def patch_home(d):
     s = open("index.html", encoding="utf-8").read()
-    new = ('<!--t2--><p class="t3-intro"><b>The whole map on one tree.</b> Tap anything on it: only its links stay, and the list next to it (under it, on a phone) says what each link means and how sure research is.</p>'
+    new = ('<!--t2--><p class="t3-intro">It starts with the fourteen needs. Tap one: the feelings, practices and body routes linked to it appear, and the list beside it says what each link means and how sure research is.</p>'
            + widget(d) + '<style>#top .wrap{grid-template-columns:minmax(0,1fr)!important}#top .wrap>div:first-child{max-width:760px}#treebox{display:block!important;order:1!important;width:100%;margin-top:34px}'
            '#treebox .t3-intro{font-size:1.05rem;margin:0 0 14px;max-width:760px}</style><!--/t2-->')
     s, n = re.subn(r"<!--t2-->.*?<!--/t2-->", lambda _m: new, s, count=1, flags=re.S)
     assert n == 1
-    s = re.sub(r'<script>\(function\(\)\{\ndocument\.querySelectorAll\("\.t[23]".*?\}\)\(\);</script>', lambda m: JS, s, count=1, flags=re.S)
+    s = re.sub(r'<script>\(function\(\)\{\ndocument\.querySelectorAll\("\.t[23](?:\[data-live\])?".*?\}\)\(\);</script>', lambda m: JS, s, count=1, flags=re.S)
     if JS[:80] not in s:
         s = s.replace("</main>", JS + "</main>", 1)
     open("index.html", "w", encoding="utf-8").write(s)
