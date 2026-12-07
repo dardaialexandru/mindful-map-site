@@ -324,9 +324,9 @@ CSS = r'''<style>
 .t3-bar select{border:1px solid #D9CCB0;background:#FFFDF8;border-radius:10px;padding:7px 10px;font:600 .84rem/1.1 var(--f);color:var(--ink);max-width:100%}
 .t3-bar .lb{font:700 .68rem/1 var(--f);letter-spacing:.12em;text-transform:uppercase;color:#8A7A5A}
 .t3-stage{position:relative;border-radius:22px;background:linear-gradient(#F3F5F4,#F7F1E4 32%,#F7F1E4);border:1px solid #E6DCC6;padding:8px;overflow:hidden}
-.t3-svg{display:block;width:100%;height:auto;font-family:inherit}
-.t3-svg.n{display:none}
-@media(max-width:700px){.t3-svg.w{display:none}.t3-svg.n{display:block}.t3-stage{padding:4px;border-radius:16px}}
+.t3 .t3-svg{display:block;width:100%!important;max-width:none!important;height:auto;font-family:inherit}.t3 .t3-p svg,.t3 .t3-leg svg{width:22px!important;height:22px!important;max-width:none!important}.t3 .t3-lines svg{width:34px!important;height:10px!important;max-width:none!important}
+.t3 .t3-svg.n{display:none}
+@media(max-width:700px){.t3 .t3-svg.w{display:none}.t3 .t3-svg.n{display:block}.t3-stage{padding:4px;border-radius:16px}}
 .t3-cap{font-weight:700;font-size:13.5px;letter-spacing:.13em;fill:#9A8A68}.t3-svg.n .t3-cap{font-size:10.5px;letter-spacing:.11em}
 .t3-cap.c{fill:#6F8C67}.t3-cap.s{fill:#F6E3BC}
 .t3-n{cursor:pointer;outline:none}
@@ -551,7 +551,9 @@ def build_tree_page(d):
 
 def patch_home(d):
     s = open("index.html", encoding="utf-8").read()
-    new = '<!--t2-->' + hero_widget(d) + '<!--/t2-->'
+    new = ('<!--t2--><p class="t3-intro"><b>The whole map on one tree.</b> Tap anything on it: only its links stay, and the list next to it (under it, on a phone) says what each link means and how sure research is.</p>'
+           + widget(d) + '<style>#top .wrap{grid-template-columns:minmax(0,1fr)!important}#top .wrap>div:first-child{max-width:760px}#treebox{display:block!important;order:1!important;width:100%;margin-top:34px}'
+           '#treebox .t3-intro{font-size:1.05rem;margin:0 0 14px;max-width:760px}</style><!--/t2-->')
     s, n = re.subn(r"<!--t2-->.*?<!--/t2-->", lambda _m: new, s, count=1, flags=re.S)
     assert n == 1
     s = re.sub(r'<script>\(function\(\)\{\ndocument\.querySelectorAll\("\.t[23]".*?\}\)\(\);</script>', lambda m: JS, s, count=1, flags=re.S)
