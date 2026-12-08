@@ -71,3 +71,11 @@ only after the illustrated pages are covered (add them to the translator and tes
 - The pattern check compares the week before the period with days 6-12 per finished cycle (needs 2+ cycles with 2+ check-ins in each stretch) and says "no steady link" when the direction varies. No predictions of mood, no cycle syncing (BMJ 2026). Care card never diagnoses; summary/CSV for a doctor made on device, notes excluded unless ticked.
 - Good moments are kept apart from check-ins so patterns are not tilted. Crisis words in a good moment are not saved; the help card shows instead.
 - Test helpers: /tmp/cy.py (flow), /tmp/cyshots.py (screenshots).
+
+## Notes reader, own tags, markers, cycle pages (2026-12-08)
+- illustrated/read_build.py writes /read.js (EN/RO/ES word lists, 21 topics, cycle symptoms, negation guard, stopwords) and runs a node self-test (25 cases). Suggest-and-tap only; never infers mood. Fetched by space.js (TMM.reader) only when a note is typed or the Changes tab opens. Edit lists there, then rerun it.
+- space.js: 9 new topics under "More topics" (family, conflict, pain, alcohol, caffeine, loss, meaning, change, weather); own tags (entry.ct, max 4); live "I noticed" chips; store.marks/addMark/removeMark (tmm-marks) shown on the timeline; importAll merges tmm-marks; wipe clears it.
+- harmony_build.py: "Your own tags" dimension (ct) and tg links for all topics.
+- illustrated/life_build.py: journal tab "Changes and notes" (#life): markers with before/after (14 days each side, needs 4 check-ins each) and the notes reader (topics, recurring words, names, undo).
+- illustrated/cycle_pages.py: cycle.html, cycle-mood, cycle-sleep, cycle-thinking, cycle-pain-iron, cycle-pill, cycle-movement, perimenopause (sourced; menu, contents, sitemap, search). Cycle tab links to them; quick row has "Something changed". Corrected cycle tab text about Romans 2012 to the verified wording.
+- Rebuild order: read_build, cycle_pages, journal_build, pages_v2 contents 404, nav_v2, search_index. Tests: /tmp/lf.py, sy.py, hs.py plus jt/je/cy.

@@ -109,3 +109,15 @@ textarea.sp-in{resize:vertical;min-height:5em}.sp-in:focus{outline:0;border-colo
 .ci-cx button:focus-visible{outline:3px solid #C79A3B;outline-offset:2px}
 
 .jr-e .tg span.cx{background:#E4EBDC;border-color:#BFD0B4}
+
+/* more topics, the notes reader's suggestions, and the person's own tags */
+.ci-tags{margin-top:7px}.ci-tags .ci-moreb{border-style:solid;border-color:transparent;color:var(--soft,#6B6350);text-decoration:underline;background:transparent;padding:6px 8px}
+.ci-sug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0;font-size:.84rem;color:var(--soft,#6B6350)}.ci-sug:empty{display:none}
+.ci-sug button{font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;border:1.5px dashed #C79A3B;background:#FFF9E8;color:var(--ink);border-radius:999px;padding:5px 11px}
+.ci-sug button:hover{background:#FBF0CB}.ci-sug small{flex:0 0 100%;font-size:.76rem}
+.ci-ownt{display:flex;gap:8px;align-items:center;margin:12px 0 0}.ci-ownt input{flex:1 1 auto;max-width:340px;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink);min-width:0}
+.ci-ownt input:focus{outline:0;border-color:var(--gold)}.ci-oadd{font:inherit;font-weight:700;cursor:pointer;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px}
+.ci-ochips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}.ci-ochips:empty{display:none}.ci-ochips small{font-size:.76rem;color:var(--soft,#6B6350)}
+.ci-ochips button{font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;border:1.5px dashed var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 11px}
+.ci-ochips button.on{border-style:solid;border-color:#5E7F5A;background:#E4EBDC}
+.ci-sug button:focus-visible,.ci-ochips button:focus-visible,.ci-oadd:focus-visible,.ci-moreb:focus-visible{outline:3px solid #C79A3B;outline-offset:2px}

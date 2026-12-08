@@ -96,10 +96,12 @@ CYCLE_HTML = (
     '<div class="jl-2" style="margin-top:30px"><div><h3 style="margin:0 0 8px;font-size:1.25rem">Symptoms you noted</h3><div class="jl-card" id="cy-sym"></div></div>'
     '<div><h3 style="margin:0 0 8px;font-size:1.25rem">What else stands out</h3><div class="jl-card" id="cy-else"></div></div></div>'
     '<h3 style="margin:30px 0 8px;font-size:1.25rem">Take it to a doctor</h3><div class="jl-card" id="cy-doc"></div>'
+    '<h3 style="margin:30px 0 8px;font-size:1.25rem">Read the research</h3><div class="jl-card"><p style="margin:0 0 10px">Short pages with sources, in plain words: what is normal, and what studies do and do not show.</p>'
+    '<div class="hs-links"><a href="cycle.html">Your cycle: the basics →</a><a href="cycle-mood.html">Mood →</a><a href="cycle-sleep.html">Sleep →</a><a href="cycle-thinking.html">Thinking and memory →</a><a href="cycle-pain-iron.html">Pain, heavy periods and iron →</a><a href="cycle-pill.html">The pill and mood →</a><a href="cycle-movement.html">Movement →</a><a href="perimenopause.html">The years before menopause →</a></div></div>'
     '<h3 style="margin:30px 0 8px;font-size:1.25rem">What this can and cannot tell you</h3>'
     '<div class="jl-card"><ul style="margin:0;padding-left:20px;display:grid;gap:8px">'
-    '<li><b>Your cycle does not move everyone’s mood.</b> In a review of 47 studies that followed women day by day, only a small share found that a bad mood went with the days before the period, and many found no link at all. That is why this page checks <i>your</i> notes, cycle by cycle, and says so when there is nothing steady.</li>'
-    '<li><b>Memory is a poor witness.</b> Women who were sure their mood fell before their period often did not show it in their daily notes. Writing it down the same day is what makes a pattern believable, to you and to a doctor.</li>'
+    '<li><b>Your cycle does not move everyone’s mood.</b> A review of 47 studies that followed women day by day did not find clear evidence of a general premenstrual mood pattern, and the studies differed too much to pool. That is why this page checks <i>your</i> notes, cycle by cycle, and says so when there is nothing steady.</li>'
+    '<li><b>Memory is a poor witness.</b> Looking back is an unreliable way to tell, which is why a diagnosis needs daily ratings over at least two cycles. Writing it down the same day is what makes a pattern believable, to you and to a doctor.</li>'
     '<li><b>Some people do have a strong, steady pattern.</b> For about 3 to 8 in 100 people who menstruate it is severe enough to be a recognised condition, and it can be treated. Only a doctor can say what it is. Diagnosis needs daily ratings over at least two cycles, which is what this journal helps you gather.</li>'
     '<li><b>No predictions of how you will feel, and no “cycle syncing”.</b> In 2026 The BMJ argued that neither tracking nor matching food and exercise to cycle phases has been convincingly shown to improve health. Here the cycle is one more thing you can look at, next to sleep, people, places and needs.</li>'
     '<li><b>Tracking is not treatment.</b> If watching your cycle or mood makes you more anxious, stop and turn it off. There are no streaks to keep.</li></ul></div>'
@@ -134,6 +136,7 @@ var cyOn=function(){return S.cyOn()};
 var open=null,wave={},qmsg="",cmsg="";
 function quick(){var h='',on=cyOn();
  h+='<button type="button" class="jq-b" data-q="good" aria-expanded="'+(open==="good")+'"><i aria-hidden="true">✦</i><div><b>A good moment</b><span>One tap. Keep what went well.</span></div></button>';
+ h+='<a class="jq-b" href="#life"><i aria-hidden="true">⟳</i><div><b>Something changed</b><span>A medicine, a move, a job: mark the day.</span></div></a>';
  h+='<button type="button" class="jq-b" data-q="wave" aria-expanded="'+(open==="wave")+'"><i aria-hidden="true">≈</i><div><b>Thoughts racing?</b><span>Get it out, sort it, one next step.</span></div></button>';
  if(on)h+='<button type="button" class="jq-b" data-q="start"><i aria-hidden="true">●</i><div><b>My period started today</b><span>One tap. Your cycle days follow.</span></div></button>';
  $("jq").innerHTML=h;

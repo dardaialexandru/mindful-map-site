@@ -11,13 +11,13 @@ PARTS = [("The map", [("The tree: everything in one picture", "tree.html"), ("Ho
          ("3 · Body and mind", [("How body and mind talk", "mindbody.html")]),
          ("4 · What helps", [("What helps: twelve practices", "doors.html"), ("The calm check: viral tricks vs evidence", "calm-check.html")]),
          ("Roots", [("What you were given", "background.html"), ("Life around you", "life.html"), ("Soul", "soul.html")]),
-         ("Your journal", [("Today", "journal.html#today"), ("Your space", "journal.html#space"), ("Patterns", "journal.html#patterns"), ("Experiments", "journal.html#try"), ("Your week", "journal.html#week"), ("Score your needs", "your-map.html"), ("Ten-minute sessions", "sessions.html"), ("A guided reflection", "guide.html")]),
+         ("Your journal", [("Today", "journal.html#today"), ("Your space", "journal.html#space"), ("Patterns", "journal.html#patterns"), ("Changes and notes", "journal.html#life"), ("Your cycle", "cycle.html"), ("Experiments", "journal.html#try"), ("Your week", "journal.html#week"), ("Score your needs", "your-map.html"), ("Ten-minute sessions", "sessions.html"), ("A guided reflection", "guide.html")]),
          ("About", [("How we know", "how-we-know.html"), ("Search in your own words", "search.html"), ("Privacy", "privacy.html"), ("Get help now", "help.html")])]
 
 
 def section(path):
     p = path.replace("\\", "/")
-    if p in ("journal.html", "sessions.html", "your-map.html", "guide.html") or p.startswith("session/"): return "space"
+    if p in ("journal.html", "sessions.html", "your-map.html", "guide.html", "cycle.html", "cycle-mood.html", "cycle-sleep.html", "cycle-thinking.html", "cycle-pain-iron.html", "cycle-pill.html", "cycle-movement.html", "perimenopause.html") or p.startswith("session/"): return "space"
     if p == "index.html": return "start"
     if p == "how-we-know.html": return "know"
     if p in ("tree.html", "tree-3d.html", "connections.html", "feelings.html", "atlas.html", "bodymap.html", "needs.html", "mindbody.html", "doors.html", "need-check.html", "calm-check.html", "life.html", "background.html", "soul.html") \

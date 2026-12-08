@@ -17,7 +17,11 @@
   var SESS = { tense: ["When your mind won't settle", "session/tense.html"], flat: ["When everything feels flat", "session/flat.html"], lonely: ["When you feel alone", "session/lonely.html"] };
   var TAGS = [["sleep", "Sleep", "need/sleep"], ["move", "Movement", "need/movement"], ["food", "Food", "need/food"], ["out", "Outdoors and light", "need/rhythm-light"],
     ["people", "People", "need/belonging"], ["partner", "Partner", "need/intimacy"], ["work", "Work", "need/recognition"], ["money", "Money", "need/stability"],
-    ["home", "Home", "need/safe-place"], ["health", "Body and health", "feel/pain"], ["screens", "Screens", "life"], ["making", "Making or learning", "need/creativity"]];
+    ["home", "Home", "need/safe-place"], ["health", "Body and health", "feel/pain"], ["screens", "Screens", "life"], ["making", "Making or learning", "need/creativity"],
+    /* more topics, shown under "More topics": each has research behind it on the map */
+    ["family", "Family and children", "need/belonging"], ["conflict", "Conflict or hurt", "need/belonging"], ["pain", "Pain", "feel/pain"], ["alcohol", "Alcohol", "life"], ["caffeine", "Coffee and caffeine", "life"],
+    ["loss", "Loss or grief", "emotion/grief"], ["meaning", "Faith, purpose, giving", "need/meaning"], ["change", "A big change", "need/stability"], ["weather", "Weather", "need/rhythm-light"]];
+  var TAGS_SHOWN = 12;
   var TAG = {}; TAGS.forEach(function (t) { TAG[t[0]] = { n: t[1], page: t[2] } });
   /* context of a moment: the dimensions of the harmony space (layer, place, company, doing, choice). Time is saved by itself. */
   var CTX = [
@@ -74,6 +78,12 @@
     good: function () { return load("tmm-good", []) },
     addGood: function (g) { var l = S.good(); g.id = uid(); g.t = g.t || Date.now(); l.push(g); var ok = save("tmm-good", l.slice(-1500)); tell(); return ok ? g : null },
     removeGood: function (id) { var ok = save("tmm-good", S.good().filter(function (x) { return x.id !== id })); tell(); return ok },
+    /* something changed (a new medicine or pill, a move, a job, a loss): a marker on the timeline, so before and after can be looked at */
+    marks: function () { return load("tmm-marks", []) },
+    addMark: function (m) { var l = S.marks(); m.id = uid(); m.t = m.t || Date.now(); l.push(m); var ok = save("tmm-marks", l.slice(-300)); tell(); return ok ? m : null },
+    removeMark: function (id) { var ok = save("tmm-marks", S.marks().filter(function (x) { return x.id !== id })); tell(); return ok },
+    /* the person's own tags (a name, a hobby, anything), with how often each is used */
+    ctags: function () { var c = {}; S.all().forEach(function (x) { (x.ct || []).forEach(function (t) { c[t] = (c[t] || 0) + 1 }) }); return Object.keys(c).map(function (t) { return { t: t, n: c[t] } }).sort(function (a, b) { return b.n - a.n }) },
     plans: function () { return load(PLAN, []) },
     addPlan: function (p) { var l = S.plans(); p.id = uid(); p.t = Date.now(); l.push(p); save(PLAN, l.slice(-200)); return p },
     setPlan: function (id, patch) { var l = S.plans(); l.forEach(function (x) { if (x.id === id) for (var k in patch) x[k] = patch[k] }); save(PLAN, l) },
@@ -89,6 +99,7 @@
       load("tmm-breath-log", []).forEach(function (x) { out.push({ t: x.d, kind: "practice", slug: "breathing", a: x.a, b: x.b, f: {} }) });
       load("tmm-map", []).forEach(function (x) { out.push({ t: x.d, kind: "map", v: x.v }) });
       S.good().forEach(function (x) { out.push({ t: x.t, kind: "good", id: x.id, k: x.k || "", w: x.w || "" }) });
+      S.marks().forEach(function (x) { out.push({ t: x.t, kind: "mark", id: x.id, k: x.k || "", w: x.w || "" }) });
       if (S.cyOn()) S.starts().forEach(function (x) { out.push({ t: x.t + 12 * 36e5, kind: "period", id: x.id }) });
       return out;
     },
@@ -102,7 +113,7 @@
       var n = 0;
       Object.keys(o.data).forEach(function (k) {
         if (k.indexOf("tmm-") !== 0 || typeof o.data[k] !== "string") return;
-        if (k === KEY || k === PLAN || k.indexOf("tmm-log-") === 0 || k === "tmm-breath-log" || k === "tmm-map" || k === "tmm-exp" || k === "tmm-review" || k === "tmm-good" || k === "tmm-cycle") {   /* merge lists, keep both */
+        if (k === KEY || k === PLAN || k.indexOf("tmm-log-") === 0 || k === "tmm-breath-log" || k === "tmm-map" || k === "tmm-exp" || k === "tmm-review" || k === "tmm-good" || k === "tmm-cycle" || k === "tmm-marks") {   /* merge lists, keep both */
           var cur = load(k, []), inc = JSON.parse(o.data[k]); if (!Array.isArray(inc)) return;
           var seen = {}; cur.forEach(function (x) { seen[(x.id || "") + "|" + (x.t || x.d)] = 1 });
           inc.forEach(function (x) { var s = (x.id || "") + "|" + (x.t || x.d); if (!seen[s]) { cur.push(x); n++ } });
@@ -129,9 +140,14 @@
   }
   function download(name, text, type) { var b = new Blob([text], { type: type || "application/json" }), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove() }, 1000) }
 
+  /* the notes reader (read.js, about 20 KB) is fetched only when someone starts writing a note or opens the notes panel */
+  var readQ = null;
+  function loadReader(cb) { if (window.TMM_READ) { cb(); return } if (readQ) { readQ.push(cb); return } readQ = [cb]; var sc = document.createElement("script"); sc.src = root + "read.js"; sc.onload = function () { var q = readQ; readQ = null; q.forEach(function (f) { f() }) }; sc.onerror = function () { readQ = null }; document.head.appendChild(sc) }
+  function cap(t) { t = String(t || ""); return t.charAt(0).toUpperCase() + t.slice(1) }
+  function tagBtn(t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="false">' + esc(t[1]) + '</button>' }
   /* ---------- the check-in: a pad (how pleasant x how much energy), then the precise word ---------- */
   function checkin(host, opt) {
-    opt = opt || {}; var st = { v: null, e: null, w: "", tags: [], sy: [], note: "", c: {} };
+    opt = opt || {}; var st = { v: null, e: null, w: "", tags: [], ct: [], sy: [], note: "", c: {} };
     var full = !opt.compact;
     host.classList.add("ci");
     host.innerHTML =
@@ -146,9 +162,12 @@
       (full && S.cyOn() ? '<div class="ci-step ci-sc" hidden><p class="ci-q2">Your body today <small>Optional. Your cycle days come from the dates your periods started.</small></p>' +
         '<div class="ci-cx" data-k="bl" role="group" aria-label="Bleeding today"><span>Bleeding today</span>' + BL.map(function (o) { return '<button type="button" data-v="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + '</button>' }).join("") + '</div>' +
         '<div class="ci-cx ci-sy" role="group" aria-label="Symptoms"><span>Symptoms</span>' + SY.map(function (o) { return '<button type="button" data-s="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + '</button>' }).join("") + '</div></div>' : '') +
-      (full ? '<div class="ci-step ci-s3" hidden><p class="ci-q2">What is part of it? <small>Optional. Pick any.</small></p><div class="ci-tags" role="group" aria-label="What is part of it">' +
-        TAGS.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="false">' + esc(t[1]) + '</button>' }).join("") + '</div>' +
-        '<textarea class="ci-note" rows="2" maxlength="2000" placeholder="A note, if you want: what happened, what helped" aria-label="A note"></textarea></div>' : '') +
+      (full ? '<div class="ci-step ci-s3" hidden><p class="ci-q2">What is part of it? <small>Optional. Pick any, or write below and tap what I notice.</small></p><div class="ci-tags" role="group" aria-label="What is part of it">' +
+        TAGS.slice(0, TAGS_SHOWN).map(tagBtn).join("") + '<button type="button" class="ci-moreb" aria-expanded="false">More topics ▾</button></div>' +
+        '<div class="ci-tags ci-tagsmore" role="group" aria-label="More topics" hidden>' + TAGS.slice(TAGS_SHOWN).map(tagBtn).join("") + '</div>' +
+        '<textarea class="ci-note" rows="2" maxlength="2000" placeholder="A note, if you want: what happened, what helped. Any language." aria-label="A note"></textarea>' +
+        '<div class="ci-sug" aria-live="polite"></div>' +
+        '<div class="ci-ownt"><input type="text" class="ci-ot" maxlength="24" placeholder="Your own tag: a name, a hobby, anything" aria-label="Your own tag"><button type="button" class="ci-oadd">Add</button></div><div class="ci-ochips"></div></div>' : '') +
       '<div class="ci-act" hidden><button type="button" class="ci-save">' + esc(opt.saveLabel || "Save to my journal") + '</button><span class="ci-msg" role="status"></span></div>' +
       '<div class="ci-out" hidden></div>';
     var pad = host.querySelector(".ci-pad"), dot = host.querySelector(".ci-dot"), rv = host.querySelector(".ci-rv"), re = host.querySelector(".ci-re");
@@ -186,12 +205,43 @@
       if (on) st.c[k] = v; else delete st.c[k]; row.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", on && x === b) }) }) });
     var syb = host.querySelector(".ci-sy");
     if (syb) syb.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; var t = b.getAttribute("data-s"), i = st.sy.indexOf(t); if (i > -1) st.sy.splice(i, 1); else st.sy.push(t); b.setAttribute("aria-pressed", i < 0) });
-    var tg = host.querySelector(".ci-tags");
-    if (tg) tg.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; var t = b.getAttribute("data-t"), i = st.tags.indexOf(t); if (i > -1) st.tags.splice(i, 1); else st.tags.push(t); b.setAttribute("aria-pressed", i < 0) });
+    host.querySelectorAll(".ci-tags").forEach(function (tg) { tg.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b || b.classList.contains("ci-moreb")) return; var t = b.getAttribute("data-t"); if (!t) return; var i = st.tags.indexOf(t); if (i > -1) st.tags.splice(i, 1); else st.tags.push(t); b.setAttribute("aria-pressed", i < 0); suggest() }) });
+    var moreb = host.querySelector(".ci-moreb"), morebox = host.querySelector(".ci-tagsmore");
+    function openMore(open) { if (!moreb) return; morebox.hidden = !open; moreb.setAttribute("aria-expanded", open); moreb.textContent = open ? "Fewer topics ▴" : "More topics ▾" }
+    if (moreb) moreb.addEventListener("click", function () { openMore(morebox.hidden) });
+    /* the notes reader: suggests topics (and, with cycle tracking on, body symptoms) from what is written; one tap accepts, nothing is added alone */
+    var noteEl = host.querySelector(".ci-note"), sug = host.querySelector(".ci-sug"), sugTimer = null, ochips = host.querySelector(".ci-ochips"), oin = host.querySelector(".ci-ot");
+    function suggest() {
+      if (!noteEl || !sug) return;
+      if (!window.TMM_READ) { loadReader(suggest); return }
+      var R = window.TMM_READ, txt = noteEl.value, items = [];
+      R.topics(txt).forEach(function (id) { if (st.tags.indexOf(id) < 0 && TAG[id]) items.push(["t", id, TAG[id].n]) });
+      if (S.cyOn()) R.syms(txt).forEach(function (k) { if (st.sy.indexOf(k) < 0 && SYN[k]) items.push(["s", k, SYN[k]]) });
+      S.ctags().forEach(function (o) { if (st.ct.indexOf(o.t) < 0 && R.has(txt, o.t)) items.push(["o", o.t, cap(o.t)]) });
+      sug.innerHTML = items.length ? '<span>I noticed:</span> ' + items.slice(0, 8).map(function (x) { return '<button type="button" data-st="' + x[0] + '" data-id="' + esc(x[1]) + '">+ ' + esc(x[2]) + '</button>' }).join("") + '<small>Tap to add. It is only a word list: you decide.</small>' : "";
+    }
+    if (noteEl) { noteEl.addEventListener("input", function () { clearTimeout(sugTimer); sugTimer = setTimeout(suggest, 350) }); noteEl.addEventListener("focus", function () { loadReader(function () { }) }) }
+    if (sug) sug.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button"); if (!b) return; var kind = b.getAttribute("data-st"), id = b.getAttribute("data-id");
+      if (kind === "t") { var tb = host.querySelector('.ci-tags button[data-t="' + id + '"]'); if (tb) { if (tb.closest(".ci-tagsmore")) openMore(true); tb.click() } }
+      else if (kind === "s") { var sb = host.querySelector('.ci-sy button[data-s="' + id + '"]'); if (sb) sb.click() }
+      else if (kind === "o") addOwn(id);
+      suggest();
+    });
+    function ownDraw() {
+      if (!ochips) return;
+      var used = S.ctags().filter(function (o) { return st.ct.indexOf(o.t) < 0 }).slice(0, 4);
+      ochips.innerHTML = st.ct.map(function (t) { return '<button type="button" class="on" data-o="' + esc(t) + '" aria-label="Remove ' + esc(t) + '">' + esc(cap(t)) + ' ✕</button>' }).join("") +
+        (used.length ? '<small>Used before:</small>' + used.map(function (o) { return '<button type="button" data-a="' + esc(o.t) + '">+ ' + esc(cap(o.t)) + '</button>' }).join("") : "");
+    }
+    function addOwn(raw) { var t = String(raw || "").trim().toLowerCase().replace(/\s+/g, " ").slice(0, 24); if (!t || st.ct.indexOf(t) > -1 || st.ct.length >= 4) return; st.ct.push(t); ownDraw() }
+    if (ochips) ochips.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; if (b.hasAttribute("data-o")) { st.ct.splice(st.ct.indexOf(b.getAttribute("data-o")), 1); ownDraw() } else if (b.hasAttribute("data-a")) addOwn(b.getAttribute("data-a")) });
+    var oadd = host.querySelector(".ci-oadd");
+    if (oadd) { oadd.addEventListener("click", function () { addOwn(oin.value); oin.value = ""; oin.focus() }); oin.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); addOwn(oin.value); oin.value = "" } }); ownDraw() }
     host.querySelector(".ci-save").addEventListener("click", function () {
       if (st.v == null) return;
       var n = host.querySelector(".ci-note"); st.note = n ? n.value.trim() : "";
-      var rec = { v: +st.v.toFixed(2), e: +st.e.toFixed(2), w: st.w, tags: st.tags.slice(), note: st.note, src: opt.src || "check-in" }; if (st.sy.length) rec.sy = st.sy.slice(); if (Object.keys(st.c).length) rec.c = JSON.parse(JSON.stringify(st.c));
+      var rec = { v: +st.v.toFixed(2), e: +st.e.toFixed(2), w: st.w, tags: st.tags.slice(), note: st.note, src: opt.src || "check-in" }; if (st.ct.length) rec.ct = st.ct.slice(); if (st.sy.length) rec.sy = st.sy.slice(); if (Object.keys(st.c).length) rec.c = JSON.parse(JSON.stringify(st.c));
       if (rec.c && rec.c.bl === "start") S.addStart(Date.now());
       var en = S.add(rec);
       var msg = host.querySelector(".ci-msg");
@@ -218,5 +268,5 @@
     return '<div class="ci-help" role="alert"><b>Please talk to someone now.</b> You do not have to carry this alone. Emergency <a href="tel:112">112</a> · Spain <a href="tel:024">024</a> · Romania <a href="tel:0374456420">0374 456 420</a> · <a href="' + rel + 'help.html">all help lines →</a></div>';
   }
 
-  window.TMM = { bl: BL, sy: SY, syn: SYN, ctx: CTX, cx: CX, store: S, checkin: checkin, after: after, words: W, word: WORD, tags: TAGS, tag: TAG, sessions: SESS, quad: quad, QN: QN, QC: QC, colourOf: colourOf, crisis: crisis, helpCard: helpCard, ics: ics, download: download, esc: esc, root: root };
+  window.TMM = { bl: BL, sy: SY, syn: SYN, ctx: CTX, cx: CX, store: S, checkin: checkin, after: after, words: W, word: WORD, tags: TAGS, tagsShown: TAGS_SHOWN, tag: TAG, cap: cap, reader: loadReader, sessions: SESS, quad: quad, QN: QN, QC: QC, colourOf: colourOf, crisis: crisis, helpCard: helpCard, ics: ics, download: download, esc: esc, root: root };
 })();

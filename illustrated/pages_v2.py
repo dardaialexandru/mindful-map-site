@@ -306,7 +306,7 @@ PARTS = [   # (roman, name, line, colour, chapters (number, title, href, old cha
     ("VI", "The map · Roots", "What shapes you before and beyond your own choices.", "#723F46",
      [("9", "What you were given", "background.html", ["12"]), ("10", "Life around you", "life.html", ["life"]), ("11", "Soul", "soul.html", [])], [("How it all connects, as a list", "connections.html")]),
     ("VII", "Your journal", "The map, applied to you: note, see, understand, try, review.", "#6A5BA0",
-     [("12", "Your journal", "journal.html", []), ("13", "Ten-minute sessions", "sessions.html", []), ("14", "Score your needs", "your-map.html", [])], [("A guided reflection", "guide.html")]),
+     [("12", "Your journal", "journal.html", []), ("13", "Ten-minute sessions", "sessions.html", []), ("14", "Score your needs", "your-map.html", []), ("15", "Your cycle, with the research", "cycle.html", [])], [("Mood across the cycle", "cycle-mood.html"), ("Sleep and your cycle", "cycle-sleep.html"), ("Thinking and memory across the cycle", "cycle-thinking.html"), ("Pain, heavy periods and iron", "cycle-pain-iron.html"), ("The pill and mood", "cycle-pill.html"), ("Movement across the cycle", "cycle-movement.html"), ("The years before menopause", "perimenopause.html"), ("A guided reflection", "guide.html")]),
 ]
 
 
@@ -604,7 +604,7 @@ def build_404():
     h = hero("PAGE NOT FOUND", "This path leads nowhere", "The page you are looking for is not here. The map, however, still is." + css + form, art_404())
     b = sec("", "Three ways back onto the map", "",
             '<div class="pv-tiles"><a class="pv-tile rv" href="index.html"><small>Start</small><b>Every feeling has two sides</b><span>Find your side, and what keeps it or what may sit behind it.</span></a>'
-            '<a class="pv-tile rv" href="contents.html"><small>Contents</small><b>The whole map</b><span>Seven parts and fourteen chapters, in reading order.</span></a>'
+            '<a class="pv-tile rv" href="contents.html"><small>Contents</small><b>The whole map</b><span>Seven parts and fifteen chapters, in reading order.</span></a>'
             '<a class="pv-tile rv" href="help.html" style="--ic:#9A3B32"><small>Get help</small><b>Need to talk now?</b><span>Emergency and crisis lines in Spain, Romania and Germany.</span></a></div>')
     shell("404.html", "Page not found | The Mindful Map", "The page you are looking for is not here. Search the map, or start again from the beginning.",
           ("#8A6420", "#F0E4C4", "#5E4416"), h, b, robots="noindex", sbar=False, absolute=True,
