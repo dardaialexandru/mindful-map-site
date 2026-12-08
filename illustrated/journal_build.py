@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 os.chdir(os.path.join(os.path.dirname(__file__), ".."))
 import space_build as SB
 import harmony_build as HB
+import cycle_build as CB
 from yourmap import need_data
 
 E = html.escape
@@ -173,6 +174,7 @@ function weekDraw(){var M=moments(),now=Date.now(),a=M.filter(function(x){return
  var h='<div class="jl-wk"><div><b>'+a.length+'</b><small>check-ins on '+Object.keys(days).length+' day'+(Object.keys(days).length>1?"s":"")+'</small></div><div><b>'+pa+' of '+a.length+'</b><small>felt pleasant</small></div>'+
   '<div><b>'+(b.length?(Math.round(pa/a.length*100)-Math.round(pb/b.length*100)>=0?"+":"")+(Math.round(pa/a.length*100)-Math.round(pb/b.length*100))+'%</b><small>pleasant, against the week before</small></div>':'<div><b>–</b><small>no week before to compare</small></div>')+
   '<div><b>'+plansDone+'</b><small>plan'+(plansDone===1?"":"s")+' ticked off</small></div></div>';
+ var gm=S.good().filter(function(g){return g.t>now-7*DAY}).length;h+='<p class="jl-cap" style="margin:-4px 0 12px">Good moments you kept this week: <b>'+gm+'</b>.</p>';
  var hi=a.slice().sort(function(x,y){return y.v-x.v})[0],lo=a.slice().sort(function(x,y){return x.v-y.v})[0];
  var ctx=function(x){var c=x.c,p=[];["p","w","d"].forEach(function(k){if(c[k])p.push(H.lab(k,c[k]).toLowerCase())});return p.length?" · "+esc(p.join(", ")):""};
  h+='<div class="jl-2"><div class="jl-mo"><small>Brightest moment</small><b>'+esc(hi.w||"A moment")+'</b> · '+fmtDay(hi.t)+ctx(hi)+'</div>'+(lo.v<0?'<div class="jl-mo"><small>Heaviest moment</small><b>'+esc(lo.w||"A moment")+'</b> · '+fmtDay(lo.t)+ctx(lo)+'</div>':'<div class="jl-mo"><small>Heaviest moment</small>None of your check-ins this week felt unpleasant.</div>')+'</div>';
@@ -208,7 +210,7 @@ var tl=$("jr-tl");if(tl)tl.addEventListener("click",function(ev){var b=ev.target
  li.querySelector('[data-f=w]').focus()});
 
 /* ---------------- one part at a time: the tabs ---------------- */
-var TABS=["today","space","patterns","needs","try","week","entries","data"],links=[].slice.call(document.querySelectorAll(".jl-sub a"));
+var TABS=["today","space","patterns","cycle","needs","try","week","entries","data"],links=[].slice.call(document.querySelectorAll(".jl-sub a"));
 function tab(id,scroll){if(id==="why")id="data";if(TABS.indexOf(id)<0)id="today";
  TABS.concat(["why"]).forEach(function(t){var el=$(t);if(el)el.hidden=!(t===id||(id==="data"&&t==="why"))});
  links.forEach(function(a){var on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -230,7 +232,7 @@ all();
 
 def build():
     h = SB.hero("YOUR JOURNAL", "Your journal",
-                "Thirty seconds to note how you are. Over days it becomes your own space: when, where, with whom and after which choices you feel better. Then you try one change, and see if it helps. It stays on this device.",
+                "Thirty seconds to note how you are. Keep a good moment in one tap, or get a racing mind onto a list. Over days it becomes your own space: when, where, with whom and after which choices you feel better, with your menstrual cycle too if you choose. Then you try one change, and see if it helps. It stays on this device.",
                 SB.art_journal(), ("Note, see, understand, try, review", "Stays on your device", "No account"))
     loop = ('<div class="jl-loop">'
             '<a href="#today"><small>1 · Note</small><b>Today</b><span id="lp-note"></span></a>'
@@ -240,10 +242,10 @@ def build():
             '<a href="#week"><small>5 · Review</small><b>Your week</b><span id="lp-rev"></span></a></div>'
             '<p class="jl-cap">One loop: what you note becomes your space; your space shows patterns; a pattern becomes a small experiment; once a week you look back and choose the next step. Start with today: the rest fills in as you go.</p>')
     sub = ('<nav class="jl-sub" aria-label="Parts of your journal"><div class="wrap">'
-           + "".join(f'<a href="#{i}"><i>{n}</i>{t}</a>' for i, n, t in (("today", "1", "Today"), ("space", "2", "Your space"), ("patterns", "3", "Patterns"), ("needs", "", "Your needs"),
+           + "".join(f'<a href="#{i}"><i>{n}</i>{t}</a>' for i, n, t in (("today", "1", "Today"), ("space", "2", "Your space"), ("patterns", "3", "Patterns"), ("cycle", "", "Your cycle"), ("needs", "", "Your needs"),
                                                                          ("try", "4", "Experiments"), ("week", "5", "Your week"), ("entries", "", "All entries"), ("data", "", "Your data")))
-           + '</div></nav>')
-    today = ('<div class="jr-grid">'
+           + '</div></nav>').replace('<a href="#cycle">', '<a href="#cycle" id="jl-tabcyc" hidden>')
+    today = (CB.QUICK_HTML + '<div class="jr-grid">'
              '<div class="jr-card rv" id="jr-ci"></div>'
              '<div style="display:grid;gap:22px"><div class="jr-card rv"><h3>Your plans</h3><p class="s">From your sessions and weekly reviews. Tick them off when done.</p><ul class="jr-plans" id="jr-plans"></ul></div>'
              '<div class="jr-card rv"><h3>Ten minutes that help</h3><p class="s">A guided session that ends with one small plan.</p>'
@@ -264,13 +266,13 @@ def build():
     patterns = ('<div class="jl-card rv" id="hs-sig"></div><div id="hs-more"><p class="jl-cap">A pattern is called clear only when it stands out from your own usual by about twice its own noise, over at least four moments. Tap one to see those moments in your space.</p>'
                 '<h3 style="margin:30px 0 8px;font-size:1.25rem">What came after hard moments</h3><div class="jl-card rv" id="hs-ch"></div>'
                 '<p class="jl-cap">In a study of 28,000 people, a bad mood tended to lead to something pleasant next, and a good mood to useful but harder tasks. Knowing your own version helps you choose on purpose.</p>'
-                '<h3 style="margin:30px 0 8px;font-size:1.25rem">Your week, hour by hour</h3><div class="jl-card rv hs-wk" id="hs-wk"></div></div>')
+                '<h3 style="margin:30px 0 8px;font-size:1.25rem">Your week, hour by hour</h3><div class="jl-card rv hs-wk" id="hs-wk"></div></div>' + CB.GOOD_HTML)
     needs = '<div class="jl-card rv" id="jl-needs"></div>'
     tryb = ('<div class="jl-2"><div class="jl-card rv" id="jl-exp"></div><div><div class="jl-card rv"><h3>Your past experiments</h3><div id="jl-exh"></div></div>'
             '<div class="jl-card rv" style="margin-top:22px"><h3>Why experiments</h3><p class="jl-cap" style="margin:0">A pattern in your notes can come from many things at once. Trying one change on purpose, and comparing the days you did it with the days you did not, is the fairest test you can run on yourself. It is still not proof: a week is short, and a good week brings good days on its own.</p></div></div></div>')
-    week = '<div class="jl-card rv" id="jl-week"></div>'
+    week = '<div class="jl-card rv" id="jl-week"></div>' + CB.SHARE_HTML
     entries = '<div style="max-width:860px"><ul class="jr-tl" id="jr-tl"></ul></div>'
-    data = ('<div class="jr-card rv" style="max-width:860px"><div class="jr-tools"><button type="button" class="sp-btn" id="jr-exp">Download a backup</button>'
+    data = (CB.DATA_HTML + '<div class="jr-card rv" style="max-width:860px"><div class="jr-tools"><button type="button" class="sp-btn" id="jr-exp">Download a backup</button>'
             '<label class="sp-btn ghost" style="cursor:pointer">Restore from a backup<input type="file" id="jr-imp" accept="application/json,.json" hidden></label></div>'
             '<p class="sp-small" style="margin:10px 0 18px">A backup is a small file you keep, with your check-ins, plans, experiments, reviews and needs. Restore it on another phone or computer to carry your journal over. Restoring adds to what is here; it does not delete anything.</p>'
             '<div class="jr-tools"><span style="font-weight:700">A daily reminder at</span><input type="time" id="jr-time" value="20:00" aria-label="Time for the reminder"><button type="button" class="sp-btn ghost" id="jr-rem">Add to my calendar</button></div>'
@@ -282,23 +284,26 @@ def build():
               '<li><b>Patterns are not causes.</b> If you feel better outdoors, it may be the place, the walk, or the free time that took you there. That is why the journal offers experiments.</li>'
               '<li><b>You choose when to check in.</b> Many people note strong moments more than ordinary ones, so the picture leans toward the peaks.</li>'
               '<li><b>Tracking alone is not treatment.</b> In trials with people who have depression, tracking mood on its own did not clearly lower symptoms, and weekly feedback on good moments helped some people only over weeks. There are no streaks here and nothing to keep up. If noting your mood makes you feel worse, stop, and use the <a href="sessions.html">sessions</a> or <a href="help.html">help lines</a> instead.</li>'
+              '<li><b>Good moments are a gentle practice.</b> Noting what went well has small effects in trials, and an analysis that corrected for study size found them smaller than first reported. Use it as a habit of noticing, not as treatment.</li>'
+              '<li><b>The cycle is optional and never a forecast of how you will feel.</b> Studies that followed women day by day found no steady mood link in many of them, so the Your cycle tab checks your own notes cycle by cycle and says plainly when there is nothing steady.</li>'
               '<li><b>Nothing leaves this device.</b> Place is only a word you pick, never a location. No account, no server.</li></ul></div>'
               '<h3 style="margin:30px 0 12px;font-size:1.25rem">The five dimensions of your space, and what research says</h3>' + HB.dims())
     S2 = SB.sec
-    b = (f'{CSS}<section class="blk"><div class="wrap">{loop}</div></section>{sub}'
+    b = (f'{CSS}{CB.CSS}<section class="blk"><div class="wrap">{loop}</div></section>{sub}'
          + S2(1, "Today", "How are you, right now? Then, if you like, where you are and what you are doing.", today, "blk", "today")
          + S2(2, "Your space", "Mind, body and spirit inside the clock of the day. Place, people, time and choices are the filters.", space_inner, "blk tint", "space")
          + S2(3, "Patterns", "Not “I am an anxious person”, but “if this, then that”. People are steady in their own if-then patterns, even when their averages look alike.", patterns, "blk", "patterns")
-         + S2("", "Your needs", "The fourteen needs on the map, as you scored them.", needs, "blk tint", "needs")
+         + S2("", "Your cycle", "Your own dates, your own mood and body, cycle by cycle. Optional, and only on this device.", CB.CYCLE_HTML, "blk tint", "cycle")
+         + S2("", "Your needs", "The fourteen needs on the map, as you scored them.", needs, "blk", "needs")
          + S2(4, "Experiments", "Turn a pattern into a small, fair test.", tryb, "blk", "try")
          + S2(5, "Your week", "Two minutes, once a week: look back, keep one thing, change one thing.", week, "blk tint", "week")
          + S2("", "All entries", "Check-ins, sessions, practices and your needs maps. Edit or delete any check-in.", entries, "blk", "entries")
          + S2("", "Your data", "Your journal lives only in this browser. Back it up, move it, or delete it.", data, "blk tint", "data")
          + S2("", "Why it works, and its limits", "", limits, "blk", "why")
-         + SB.src_block([SB.SRC[k] for k in ("label", "gran", "gran2", "users", "mood", "adv")] + [SB.li(u, t, "research") for u, t in HB.SRC.values()]))
+         + SB.src_block([SB.SRC[k] for k in ("label", "gran", "gran2", "users", "mood", "adv")] + [SB.li(u, t, "research") for u, t in HB.SRC.values()] + [SB.li(u, t, "research") for u, t in CB.SRC.values()]))
     js = (HB.JS.replace("__LINKS__", json.dumps(HB.LINKS)).replace("__NAMES__", json.dumps(HB.NAMES)).replace("__NOTES__", json.dumps(HB.NOTES)).replace("__SRC__", json.dumps(HB.SRC))
           + SB.JOURNAL_JS
-          + JS.replace("__NEEDS__", json.dumps(NEEDS)).replace("__PRE__", json.dumps(PRESETS)).replace("__DN__", json.dumps(DOOR_NAMES)))
+          + JS.replace("__NEEDS__", json.dumps(NEEDS)).replace("__PRE__", json.dumps(PRESETS)).replace("__DN__", json.dumps(DOOR_NAMES)) + CB.JS)
     SB.shell("journal.html", "Your journal | The Mindful Map",
              "A thirty-second check-in that grows into your own space: when, where, with whom and after which choices you feel better. Try one change for a week and see. Private, on your device.",
              ("#8A6420", "#F0E4C4", "#5E4416"), h, b, '<a href="contents.html">Contents</a> › <b>Your journal</b>', js)

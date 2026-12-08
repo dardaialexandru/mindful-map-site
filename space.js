@@ -6,6 +6,8 @@
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v } catch (e) { return d } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true } catch (e) { return false } }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] }) }
+  var DAYMS = 864e5;
+  function dayStart(t) { var d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime() }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7) }
   var root = (function () { var s = document.currentScript && document.currentScript.getAttribute("src") || "/space.js"; return s.replace(/space\.js.*$/, "") })();
 
@@ -24,6 +26,9 @@
     ["w", "With whom?", [["alone", "Alone"], ["partner", "Partner"], ["family", "Family"], ["friends", "Friends"], ["others", "Colleagues or others"]]],
     ["d", "Doing what?", [["work", "Working"], ["rest", "Resting"], ["move", "Moving"], ["eat", "Eating"], ["talk", "Talking"], ["screens", "Screens"], ["make", "Making or learning"], ["care", "Caring for someone"], ["chores", "Chores"], ["reflect", "Reflecting or praying"]]],
     ["ch", "Was it your choice?", [["yes", "My choice"], ["no", "I had to"]]]];
+  var BL = [["start", "First day of my period"], ["spot", "Spotting"], ["light", "Light"], ["medium", "Medium"], ["heavy", "Heavy"]];
+  var SY = [["cramps", "Cramps"], ["headache", "Headache"], ["bloating", "Bloating"], ["tender", "Tender breasts"], ["tired", "Very tired"], ["sleep", "Slept badly"], ["cravings", "Cravings"], ["nausea", "Nausea"]];
+  var SYN = {}; SY.forEach(function (o) { SYN[o[0]] = o[1] });
   var CX = {}; CTX.forEach(function (r) { CX[r[0]] = { q: r[1], o: {} }; r[2].forEach(function (o) { CX[r[0]].o[o[0]] = o[1] }) });
   var CRISIS = ["suicid", "kill myself", "end my life", "want to die", "better off dead", "self harm", "hurt myself", "harm myself", "cut myself", "no reason to live", "take my life",
     "sinucid", "sa ma omor", "vreau sa mor", "imi iau viata", "nu mai vreau sa traiesc", "autovatam", "sa ma ranesc", "quiero morir", "matarme", "quitarme la vida", "no quiero vivir", "hacerme dano", "autolesion"];
@@ -47,6 +52,28 @@
     add: function (en) { var l = S.all(); en.id = en.id || uid(); en.t = en.t || Date.now(); l.push(en); var ok = save(KEY, l.slice(-3000)); tell(); return ok ? en : null },
     update: function (id, patch) { var l = S.all(); l.forEach(function (x) { if (x.id === id) for (var k in patch) { if (patch[k] === null) delete x[k]; else x[k] = patch[k] } }); var ok = save(KEY, l); tell(); return ok },
     remove: function (id) { var ok = save(KEY, S.all().filter(function (x) { return x.id !== id })); tell(); return ok },
+    /* ---- the cycle (opt-in): the dates a period started; every cycle day is worked out from them, so fixing a date re-aligns everything ---- */
+    cyOn: function () { return load("tmm-cycle-on", false) === true },
+    cySet: function (on) { var ok = save("tmm-cycle-on", !!on); tell(); return ok },
+    starts: function () { return load("tmm-cycle", []).filter(function (x) { return x && x.t }).sort(function (a, b) { return a.t - b.t }) },
+    addStart: function (t) {
+      var d = dayStart(t || Date.now()); if (d > dayStart(Date.now())) return { ok: false, why: "future" };
+      var l = S.starts(), near = l.filter(function (x) { return Math.abs(x.t - d) < 8 * DAYMS })[0];
+      if (near) return { ok: false, why: near.t === d ? "same" : "near", t: near.t };
+      l.push({ id: uid(), t: d }); save("tmm-cycle", l.slice(-120)); tell(); return { ok: true, t: d };
+    },
+    removeStart: function (id) { var ok = save("tmm-cycle", S.starts().filter(function (x) { return x.id !== id })); tell(); return ok },
+    /* where a moment sits in its cycle. per = days 1 to 5, pre = the last seven days, mid = between. pre and mid are known only once the next period has started */
+    cyPhase: function (t) {
+      var st = S.starts(), d = dayStart(t), i = -1; for (var k = 0; k < st.length; k++) { if (st[k].t <= d) i = k; else break }
+      if (i < 0) return null; var day = Math.round((d - st[i].t) / DAYMS) + 1; if (day > 60) return null;
+      var nx = st[i + 1], len = nx ? Math.round((nx.t - st[i].t) / DAYMS) : null; if (len != null && len > 60) return null;
+      return { day: day, len: len, i: i, start: st[i].t, ph: day <= 5 ? "per" : len ? (day > len - 7 ? "pre" : "mid") : null };
+    },
+    /* good moments: a separate list, so the mood patterns are never tilted by moments you only note when things are good */
+    good: function () { return load("tmm-good", []) },
+    addGood: function (g) { var l = S.good(); g.id = uid(); g.t = g.t || Date.now(); l.push(g); var ok = save("tmm-good", l.slice(-1500)); tell(); return ok ? g : null },
+    removeGood: function (id) { var ok = save("tmm-good", S.good().filter(function (x) { return x.id !== id })); tell(); return ok },
     plans: function () { return load(PLAN, []) },
     addPlan: function (p) { var l = S.plans(); p.id = uid(); p.t = Date.now(); l.push(p); save(PLAN, l.slice(-200)); return p },
     setPlan: function (id, patch) { var l = S.plans(); l.forEach(function (x) { if (x.id === id) for (var k in patch) x[k] = patch[k] }); save(PLAN, l) },
@@ -61,6 +88,8 @@
       } catch (e) { }
       load("tmm-breath-log", []).forEach(function (x) { out.push({ t: x.d, kind: "practice", slug: "breathing", a: x.a, b: x.b, f: {} }) });
       load("tmm-map", []).forEach(function (x) { out.push({ t: x.d, kind: "map", v: x.v }) });
+      S.good().forEach(function (x) { out.push({ t: x.t, kind: "good", id: x.id, k: x.k || "", w: x.w || "" }) });
+      if (S.cyOn()) S.starts().forEach(function (x) { out.push({ t: x.t + 12 * 36e5, kind: "period", id: x.id }) });
       return out;
     },
     exportAll: function () {
@@ -73,7 +102,7 @@
       var n = 0;
       Object.keys(o.data).forEach(function (k) {
         if (k.indexOf("tmm-") !== 0 || typeof o.data[k] !== "string") return;
-        if (k === KEY || k === PLAN || k.indexOf("tmm-log-") === 0 || k === "tmm-breath-log" || k === "tmm-map" || k === "tmm-exp" || k === "tmm-review") {   /* merge lists, keep both */
+        if (k === KEY || k === PLAN || k.indexOf("tmm-log-") === 0 || k === "tmm-breath-log" || k === "tmm-map" || k === "tmm-exp" || k === "tmm-review" || k === "tmm-good" || k === "tmm-cycle") {   /* merge lists, keep both */
           var cur = load(k, []), inc = JSON.parse(o.data[k]); if (!Array.isArray(inc)) return;
           var seen = {}; cur.forEach(function (x) { seen[(x.id || "") + "|" + (x.t || x.d)] = 1 });
           inc.forEach(function (x) { var s = (x.id || "") + "|" + (x.t || x.d); if (!seen[s]) { cur.push(x); n++ } });
@@ -102,7 +131,7 @@
 
   /* ---------- the check-in: a pad (how pleasant x how much energy), then the precise word ---------- */
   function checkin(host, opt) {
-    opt = opt || {}; var st = { v: null, e: null, w: "", tags: [], note: "", c: {} };
+    opt = opt || {}; var st = { v: null, e: null, w: "", tags: [], sy: [], note: "", c: {} };
     var full = !opt.compact;
     host.classList.add("ci");
     host.innerHTML =
@@ -114,6 +143,9 @@
       '<div class="ci-own"><input type="text" class="ci-ownw" maxlength="40" placeholder="Or your own word" aria-label="Your own word"></div></div>' +
       '<div class="ci-step ci-sx" hidden><p class="ci-q2">Where are you, and what are you doing? <small>Optional, one tap each. It builds <a href="' + root + 'journal.html#space">your space in the journal</a>.</small></p>' +
         CTX.map(function (r) { return '<div class="ci-cx" data-k="' + r[0] + '" role="group" aria-label="' + esc(r[1]) + '"><span>' + esc(r[1]) + '</span>' + r[2].map(function (o) { return '<button type="button" data-v="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + '</button>' }).join("") + '</div>' }).join("") + '</div>' +
+      (full && S.cyOn() ? '<div class="ci-step ci-sc" hidden><p class="ci-q2">Your body today <small>Optional. Your cycle days come from the dates your periods started.</small></p>' +
+        '<div class="ci-cx" data-k="bl" role="group" aria-label="Bleeding today"><span>Bleeding today</span>' + BL.map(function (o) { return '<button type="button" data-v="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + '</button>' }).join("") + '</div>' +
+        '<div class="ci-cx ci-sy" role="group" aria-label="Symptoms"><span>Symptoms</span>' + SY.map(function (o) { return '<button type="button" data-s="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + '</button>' }).join("") + '</div></div>' : '') +
       (full ? '<div class="ci-step ci-s3" hidden><p class="ci-q2">What is part of it? <small>Optional. Pick any.</small></p><div class="ci-tags" role="group" aria-label="What is part of it">' +
         TAGS.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="false">' + esc(t[1]) + '</button>' }).join("") + '</div>' +
         '<textarea class="ci-note" rows="2" maxlength="2000" placeholder="A note, if you want: what happened, what helped" aria-label="A note"></textarea></div>' : '') +
@@ -128,6 +160,7 @@
       words(); host.querySelector(".ci-s2").hidden = false; host.querySelector(".ci-act").hidden = false;
       var s3 = host.querySelector(".ci-s3"); if (s3) s3.hidden = false;
       var sx = host.querySelector(".ci-sx"); if (sx) sx.hidden = false;
+      var sc = host.querySelector(".ci-sc"); if (sc) sc.hidden = false;
       if (opt.onPlace) opt.onPlace(st);
     }
     function words() {
@@ -149,14 +182,18 @@
     re.addEventListener("input", function () { place(st.v == null ? 0 : st.v, re.value / 10, true) });
     host.querySelector(".ci-words").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; st.w = b.getAttribute("data-w"); host.querySelector(".ci-ownw").value = ""; words(); if (opt.onWord) opt.onWord(st) });
     host.querySelector(".ci-ownw").addEventListener("input", function (ev) { st.w = ev.target.value.trim().toLowerCase(); words() });
-    host.querySelectorAll(".ci-cx").forEach(function (row) { row.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; var k = row.getAttribute("data-k"), v = b.getAttribute("data-v"), on = st.c[k] !== v;
+    host.querySelectorAll(".ci-cx").forEach(function (row) { row.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; var k = row.getAttribute("data-k"), v = b.getAttribute("data-v"); if (!k) return; var on = st.c[k] !== v;
       if (on) st.c[k] = v; else delete st.c[k]; row.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", on && x === b) }) }) });
+    var syb = host.querySelector(".ci-sy");
+    if (syb) syb.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; var t = b.getAttribute("data-s"), i = st.sy.indexOf(t); if (i > -1) st.sy.splice(i, 1); else st.sy.push(t); b.setAttribute("aria-pressed", i < 0) });
     var tg = host.querySelector(".ci-tags");
     if (tg) tg.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; var t = b.getAttribute("data-t"), i = st.tags.indexOf(t); if (i > -1) st.tags.splice(i, 1); else st.tags.push(t); b.setAttribute("aria-pressed", i < 0) });
     host.querySelector(".ci-save").addEventListener("click", function () {
       if (st.v == null) return;
       var n = host.querySelector(".ci-note"); st.note = n ? n.value.trim() : "";
-      var rec = { v: +st.v.toFixed(2), e: +st.e.toFixed(2), w: st.w, tags: st.tags.slice(), note: st.note, src: opt.src || "check-in" }; if (Object.keys(st.c).length) rec.c = JSON.parse(JSON.stringify(st.c)); var en = S.add(rec);
+      var rec = { v: +st.v.toFixed(2), e: +st.e.toFixed(2), w: st.w, tags: st.tags.slice(), note: st.note, src: opt.src || "check-in" }; if (st.sy.length) rec.sy = st.sy.slice(); if (Object.keys(st.c).length) rec.c = JSON.parse(JSON.stringify(st.c));
+      if (rec.c && rec.c.bl === "start") S.addStart(Date.now());
+      var en = S.add(rec);
       var msg = host.querySelector(".ci-msg");
       if (!en) { msg.textContent = "This browser is not keeping data, so it could not be saved."; return }
       msg.textContent = "Saved."; host.querySelector(".ci-save").disabled = true;
@@ -181,5 +218,5 @@
     return '<div class="ci-help" role="alert"><b>Please talk to someone now.</b> You do not have to carry this alone. Emergency <a href="tel:112">112</a> · Spain <a href="tel:024">024</a> · Romania <a href="tel:0374456420">0374 456 420</a> · <a href="' + rel + 'help.html">all help lines →</a></div>';
   }
 
-  window.TMM = { ctx: CTX, cx: CX, store: S, checkin: checkin, after: after, words: W, word: WORD, tags: TAGS, tag: TAG, sessions: SESS, quad: quad, QN: QN, QC: QC, colourOf: colourOf, crisis: crisis, helpCard: helpCard, ics: ics, download: download, esc: esc, root: root };
+  window.TMM = { bl: BL, sy: SY, syn: SYN, ctx: CTX, cx: CX, store: S, checkin: checkin, after: after, words: W, word: WORD, tags: TAGS, tag: TAG, sessions: SESS, quad: quad, QN: QN, QC: QC, colourOf: colourOf, crisis: crisis, helpCard: helpCard, ics: ics, download: download, esc: esc, root: root };
 })();

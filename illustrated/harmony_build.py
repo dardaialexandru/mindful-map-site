@@ -155,18 +155,19 @@ var CX=T.cx,CTX=T.ctx,LINKS=__LINKS__,NAMES=__NAMES__,NOTES=__NOTES__,SRC=__SRC_
 var DP=[["night","Night",0,5],["early","Early morning",5,9],["morn","Morning",9,12],["after","Afternoon",12,17],["eve","Evening",17,21],["late","Late evening",21,24]];
 var DPN={};DP.forEach(function(d){DPN[d[0]]=d[1]});
 var DIM=[["l","Loudest layer"],["p","Where"],["w","With whom"],["d","Doing"],["ch","Choice"],["tg","Part of it"],["dp","Time of day"],["wk","Week"]];
+function DM(){return S.cyOn&&S.cyOn()?DIM.concat([["cy","Cycle"]]):DIM}
 var TGN={};Object.keys(T.tag||{}).forEach(function(k){TGN[k]=T.tag[k].n});
 function has(x,k,v){return k==="tg"?(x.tg||[]).indexOf(v)>-1:x.c[k]===v}
-var LAB={l:CX.l.o,p:CX.p.o,w:CX.w.o,d:CX.d.o,ch:CX.ch.o,tg:TGN,dp:DPN,wk:{day:"Weekday",end:"Weekend"}};
+var LAB={l:CX.l.o,p:CX.p.o,w:CX.w.o,d:CX.d.o,ch:CX.ch.o,tg:TGN,dp:DPN,wk:{day:"Weekday",end:"Weekend"},cy:{per:"Period days",mid:"In between",pre:"Week before the period"}};
 var SHORT={l:{mind:"Mind",body:"Body",spirit:"Spirit",calm:"All quiet"}};
 function lab(k,v){return (SHORT[k]&&SHORT[k][v])||LAB[k][v]||v}
 function phr(k,v){var o={l:function(){return v==="calm"?"all is fairly quiet in you":lab(k,v).toLowerCase()+" is loudest"},p:function(){return{home:"you are at home",work:"you are at work or study",way:"you are on the way",out:"you are outdoors",in:"you are somewhere else inside"}[v]},
  w:function(){return v==="alone"?"you are alone":"you are with "+{partner:"your partner",family:"family",friends:"friends",others:"colleagues or others"}[v]},d:function(){return"you are "+lab(k,v).toLowerCase()},
- ch:function(){return v==="yes"?"it is your choice":"you had to"},dp:function(){return"it is "+lab(k,v).toLowerCase()},tg:function(){return"“"+lab(k,v).toLowerCase()+"” is part of it"},wk:function(){return v==="end"?"it is the weekend":"it is a weekday"}};return o[k]()}
+ ch:function(){return v==="yes"?"it is your choice":"you had to"},dp:function(){return"it is "+lab(k,v).toLowerCase()},tg:function(){return"“"+lab(k,v).toLowerCase()+"” is part of it"},wk:function(){return v==="end"?"it is the weekend":"it is a weekday"},cy:function(){return v==="per"?"it is a period day":v==="pre"?"it is the week before your period":"it is between your period and the week before the next"}};return o[k]()}
 /* ---------- data: your moments, or a made-up example ---------- */
 function mine(){return S.all().filter(function(x){return x.v!=null&&x.t}).map(norm)}
 function norm(x){var d=new Date(x.t),h=d.getHours()+d.getMinutes()/60,c=x.c||{},o={t:x.t,v:x.v,e:x.e==null?0:x.e,w:x.w||"",h:h,c:{},tg:(x.tags||[]).slice(),id:x.id};for(var k in c)o.c[k]=c[k];
- o.c.dp=DP.filter(function(p){return h>=p[2]&&h<p[3]})[0][0];var wd=d.getDay();o.c.wk=(wd===0||wd===6)?"end":"day";return o}
+ o.c.dp=DP.filter(function(p){return h>=p[2]&&h<p[3]})[0][0];var wd=d.getDay();o.c.wk=(wd===0||wd===6)?"end":"day";if(S.cyOn&&S.cyOn()){var cp=S.cyPhase(x.t);if(cp&&cp.ph)o.c.cy=cp.ph}return o}
 function example(){var r=7,rnd=function(){r=(r*16807)%2147483647;return(r-1)/2147483646},L=[],now=Date.now(),start=now-24*864e5;
  var plan=[["mind","work","others","work","no",10,-.25,.3],["body","way","alone","screens","no",8.3,-.45,-.2],["mind","home","alone","screens","yes",22.5,-.35,-.35],["spirit","out","friends","talk","yes",18.5,.65,.35],
   ["body","out","alone","move","yes",7.5,.55,.55],["calm","home","partner","eat","yes",20,.45,-.1],["mind","work","others","make","yes",11,.35,.5],["body","home","family","chores","no",19,-.1,-.2],
@@ -213,14 +214,14 @@ function mark(){var on=M.map(function(m){for(var k in flt)if(!has(m,k,flt[k]))re
  document.querySelectorAll("#hs-svg .tk").forEach(function(t){var i=+t.dataset.i;t.classList.toggle("on",sel!=null?i===sel:on[i])});
  var ln=document.querySelector("#hs-svg .ln");ln.innerHTML="";if(sel!=null){var m=M[sel],a=m.h/24*Math.PI*2-Math.PI/2;ln.innerHTML='<line x1="'+m._p[0].toFixed(1)+'" y1="'+m._p[1].toFixed(1)+'" x2="'+(320+Math.cos(a)*274).toFixed(1)+'" y2="'+(320+Math.sin(a)*274).toFixed(1)+'" stroke="#2E2A22" stroke-width="1.6" stroke-dasharray="3 4"/>'}}
 /* ---------- filters ---------- */
-function chips(){var h="";DIM.forEach(function(d){var k=d[0],vals=k==="dp"?DP.map(function(p){return p[0]}):k==="wk"?["day","end"]:k==="tg"?Object.keys(TGN):CTX.filter(function(r){return r[0]===k})[0][2].map(function(o){return o[0]});
+function chips(){var h="";DM().forEach(function(d){var k=d[0],vals=k==="dp"?DP.map(function(p){return p[0]}):k==="cy"?["per","mid","pre"]:k==="wk"?["day","end"]:k==="tg"?Object.keys(TGN):CTX.filter(function(r){return r[0]===k})[0][2].map(function(o){return o[0]});
   h+='<div class="row"><span>'+d[1]+'</span>'+vals.map(function(v){var n=M.filter(function(x){return has(x,k,v)}).length;if(k==="tg"&&!n)return"";return'<button type="button" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(flt[k]===v)+'"'+(n?"":" disabled")+'>'+esc(lab(k,v))+'<i>'+n+'</i></button>'}).join("")+'</div>'});
  var box=$("hs-f");box.innerHTML=h;box.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.k,v=b.dataset.v;if(flt[k]===v)delete flt[k];else flt[k]=v;sel=null;chips();mark();panel()})})}
 function linkList(k,v){var l=(LINKS[k]||{})[v]||[];return l.length?'<div class="hs-links">'+l.map(function(p){return'<a href="'+R+(p==="life"?"life.html":p+".html")+'">'+esc(NAMES[p]||p)+' →</a>'}).join("")+'</div>':""}
 function note(k,v){var n=NOTES[k+":"+v];if(!n)return"";var s=n[1]&&SRC[n[1]];return'<div class="hs-note">'+esc(n[0])+(s?'<small>'+esc(s[1])+'</small>':"")+'</div>'}
 function panel(){var p=$("hs-p"),keys=Object.keys(flt);
  if(sel!=null){var m=M[sel],c=m.c,h='<button type="button" class="hs-x" data-clear="1">Clear</button><p class="k">A moment</p><div class="hs-mo"><b>'+esc(m.w||"A moment")+'</b><br>'+esc(moLabel(m).replace(/^[^,]*, /,m.w?"":"$&"))+'</div>';
-  h+='<ul style="margin:10px 0 0;padding-left:18px;font-size:.92rem">'+DIM.filter(function(d){return c[d[0]]}).map(function(d){return'<li>'+d[1]+': <b>'+esc(lab(d[0],c[d[0]]))+'</b></li>'}).join("")+'</ul>';
+  h+='<ul style="margin:10px 0 0;padding-left:18px;font-size:.92rem">'+DM().filter(function(d){return c[d[0]]}).map(function(d){return'<li>'+d[1]+': <b>'+esc(lab(d[0],c[d[0]]))+'</b></li>'}).join("")+'</ul>';
   h+='<p style="font-size:.86rem;color:#6B6350;margin:10px 0 0">The dotted line runs from where it sits among mind, body and spirit to its hour on the clock.</p>';p.innerHTML=h;wireP();return}
  if(!keys.length){p.innerHTML=$("hs-home").innerHTML;wireP();return}
  var sub=slice(flt),c=compare(sub),title=keys.map(function(k){return lab(k,flt[k])}).join(" · ");
@@ -238,7 +239,7 @@ function panel(){var p=$("hs-p"),keys=Object.keys(flt);
 function wireP(){var p=$("hs-p");p.querySelectorAll("[data-clear]").forEach(function(b){b.addEventListener("click",function(){flt={};sel=null;chips();mark();panel()})})}
 function pick(i){sel=sel===i?null:i;mark();panel();if(innerWidth<=980&&sel!=null)$("hs-p").scrollIntoView({behavior:"smooth",block:"nearest"})}
 /* ---------- your if-then signature ---------- */
-function sigList(){var out=[];DIM.forEach(function(d){var k=d[0];var vals={};M.forEach(function(x){if(k==="tg")x.tg.forEach(function(t){vals[t]=1});else if(x.c[k])vals[x.c[k]]=1});Object.keys(vals).forEach(function(v){var f={};f[k]=v;var c=compare(slice(f));if(c&&c.cl>=1&&c.n<M.length)out.push({k:k,v:v,c:c})})});
+function sigList(){var out=[];DM().forEach(function(d){var k=d[0];var vals={};M.forEach(function(x){if(k==="tg")x.tg.forEach(function(t){vals[t]=1});else if(x.c[k])vals[x.c[k]]=1});Object.keys(vals).forEach(function(v){var f={};f[k]=v;var c=compare(slice(f));if(c&&c.cl>=1&&c.n<M.length)out.push({k:k,v:v,c:c})})});
  out.sort(function(a,b){return Math.abs(b.c.z)-Math.abs(a.c.z)});return out}
 function sig(){var out=sigList();var up=out.filter(function(o){return o.c.d>0}).slice(0,4),dn=out.filter(function(o){return o.c.d<0}).slice(0,4),box=$("hs-sig");
  var more=$("hs-more");if(more)more.hidden=M.length<10;
