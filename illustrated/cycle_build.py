@@ -141,14 +141,14 @@ var open=null,wave={},qmsg="",cmsg="";
 function quick(){var h='',on=cyOn();
  h+='<button type="button" class="jq-b" data-q="note" aria-expanded="'+(open==="note")+'"><i aria-hidden="true">✎</i><div><b>Just write</b><span>Anything on your mind. No questions asked.</span></div></button>';
  h+='<button type="button" class="jq-b" data-q="good" aria-expanded="'+(open==="good")+'"><i aria-hidden="true">✦</i><div><b>A good moment</b><span>One tap. Keep what went well.</span></div></button>';
- h+='<a class="jq-b" href="#life"><i aria-hidden="true">⟳</i><div><b>Something changed</b><span>A medicine, a move, a job: mark the day.</span></div></a>';
+ h+='<a class="jq-b" href="#life"><i aria-hidden="true">⟳</i><div><b>Mark a life change</b><span>A new medicine, a move, a job: mark the day.</span></div></a>';
  h+='<button type="button" class="jq-b" data-q="wave" aria-expanded="'+(open==="wave")+'"><i aria-hidden="true">≈</i><div><b>Thoughts racing?</b><span>Get it out, sort it, one next step.</span></div></button>';
  if(on)h+='<button type="button" class="jq-b" data-q="start"><i aria-hidden="true">●</i><div><b>My period started today</b><span>One tap. Your cycle days follow.</span></div></button>';
  $("jq").innerHTML=h;
  $("jq-more").innerHTML='<span id="jq-msg" role="status">'+esc(qmsg)+(qmsg?" ":"")+'</span>'+(on?"":'Do you have a menstrual cycle? <button type="button" id="jq-cy">Track it here too</button>. It is off until you choose it.');
  var c=$("jq-cy");if(c)c.addEventListener("click",function(){S.cySet(true);location.hash="#cycle"});
  $("jq").querySelectorAll("[data-q]").forEach(function(b){b.addEventListener("click",function(){var q=b.dataset.q;
-  if(q==="start"){var r=S.addStart(Date.now());qmsg=r.ok?"Noted: your period started today. Your cycle days are in Your cycle.":(r.why==="same"||r.why==="near")?"You already marked a period starting "+fdl(r.t)+". If that date is wrong, fix it in Your cycle.":"Could not save that date.";quick();return}
+  if(q==="start"){var r=S.addStart(Date.now());qmsg=r.ok?"Noted: your period started today. Your cycle days are in Menstrual cycle.":(r.why==="same"||r.why==="near")?"You already marked a period starting "+fdl(r.t)+". If that date is wrong, fix it in Menstrual cycle.":"Could not save that date.";quick();return}
   qmsg="";open=open===q?null:q;if(open==="wave")wave={step:1,text:"",kind:null};panel();quick()})})}
 function panel(){var box=$("jq-panel");if(!open){box.innerHTML="";return}
  if(open==="note")return notePanel(box);if(open==="good")return goodPanel(box);if(open==="wave")return wavePanel(box)}
@@ -232,9 +232,9 @@ function cyDraw(){var off=$("cy-off"),on=$("cy-on"),link=$("jl-tabcyc"),is=cyOn(
  var V=okc.filter(function(c){return c.len>=20}).map(function(c){return winMeans(c,E)}),good=V.filter(function(v){return v.ok}),hp="";
  if(good.length<2){hp='<p style="margin:0 0 8px">To look for a steady pattern, the journal compares two stretches in each finished cycle: <b>the week before the period</b> and <b>days 6 to 12</b>. It needs at least two finished cycles in which you checked in at least twice in each stretch.</p><p class="jl-empty">So far: <b>'+good.length+'</b> of '+okc.length+' finished cycle'+(okc.length===1?"":"s")+' fit. A check-in takes a few seconds: a few in the week before the period and a few in days 6 to 12 are enough.</p>'}
  else{var hv=good.filter(function(v){return v.d<=-.15}).length,br=good.filter(function(v){return v.d>=.15}).length,pa=[],pb=[];good.forEach(function(v){pa=pa.concat(v.a);pb=pb.concat(v.b)});var dd=diff(pa,pb),md=mean(good.map(function(v){return v.d})),n=good.length;
-  var cls=hv===n?"heavy":br===n?"bright":"none",ttl=hv===n?"Heavier in the week before your period":br===n?"Brighter in the week before your period":"No steady link between your cycle and your mood so far";
-  var body=hv===n?'In <b>'+n+' of '+n+'</b> finished cycles, your check-ins in the week before the period felt less pleasant than on days 6 to 12, by about <b>'+(Math.round(Math.abs(md)*100)/10).toString().replace(/\.0$/,'')+' points</b> on a scale from −10 to +10.':
-   br===n?'In <b>'+n+' of '+n+'</b> finished cycles, your check-ins in the week before the period felt more pleasant than on days 6 to 12.':
+  var cls=hv===n?"heavy":br===n?"bright":"none",ttl=hv===n?"Harder in the week before your period":br===n?"Better in the week before your period":"No steady link between your cycle and your mood so far";
+  var body=hv===n?'In <b>'+n+' of '+n+'</b> finished cycles, your check-ins in the week before the period felt harder than on days 6 to 12, by about <b>'+(Math.round(Math.abs(md)*100)/10).toString().replace(/\.0$/,'')+' points</b> on a scale from −10 to +10.':
+   br===n?'In <b>'+n+' of '+n+'</b> finished cycles, your check-ins in the week before the period felt better than on days 6 to 12.':
    'The difference points different ways: heavier in <b>'+hv+'</b> of '+n+' finished cycles, brighter in <b>'+br+'</b>, about the same in <b>'+(n-hv-br)+'</b>. So your mood does not follow your cycle in a steady way. That is a common result, and a useful one: it points to look at what else is going on (right below).';
   hp='<div class="cy-v '+cls+'"><span class="t">'+ttl+'</span>'+body+(dd&&H&&cls!=="none"?H.clar(dd):"")+'</div><div class="cy-rows">'+good.map(function(v){return'<div><span>Cycle starting '+fd(v.c.s)+'<small>week before: '+pts(mean(v.a))+' ('+plural(v.a.length,"check-in","check-ins")+') · days 6–12: '+pts(mean(v.b))+' ('+plural(v.b.length,"check-in","check-ins")+')</small></span><b>'+(v.d<=-.15?"heavier":v.d>=.15?"brighter":"same")+'</b></div>'}).join("")+'</div><p class="jq-fine">Points run from −10 (very unpleasant) to +10 (very pleasant). “Same” means within 1.5 points. This is a simple comparison of your own notes, not a medical test.</p>'}
  $("cy-pat").innerHTML=hp;
@@ -296,7 +296,7 @@ function doc(E,okc,st,good){var box=$("cy-doc");
 
 /* the switch, in Your data */
 function setDraw(){var box=$("jl-cyset");if(!box)return;var on=cyOn();
- box.innerHTML='<div class="jr-tools"><label style="font-weight:700;cursor:pointer"><input type="checkbox" id="cs-on" '+(on?"checked":"")+' style="width:auto;margin-right:8px"> Track my menstrual cycle</label></div><p class="sp-small" style="margin:8px 0 0">Off until you choose it. When on, the check-in gains a short “Your body today” step, and a Your cycle tab appears. Turning it off hides them; your dates stay on this device until you delete the journal.</p>';
+ box.innerHTML='<div class="jr-tools"><label style="font-weight:700;cursor:pointer"><input type="checkbox" id="cs-on" '+(on?"checked":"")+' style="width:auto;margin-right:8px"> Track my menstrual cycle</label></div><p class="sp-small" style="margin:8px 0 0">Off until you choose it. When on, the check-in gains a short “Your body today” step, and a Menstrual cycle tab appears. Turning it off hides them; your dates stay on this device until you delete the journal.</p>';
  $("cs-on").addEventListener("change",function(){S.cySet($("cs-on").checked)})}
 var enable=$("cy-enable");if(enable)enable.addEventListener("click",function(){S.cySet(true)});
 

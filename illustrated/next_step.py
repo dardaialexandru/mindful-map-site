@@ -273,7 +273,7 @@ function fromTrouble(tr,en,L){var T0=trouble(tr);if(!T0)return null;var sz=en===
 
 /* ---------- drawing ---------- */
 function supportHtml(kind){
- if(kind==="crisis")return T.helpCard("")+'<p class="nx-lede" style="margin-top:12px">Your next step can wait. Nothing here needs doing today; talking to someone comes first.</p>';
+ if(kind==="crisis")return T.helpCard("")+'<p class="nx-lede" style="margin-top:12px">Your small step can wait. Nothing here needs doing today; talking to someone comes first.</p>';
  return'<div class="nx-sup"><b>Your last week has been heavy.</b> A small step can help a little, but it is not treatment. If this lasts for weeks, talk to a doctor or someone you trust. <a href="help.html">Places to get help →</a></div>'}
 function askHtml(L){var h='<h3>What weighs on you most right now?</h3><p class="nx-lede">Choose the closest. You get one small step that fits, with the research behind it, and a check after a week.</p><div class="nx-tr" role="group" aria-label="What weighs on you">';
  h+=NX.tr.map(function(t){return'<button type="button" data-tr="'+t.id+'">'+esc(t.w)+'</button>'}).join("")+'</div>';
@@ -318,7 +318,7 @@ function habitHtml(){var L=habits();if(!L.length)return'';return'<div class="nx-
 function setHabit(id,fn){var s=st();(s.habits||[]).forEach(function(x){if(x.id===id)fn(x)});sv("tmm-next",s)}
 
 function draw(){var box=$("jl-nx"),mini=$("jl-nx-mini");if(!box&&!mini)return;var s=st(),saf=safety(),h="",m="",hb=habits();
- if(saf==="crisis"){h='<h3>Your next step</h3>'+supportHtml("crisis");m='<small>Your next step</small><b>Talking to someone comes first</b>';}
+ if(saf==="crisis"){h='<h3>Your small step</h3>'+supportHtml("crisis");m='<small>Your small step</small><b>Talking to someone comes first</b>';}
  else if(s.cur){h=curHtml(s.cur);if(saf==="heavy")h=h.replace(/(<\/h3>)/,'$1'+supportHtml("heavy"));var cu=s.cur,past=Date.now()>=cu.review;
   m='<a class="nx-mini" href="#try"><small>Your step</small><b>'+esc(cu.plan||cu.t)+'</b><span>'+(past?'A week is over: did it help? →':(Date.now()<d0(cu.due)?'First time: '+when(cu.due):'Day '+Math.max(1,Math.min(7,dd(Date.now(),cu.due)+1))+' of 7'))+'</span></a>'+(past?'':'<div class="nx-mini-do">'+didBtn(cu)+'</div>');}
  else{var c=candidates(),L=c.list,cc=null;if(idx>=L.length)idx=0;
@@ -330,7 +330,7 @@ function draw(){var box=$("jl-nx"),mini=$("jl-nx-mini");if(!box&&!mini)return;va
    else if(!ask.en)h=top(energyHtml(T0));
    else{cc=fromTrouble(ask.tr,ask.en,L);h='<h3>One small step</h3><p class="nx-lede">From what you said'+(cc.ev?' and what your notes show':'')+', with the research behind it.</p>'+h+chainHtml(cc,1)}}
   box&&(box._c=cc);
-  m=L.length?'<a class="nx-mini" href="#try"><small>Your notes point to one small step</small><b>'+esc(cap(L[0].step.t))+'</b><span>'+L[0].sig+' · see why →</span></a>':'<a class="nx-mini" href="#try"><small>Your next step</small><b>What weighs on you most right now?</b><span>Three taps, one small step that fits →</span></a>'}
+  m=L.length?'<a class="nx-mini" href="#try"><small>Your notes point to one small step</small><b>'+esc(cap(L[0].step.t))+'</b><span>'+L[0].sig+' · see why →</span></a>':'<a class="nx-mini" href="#try"><small>Your small step</small><b>What weighs on you most right now?</b><span>Three taps, one small step that fits →</span></a>'}
  if(hb.length&&saf!=="crisis"){if(s.cur)h+='<div style="height:16px"></div>'+habitHtml();else{h=h.replace(/(<\/p>)/,'$1'+habitHtml());if(h.indexOf("nx-habits")<0)h=habitHtml()+h}
   if(!s.cur){var h0=hb[0],on0=(h0.did||[]).some(function(t){return d0(t)===d0(Date.now())});m='<a class="nx-mini" href="#try"><small>Your habit · '+wk(hWeek(h0))+'</small><b>'+esc(h0.plan||h0.t)+'</b><span>A missed day does not undo it.</span></a>'+(hCheck(h0)?'':'<div class="nx-mini-do"><button type="button" class="jl-btn'+(on0?' ghost':'')+'" data-mhd="'+h0.id+'">'+(on0?'Done today ✓ (tap to undo)':'I did it today')+'</button></div>')}}
  if(box){if(flash.m&&Date.now()-flash.t<15000)h='<p class="nx-ok" role="status" style="margin:0 0 14px">'+esc(flash.m)+'</p>'+h;
@@ -362,7 +362,7 @@ function wire(box){var c=box._c;
    var s2=st();s2.cur={key:c.key,t:c.step.t,plan:pt,cue:cueId,need:c.need,exp:eid,due:due,review:addD(d0(due),7),start:Date.now(),href:r?r.href:null};s2.ask=null;sv("tmm-next",s2);ask={tr:null,en:null};
    say("Started. It is in your plans and in the experiment below. Add it to your calendar so you do not have to remember it.");idx=0;
    try{document.dispatchEvent(new CustomEvent("tmm-change"))}catch(e){}draw()})}
- var cal=$("nx-cal");if(cal)cal.addEventListener("click",function(){var cu=st().cur;if(!cu)return;var d=new Date(cu.due);T.ics(cu.plan||cu.t,"Your next step, from your journal.",("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2),location.origin+location.pathname+"#try",false,cu.due)});
+ var cal=$("nx-cal");if(cal)cal.addEventListener("click",function(){var cu=st().cur;if(!cu)return;var d=new Date(cu.due);T.ics(cu.plan||cu.t,"Your small step, from your journal.",("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2),location.origin+location.pathname+"#try",false,cu.due)});
  var stop=$("nx-stop");if(stop)stop.addEventListener("click",function(){if(stop.dataset.sure!=="1"){stop.dataset.sure="1";stop.textContent="Tap again to stop it";return}finish("stopped")});
  box.querySelectorAll("[data-did]").forEach(function(b){b.addEventListener("click",function(){var cu=st().cur;if(cu)toggleDid(cu)})});
  box.querySelectorAll("[data-res]").forEach(function(b){b.addEventListener("click",function(){finish(b.dataset.res)})});
@@ -377,7 +377,7 @@ function finish(res){var s=st(),cu=s.cur;if(!cu)return;s.hist.push({key:cu.key,t
  sv("tmm-next",s);
  var l=exps();l.forEach(function(x){if(x.id===cu.exp&&!x.end){x.end=Date.now();var R=window.TMM_JR&&window.TMM_JR.result?window.TMM_JR.result(x):null;x.res=x.res||(R?{days:R.days,inn:R.inn,bef:R.bef,n:R.n}:{days:(x.did||[]).length,n:0})}});sv("tmm-exp",l);
  S.plans().forEach(function(p){if(p.src==="next"&&p.due===cu.due&&!p.done)S.setPlan(p.id,{done:res!=="stopped",dt:res!=="stopped"?Date.now():null})});
- var msg={habit:full?"You already keep three habits, which is plenty. This one is noted as helpful.":"Kept as a habit. Tap “I did it today” when you do it; the journal checks in around week four and week ten.",yes:"Noted as helpful. The journal will look for the next step.",unsure:"Noted. Unsure is a fair answer after one week; you can try it again later.",no:"Noted. The journal will not suggest it again for a while, and looks for something else.",stopped:"Stopped. Your next step is below when you want one."}[res];
+ var msg={habit:full?"You already keep three habits, which is plenty. This one is noted as helpful.":"Kept as a habit. Tap “I did it today” when you do it; the journal checks in around week four and week ten.",yes:"Noted as helpful. The journal will look for the next step.",unsure:"Noted. Unsure is a fair answer after one week; you can try it again later.",no:"Noted. The journal will not suggest it again for a while, and looks for something else.",stopped:"Stopped. A new small step is below when you want one."}[res];
  say(msg);try{document.dispatchEvent(new CustomEvent("tmm-change"))}catch(e){}draw()}
 
 window.TMM_NEXT={draw:draw,state:st,troubles:function(){return NX.tr},ask:function(tr){if(!trouble(tr))return false;setAsk(tr,null);draw();return true}};

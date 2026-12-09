@@ -33,7 +33,7 @@ def html():
     opts = "".join(f'<option value="{k}">{t}</option>' for k, t in MARK_KINDS)
     return (
         '<div class="lf-grid">'
-        '<div class="lf-card rv" id="lf-marks"><h3>Something changed</h3><p class="s">A new medicine, a move, a job, a loss: mark the day, and the journal shows how your moments looked before and after. Optional, and only on this device.</p>'
+        '<div class="lf-card rv" id="lf-marks"><h3>Mark a life change</h3><p class="s">A new medicine, a move, a job, a loss: mark the day, and the journal shows how your moments looked before and after. Optional, and only on this device.</p>'
         f'<div class="lf-row"><select id="lf-k" aria-label="What changed">{opts}</select><input type="date" id="lf-d" aria-label="The day it changed"></div>'
         '<div class="lf-row"><input type="text" id="lf-w" maxlength="60" placeholder="A few words, if you like" aria-label="A few words about it"><button type="button" class="lf-btn go" id="lf-add">Mark it</button></div>'
         '<p class="lf-msg" id="lf-m" role="status"></p><ul class="lf-list" id="lf-list"></ul>'
@@ -54,7 +54,7 @@ function side(a,b){var l=S.all().filter(function(x){return x.v!=null&&x.t>=a&&x.
 function look(m){var W=14*DAY,b=side(m.t-W,m.t),a=side(m.t,m.t+W);
  if(m.t+7*DAY>Date.now()&&a.n<4)return'<p>It is still early: after this day, check in a few more times and this fills in.</p>';
  if(b.n<4||a.n<4)return'<p>Not enough check-ins yet to compare: '+b.n+' in the two weeks before, '+a.n+' in the two weeks after. Four on each side are needed.</p>';
- var d=a.m-b.m,words=Math.abs(d)<.1?"about the same":d>0?"a little more pleasant":"a little less pleasant";if(Math.abs(d)>=.35)words=d>0?"more pleasant":"less pleasant";
+ var d=a.m-b.m,words=Math.abs(d)<.1?"about the same":d>0?"a little better":"a little harder";if(Math.abs(d)>=.35)words=d>0?"better":"harder";
  function sc(x){return Math.round((x+1)/2*100)}
  return'<div class="lf-ba"><div><b>'+sc(b.m)+'</b><span>before · '+b.n+' check-ins</span></div><div><b>'+sc(a.m)+'</b><span>after · '+a.n+' check-ins</span></div></div><p>Your moments were '+words+' in the two weeks after. This says what came with the change, not what caused it.</p>'}
 function marks(){var l=S.marks().slice().sort(function(a,b){return b.t-a.t}),box=$("lf-list");

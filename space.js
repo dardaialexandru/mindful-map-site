@@ -172,7 +172,7 @@
       (full && S.cyOn() ? '<div class="ci-step ci-sc" hidden><p class="ci-q2">Your body today <small>Optional. Your cycle days come from the dates your periods started.</small></p>' +
         '<div class="ci-cx" data-k="bl" role="group" aria-label="Bleeding today"><span>Bleeding today</span>' + BL.map(function (o) { return '<button type="button" data-v="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + '</button>' }).join("") + '</div>' +
         '<div class="ci-cx ci-sy" role="group" aria-label="Symptoms"><span>Symptoms</span>' + SY.map(function (o) { return '<button type="button" data-s="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + '</button>' }).join("") + '</div></div>' : '') +
-      (full ? '<div class="ci-step ci-s3" hidden><p class="ci-q2">What is part of it? <small>Optional. Pick any, or write below and tap what I notice.</small></p><div class="ci-tags" role="group" aria-label="What is part of it">' +
+      (full ? '<div class="ci-step ci-s3" hidden><p class="ci-q2">What is it about? <small>Optional. Pick any, or write below and tap what I notice.</small></p><div class="ci-tags" role="group" aria-label="What it is about">' +
         TAGS.slice(0, TAGS_SHOWN).map(tagBtn).join("") + '<button type="button" class="ci-moreb" aria-expanded="false">More topics ▾</button></div>' +
         '<div class="ci-tags ci-tagsmore" role="group" aria-label="More topics" hidden>' + TAGS.slice(TAGS_SHOWN).map(tagBtn).join("") + '</div>' +
         '<textarea class="ci-note" rows="2" maxlength="2000" placeholder="A note, if you want: what happened, what helped. Any language." aria-label="A note"></textarea>' +

@@ -152,7 +152,7 @@ function sd(a){var m=mean(a);return Math.sqrt(a.reduce(function(s,x){return s+(x
 /* two groups of moments: how different, and how clear (the same rule as the patterns: four moments, about twice the noise) */
 function diff(a,b){if(a.length<2||b.length<2)return null;var d=mean(a)-mean(b),s=Math.sqrt(sd(a)*sd(a)/a.length+sd(b)*sd(b)/b.length)||.3,z=d/s;
  return{d:d,z:z,na:a.length,nb:b.length,cl:a.length+b.length<6?-1:Math.abs(z)>=2&&Math.abs(d)>=.15?2:Math.abs(z)>=1?1:0}}
-function feel(d){return d>.05?"more pleasant":d<-.05?"less pleasant":"about the same"}
+function feel(d){return d>.05?"better":d<-.05?"harder":"about the same"}
 function fmtDay(t){return new Date(t).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})}
 
 /* ---------------- Today: a free place to note, a suggestion for this moment, your questions, what you have found, every part one tap away ---------------- */
@@ -185,7 +185,7 @@ function nowDraw(){var box=$("jh-now");if(!box)return;var g=suggestion();if(!g||
 function backDraw(){var box=$("jh-back");if(!box)return;var t=lastActivity(),n=count();
  if(!t||n<3||Date.now()-t<7*DAY||closed("back")){box.hidden=true;box.innerHTML="";return}
  var sg=H.mineSig()[0],days=Math.round((d0(Date.now())-d0(t))/DAY);
- box.hidden=false;box.innerHTML='<div><small>Welcome back</small><b class="t">Nothing was lost while you were away.</b><p>Your last note was '+plural(days,"day","days")+' ago. '+(sg?'Last time, your notes showed this: <b>if '+esc(H.phr(sg.k,sg.v))+'</b>, your moments tend to be '+(sg.c.d>0?"more":"less")+' pleasant. ':'')+'Pick up anywhere you like.</p></div><button type="button" class="jh-x" id="jh-bx" aria-label="Close">×</button>';
+ box.hidden=false;box.innerHTML='<div><small>Welcome back</small><b class="t">Nothing was lost while you were away.</b><p>Your last note was '+plural(days,"day","days")+' ago. '+(sg?'Last time, your notes showed this: <b>if '+esc(H.phr(sg.k,sg.v))+'</b>, your moments tend to be '+(sg.c.d>0?"better":"harder")+' than usual. ':'')+'Pick up anywhere you like.</p></div><button type="button" class="jh-x" id="jh-bx" aria-label="Close">×</button>';
  $("jh-bx").addEventListener("click",function(){close("back");backDraw()})}
 
 /* your questions: optional, as many as you like. Each one gathers what your notes show, what helps most people, and your step */
@@ -199,7 +199,7 @@ function signal(sig,M){var p=sig.split(":"),a,b,lab;
   if(last&&nd&&typeof last.v[p[1]]==="number")return{cl:3,txt:'You scored <b>'+esc(nd.n.toLowerCase())+' '+last.v[p[1]]+' out of 10</b> on your needs map of '+fmtDay(last.d)+'.'};return null}
  else return null;
  var r=diff(a.map(function(x){return x.v}),b.map(function(x){return x.v}));if(!r||r.cl<0||a.length<4)return null;
- return{cl:r.cl,txt:'When '+esc(lab)+', your moments are '+(r.cl===0?'about as pleasant as at other times':'<b>'+feel(r.d)+'</b> than at other times')+'<span class="jh-meta"><span class="jh-cl">'+(r.cl===2?"clear":r.cl===1?"a hint":"no clear difference")+'</span>'+plural(a.length,"moment","moments")+'</span>'}}
+ return{cl:r.cl,txt:'When '+esc(lab)+', your moments are '+(r.cl===0?'about the same as at other times':'<b>'+feel(r.d)+'</b> than at other times')+'<span class="jh-meta"><span class="jh-cl">'+(r.cl===2?"clear":r.cl===1?"possible":"no clear difference")+'</span>'+plural(a.length,"moment","moments")+'</span>'}}
 function qDraw(){var box=$("jh-qs-box");if(!box)return;var all=TRS(),mine=qs(),M=moments(),cur=window.TMM_NEXT?window.TMM_NEXT.state().cur:null;
  if(!all.length){box.innerHTML="";return}
  var h='';
@@ -224,7 +224,7 @@ function foundDraw(){var box=$("jh-found");if(!box)return;var M=moments();
  if(M.length<10){box.innerHTML='<p class="jh-empty">'+(M.length?'After about ten check-ins that say where you are and what you are doing, what stands out for you appears here. You have '+M.length+'.':'What stands out for you appears here after about ten check-ins. Your first one is just above.')+'</p>';return}
  var sg=H.mineSig().slice(0,3);
  if(!sg.length){box.innerHTML='<p class="jh-empty">Nothing stands out yet. That is an answer too: so far, your moments feel much the same across places, people and times.</p>';return}
- box.innerHTML='<ul class="jh-found">'+sg.map(function(o){var up=o.c.d>0;return'<li class="'+(up?"up":"dn")+'"><span class="ar" aria-hidden="true">'+(up?"↑":"↓")+'</span><span><b>If '+esc(H.phr(o.k,o.v))+'</b>, your moments tend to be '+(up?"more":"less")+' pleasant than usual.<span class="jh-meta"><span class="jh-cl">'+(o.c.cl===2?"clear":"a hint")+'</span>'+plural(o.c.n,"moment","moments")+'</span></span></li>'}).join("")+'</ul><p style="margin:10px 0 0"><a class="jh-more" href="#patterns">All your patterns →</a></p>'}
+ box.innerHTML='<ul class="jh-found">'+sg.map(function(o){var up=o.c.d>0;return'<li class="'+(up?"up":"dn")+'"><span class="ar" aria-hidden="true">'+(up?"↑":"↓")+'</span><span><b>If '+esc(H.phr(o.k,o.v))+'</b>, your moments tend to be '+(up?"better":"harder")+' than usual.<span class="jh-meta"><span class="jh-cl">'+(o.c.cl===2?"clear":"possible")+'</span>'+plural(o.c.n,"moment","moments")+'</span></span></li>'}).join("")+'</ul><p style="margin:10px 0 0"><a class="jh-more" href="#patterns">Everything that affects you →</a></p>'}
 
 /* every part of the journal, with what is new in it */
 function parts(){var M=moments(),now=Date.now(),ex=active(),sig=M.length>=10?H.mineSig():[],set=function(id,t){var e=$(id);if(e)e.textContent=t};
@@ -269,7 +269,7 @@ function expDraw(){var box=$("jl-exp"),ex=active(),now=Date.now();
   if(d0(now)>=addD(st,ex.days)){box.insertAdjacentHTML("afterbegin",'<p class="jl-res" style="background:#E4EBDC;margin:0 0 12px"><b>The week is over.</b> Read the result below, then end it to keep it in your history.</p>')}
  }else{var sig=H.mineSig().filter(function(o){return o.c.d>0&&["p","w","d","l"].indexOf(o.k)>-1}).slice(0,3);
   var h='<h3>Try one change for a week</h3><p class="jl-cap" style="margin:0 0 4px">Pick one. Each day you do it, tick it. The journal then compares your check-ins on days you did it with days you did not.</p><ul class="jl-pre">';
-  sig.forEach(function(o){var m={};m[o.k]=o.v;h+='<li><button type="button" data-t="'+esc("More moments when "+H.phr(o.k,o.v))+'" data-m=\''+JSON.stringify(m)+'\'><span class="tag you">From your patterns</span>More moments when '+esc(H.phr(o.k,o.v))+'</button></li>'});
+  sig.forEach(function(o){var m={};m[o.k]=o.v;h+='<li><button type="button" data-t="'+esc("More moments when "+H.phr(o.k,o.v))+'" data-m=\''+JSON.stringify(m)+'\'><span class="tag you">From your notes</span>More moments when '+esc(H.phr(o.k,o.v))+'</button></li>'});
   PRE.forEach(function(p,i){h+='<li><button type="button" data-i="'+i+'"><span class="tag">'+(p[0]?esc(DN[p[0]]||""):"Everyday")+'</span>'+esc(p[1])+'</button></li>'});
   h+='</ul><div class="jl-f"><label for="ex-own">Or your own</label><input id="ex-own" maxlength="80" placeholder="For example: lunch away from my desk"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="jl-btn" id="ex-go">Start this for 7 days</button><label class="jl-cap" style="margin:0"><input type="checkbox" id="ex-14"> Two weeks instead</label></div></div>';
   box.innerHTML=h;
@@ -281,7 +281,7 @@ function expDraw(){var box=$("jl-exp"),ex=active(),now=Date.now();
 
 /* ---------------- your week ---------------- */
 function weekDraw(){var M=moments(),now=Date.now(),a=M.filter(function(x){return x.t>now-7*DAY}),b=M.filter(function(x){return x.t<=now-7*DAY&&x.t>now-14*DAY}),box=$("jl-week");
- if(!a.length){box.innerHTML='<p class="jl-empty">Your week appears after your first check-in. Come back here once a week: it takes two minutes.</p>';return}
+ if(!a.length){box.innerHTML='<p class="jl-empty">Your weekly look back appears after your first check-in. Come back here once a week: it takes two minutes.</p>';return}
  var pa=a.filter(function(x){return x.v>.05}).length,pb=b.filter(function(x){return x.v>.05}).length,days={};a.forEach(function(x){days[d0(x.t)]=1});
  var plansDone=S.plans().filter(function(p){return p.done&&p.dt&&p.dt>now-7*DAY}).length;
  var h='<div class="jl-wk"><div><b>'+a.length+'</b><small>check-ins on '+Object.keys(days).length+' day'+(Object.keys(days).length>1?"s":"")+'</small></div><div><b>'+pa+' of '+a.length+'</b><small>felt pleasant</small></div>'+
@@ -353,17 +353,17 @@ def build():
          '<p class="hmeta">No account · No streaks · It stays on this device</p></div>'
          f'<div class="art">{SB.art_journal()}</div></div>{{WAVE}}</section>\n')
     sub = ('<nav class="jl-sub" aria-label="Parts of your journal"><div class="wrap">'
-           + "".join(f'<a href="#{i}">{t}</a>' for i, t in (("today", "Today"), ("space", "Your space"), ("patterns", "Patterns"), ("try", "Next step"), ("week", "Your week"),
-                                                              ("needs", "Your needs"), ("cycle", "Your cycle"), ("life", "Changes and notes"), ("entries", "All entries"), ("data", "Your data")))
+           + "".join(f'<a href="#{i}">{t}</a>' for i, t in (("today", "Today"), ("space", "When you feel better"), ("patterns", "What affects you"), ("try", "Try a small step"), ("week", "Weekly look back"),
+                                                              ("needs", "Your needs"), ("cycle", "Menstrual cycle"), ("life", "Life changes"), ("entries", "All entries"), ("data", "Backup and settings")))
            + '</div></nav>').replace('<a href="#cycle">', '<a href="#cycle" id="jl-tabcyc" hidden>')
     today = ('<div class="jh-back" id="jh-back" role="status" hidden></div><div class="jh-now" id="jh-now" hidden></div>' + CB.QUICK_HTML + '<div class="jr-grid">'
              '<div class="jr-card rv" id="jr-ci"></div>'
              '<div style="display:grid;gap:22px">' + NS.MINI + '<div class="jr-card rv"><h3>Your plans</h3><p class="s">From your next step, your sessions and your weekly reviews. Tick them off when done.</p><ul class="jr-plans" id="jr-plans"></ul></div>'
-             '<div class="jr-card rv"><h3>Ten minutes that help</h3><p class="s">A guided session that ends with one small plan.</p>'
+             '<div class="jr-card rv"><h3>Guided 10-minute sessions</h3><p class="s">A guided session that ends with one small plan.</p>'
              '<div style="display:grid;gap:8px"><a class="ci-next soft" href="session/flat.html"><b style="font-size:1.15rem">When everything feels flat</b></a><a class="ci-next soft" href="session/tense.html"><b style="font-size:1.15rem">When your mind won\'t settle</b></a><a class="ci-next soft" href="session/lonely.html"><b style="font-size:1.15rem">When you feel alone</b></a></div></div></div></div>'
-             + '<div class="jh-sec"><h3>What you are finding out</h3><p class="jh-sub">From your own notes. Nothing here is a diagnosis; it is what your moments show so far.</p><div id="jh-qs-box"></div><div id="jh-found"></div></div>''<nav class="jh-sec" aria-label="Every part of your journal"><h3>Your whole journal</h3><p class="jh-sub">Every part, one tap away. Use any of it, or none.</p><div class="jh-parts"><a href="#space"><b>Your space</b><span id="pt-space"></span></a><a href="#patterns"><b>Patterns</b><span id="pt-patterns"></span></a><a href="#try"><b>Next step</b><span id="pt-try"></span></a><a href="#week"><b>Your week</b><span id="pt-week"></span></a><a href="#needs"><b>Your needs</b><span id="pt-needs"></span></a><a href="#cycle"><b>Your cycle</b><span id="pt-cycle"></span></a><a href="#life"><b>Changes and notes</b><span id="pt-life"></span></a><a href="#entries"><b>All entries</b><span id="pt-entries"></span></a><a href="#data"><b>Your data</b><span id="pt-data"></span></a><a href="#why"><b>Why it works</b><span>What the research says, and the limits</span></a></div></nav>')
+             + '<div class="jh-sec"><h3>What your notes show</h3><p class="jh-sub">From your own notes. Nothing here is a diagnosis; it is what your moments show so far.</p><div id="jh-qs-box"></div><div id="jh-found"></div></div>''<nav class="jh-sec" aria-label="Every part of your journal"><h3>Everything in your journal</h3><p class="jh-sub">Every part, one tap away. Use any of it, or none.</p><div class="jh-parts"><a href="#space"><b>When you feel better</b><span id="pt-space"></span></a><a href="#patterns"><b>What affects you</b><span id="pt-patterns"></span></a><a href="#try"><b>Try a small step</b><span id="pt-try"></span></a><a href="#week"><b>Weekly look back</b><span id="pt-week"></span></a><a href="#needs"><b>Your needs</b><span id="pt-needs"></span></a><a href="#cycle"><b>Menstrual cycle</b><span id="pt-cycle"></span></a><a href="#life"><b>Life changes</b><span id="pt-life"></span></a><a href="#entries"><b>All entries</b><span id="pt-entries"></span></a><a href="#data"><b>Backup and settings</b><span id="pt-data"></span></a><a href="#why"><b>The research and its limits</b><span>What studies show, and what they cannot</span></a></div></nav>')
     space_inner = (f'<div class="hs" id="hs">{HB.CSS}'
-                   '<div class="jl-card" id="hs-none" hidden><h3 style="margin-top:0">Your space appears as you check in</h3><p>Each moment you note becomes a dot in your day, and every place, person and activity gets a row that shows whether those moments feel better or harder than your usual. After a few check-ins you will see where, when and with whom you feel better.</p><p style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0"><a class="ci-next" href="#today">Note how you are now</a><button type="button" class="ci-next soft" data-src="ex">See a made-up example</button></p></div><div id="hs-body"><div class="hs-src" style="margin:0 0 6px"><button type="button" data-src="mine" aria-pressed="true">My moments (<span id="hs-nm">0</span>)</button><button type="button" data-src="ex" aria-pressed="false">A made-up example</button></div><p class="hs-ban" id="hs-ban"></p>'
+                   '<div class="jl-card" id="hs-none" hidden><h3 style="margin-top:0">This fills in as you check in</h3><p>Each moment you note becomes a dot in your day, and every place, person and activity gets a row that shows whether those moments feel better or harder than your usual. After a few check-ins you will see where, when and with whom you feel better.</p><p style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0"><a class="ci-next" href="#today">Note how you are now</a><button type="button" class="ci-next soft" data-src="ex">See a made-up example</button></p></div><div id="hs-body"><div class="hs-src" style="margin:0 0 6px"><button type="button" data-src="mine" aria-pressed="true">My moments (<span id="hs-nm">0</span>)</button><button type="button" data-src="ex" aria-pressed="false">A made-up example</button></div><p class="hs-ban" id="hs-ban"></p>'
                    '<p class="hs-lead" id="hs-lead" aria-live="polite"></p>'
                    '<div class="hs-day" id="hs-day"><div class="hs-dh"><h3>Your day</h3><div class="hs-dk"><span><i class="d"></i>A moment: higher is more pleasant, bigger is more energy</span><span><i class="l1"></i>Your usual</span><span id="hs-lgt" hidden><i class="l2"></i>The moments you picked</span></div></div>'
                    '<svg class="hs-svg" id="hs-svg" role="img" aria-label="Your moments across the hours of the day"></svg></div>'
@@ -377,10 +377,10 @@ def build():
                    '<div class="jr-grid"><div class="jr-card rv"><div class="jr-cal" id="jr-cal"></div><div class="jr-legend"><span><i style="background:#D9A53A"></i>Pleasant, more energy</span><span><i style="background:#6FA07E"></i>Pleasant, calmer</span><span><i style="background:#C9674A"></i>Unpleasant, more energy</span><span><i style="background:#5B6FA6"></i>Unpleasant, low energy</span></div><p class="sp-small" id="jr-calc" style="margin:8px 0 0"></p></div>'
                    '<div style="display:grid;gap:22px"><div class="jr-card rv"><h3>The last two weeks</h3><p class="s">How your check-ins were spread.</p><div class="jr-q" id="jr-mix"></div></div>'
                    '<div class="jr-card rv"><h3>Your words</h3><p class="s" id="jr-wn"></p><div class="jr-wc" id="jr-wc"></div><p class="jr-cav">People who name their feelings more precisely tend to cope better. More varied words is a good sign, not a score.</p></div></div></div></div></div>')
-    patterns = ('<div class="jl-card rv" id="hs-sig"></div><div id="hs-more"><p class="jl-cap">A pattern is called clear only when it stands out from your own usual by about twice its own noise, over at least four moments. Tap one to see those moments in your space.</p>'
+    patterns = ('<div class="jl-card rv" id="hs-sig"></div><div id="hs-more"><p class="jl-cap">A pattern is called clear only when it stands out from your own usual by about twice its own noise, over at least four moments. Tap one to see those moments in your day.</p>'
                 '<h3 style="margin:30px 0 8px;font-size:1.25rem">What came after hard moments</h3><div class="jl-card rv" id="hs-ch"></div>'
                 '<p class="jl-cap">In a study of 28,000 people, a bad mood tended to lead to something pleasant next, and a good mood to useful but harder tasks. Knowing your own version helps you choose on purpose.</p>'
-                '<h3 style="margin:30px 0 8px;font-size:1.25rem">Your week, hour by hour</h3><div class="jl-card rv hs-wk" id="hs-wk"></div></div>' + CB.GOOD_HTML)
+                '<h3 style="margin:30px 0 8px;font-size:1.25rem">Each day of the week, hour by hour</h3><div class="jl-card rv hs-wk" id="hs-wk"></div></div>' + CB.GOOD_HTML)
     needs = '<div class="jl-card rv" id="jl-needs"></div>'
     tryb = ('<div class="jl-2"><div class="jl-card rv" id="jl-exp"></div><div><div class="jl-card rv"><h3>Your past experiments</h3><div id="jl-exh"></div></div>'
             '<div class="jl-card rv" style="margin-top:22px"><h3>Why experiments</h3><p class="jl-cap" style="margin:0">A pattern in your notes can come from many things at once. Trying one change on purpose, and comparing the days you did it with the days you did not, is the fairest test you can run on yourself. It is still not proof: a week is short, and a good week brings good days on its own.</p></div></div></div>')
@@ -399,24 +399,24 @@ def build():
               '<li><b>You choose when to check in.</b> Many people note strong moments more than ordinary ones, so the picture leans toward the peaks.</li>'
               '<li><b>Tracking alone is not treatment.</b> In trials with people who have depression, tracking mood on its own did not clearly lower symptoms, and weekly feedback on good moments helped some people only over weeks. There are no streaks here and nothing to keep up. If noting your mood makes you feel worse, stop, and use the <a href="sessions.html">sessions</a> or <a href="help.html">help lines</a> instead.</li>'
               '<li><b>Good moments are a gentle practice.</b> Noting what went well has small effects in trials, and an analysis that corrected for study size found them smaller than first reported. Use it as a habit of noticing, not as treatment.</li>'
-              '<li><b>The cycle is optional and never a forecast of how you will feel.</b> Studies that followed women day by day found no steady mood link in many of them, so the Your cycle tab checks your own notes cycle by cycle and says plainly when there is nothing steady.</li>'
+              '<li><b>The cycle is optional and never a forecast of how you will feel.</b> Studies that followed women day by day found no steady mood link in many of them, so the Menstrual cycle tab checks your own notes cycle by cycle and says plainly when there is nothing steady.</li>'
               '<li><b>The notes reader is a word list, not understanding.</b> It looks for words in English, Romanian and Spanish and only suggests; it misses what it has no word for, and it can be wrong about what a word means in your sentence. It never guesses your mood. Your own tags and the words that keep coming back are there for everything the list does not know.</li>'
               '<li><b>Before and after is not cause and effect.</b> A mark on the timeline shows what came with a change, over weeks, with nothing to say what caused it.</li>'
               '<li><b>Nothing leaves this device.</b> Place is only a word you pick, never a location. No account, no server.</li></ul></div>'
-              '<h3 style="margin:30px 0 12px;font-size:1.25rem">The five dimensions of your space, and what research says</h3>' + HB.dims())
+              '<h3 style="margin:30px 0 12px;font-size:1.25rem">The five things your notes look at, and what research says</h3>' + HB.dims())
     S2 = SB.sec
     b = (f'{CSS}{NS.CSS}{CB.CSS}{LF.CSS}{sub}'
          + S2("", "Today", "Note anything, any way you like. Nothing is required, and every part of your journal is one tap away below.", today, "blk", "today")
-         + S2("", "Your space", "When, where and with whom you feel better, from your own moments.", space_inner, "blk tint", "space")
-         + S2("", "Patterns", "Not “I am an anxious person”, but “if this, then that”. People are steady in their own if-then patterns, even when their averages look alike.", patterns, "blk", "patterns")
-         + S2("", "Changes and notes", "Mark what changed, and let the journal read your older notes. Optional.", LF.html(), "blk", "life")
-         + S2("", "Your cycle", "Your own dates, your own mood and body, cycle by cycle. Optional, and only on this device.", CB.CYCLE_HTML, "blk tint", "cycle")
+         + S2("", "When you feel better", "When, where and with whom you feel better, from your own moments.", space_inner, "blk tint", "space")
+         + S2("", "What affects you", "Not “I am an anxious person”, but “if this, then that”. People are steady in their own if-then patterns, even when their averages look alike.", patterns, "blk", "patterns")
+         + S2("", "Life changes", "Mark what changed, and let the journal read your older notes. Optional.", LF.html(), "blk", "life")
+         + S2("", "Menstrual cycle", "Your own dates, your own mood and body, cycle by cycle. Optional, and only on this device.", CB.CYCLE_HTML, "blk tint", "cycle")
          + S2("", "Your needs", "The fourteen needs on the map, as you scored them.", needs, "blk", "needs")
-         + S2("", "Your next step", "From your own notes to one small change, with the research behind it, a real date, and a check after a week.", NS.HTML + '<div style="height:22px"></div>' + tryb, "blk", "try")
-         + S2("", "Your week", "Two minutes, once a week: look back, keep one thing, change one thing.", week, "blk tint", "week")
+         + S2("", "Try a small step", "From your own notes to one small change, with the research behind it, a real date, and a check after a week.", NS.HTML + '<div style="height:22px"></div>' + tryb, "blk", "try")
+         + S2("", "Weekly look back", "Two minutes, once a week: look back, keep one thing, change one thing.", week, "blk tint", "week")
          + S2("", "All entries", "Check-ins, sessions, practices and your needs maps. Edit or delete any check-in.", entries, "blk", "entries")
-         + S2("", "Your data", "Your journal lives only in this browser. Back it up, move it, or delete it.", data, "blk tint", "data")
-         + S2("", "Why it works, and its limits", "", limits, "blk", "why")
+         + S2("", "Backup and settings", "Your journal lives only in this browser. Back it up, move it, or delete it.", data, "blk tint", "data")
+         + S2("", "The research and its limits", "", limits, "blk", "why")
          + SB.src_block([SB.SRC[k] for k in ("label", "gran", "gran2", "users", "mood", "adv")] + [SB.li(u, t, "research") for u, t in HB.SRC.values()] + [SB.li(u, t, "research") for u, t in CB.SRC.values()]))
     js = (HB.JS.replace("__LINKS__", json.dumps(HB.LINKS)).replace("__NAMES__", json.dumps(HB.NAMES)).replace("__NOTES__", json.dumps(HB.NOTES)).replace("__SRC__", json.dumps(HB.SRC))
           + SB.JOURNAL_JS

@@ -188,16 +188,16 @@ var T=window.TMM,S=T.store,esc=T.esc,R=T.root||"",$=function(i){return document.
 var CX=T.cx,CTX=T.ctx,LINKS=__LINKS__,NAMES=__NAMES__,NOTES=__NOTES__,SRC=__SRC__;
 var DP=[["night","Night",0,5],["early","Early morning",5,9],["morn","Morning",9,12],["after","Afternoon",12,17],["eve","Evening",17,21],["late","Late evening",21,24]];
 var DPN={};DP.forEach(function(d){DPN[d[0]]=d[1]});
-var DIM=[["l","Loudest layer"],["p","Where"],["w","With whom"],["d","Doing"],["ch","Choice"],["tg","Part of it"],["ct","Your own tags"],["dp","Time of day"],["wk","Week"]];
-function DM(){return S.cyOn&&S.cyOn()?DIM.concat([["cy","Cycle"]]):DIM}
+var DIM=[["l","What was strongest: mind, body or spirit"],["p","Where"],["w","With whom"],["d","What you were doing"],["ch","Your choice or not"],["tg","What it was about"],["ct","Your own tags"],["dp","Time of day"],["wk","Weekday or weekend"]];
+function DM(){return S.cyOn&&S.cyOn()?DIM.concat([["cy","Menstrual cycle"]]):DIM}
 var TGN={};Object.keys(T.tag||{}).forEach(function(k){TGN[k]=T.tag[k].n});
 function has(x,k,v){return k==="tg"?(x.tg||[]).indexOf(v)>-1:k==="ct"?(x.ct||[]).indexOf(v)>-1:x.c[k]===v}
 var LAB={l:CX.l.o,p:CX.p.o,w:CX.w.o,d:CX.d.o,ch:CX.ch.o,tg:TGN,ct:{},dp:DPN,wk:{day:"Weekday",end:"Weekend"},cy:{per:"Period days",mid:"In between",pre:"Week before the period"}};
-var SHORT={l:{mind:"Mind",body:"Body",spirit:"Spirit",calm:"All quiet"}};
+var SHORT={l:{mind:"Mind",body:"Body",spirit:"Spirit",calm:"All calm"}};
 function lab(k,v){return (SHORT[k]&&SHORT[k][v])||LAB[k][v]||(k==="ct"?v.charAt(0).toUpperCase()+v.slice(1):v)}
 function phr(k,v){var o={l:function(){return v==="calm"?"all is fairly quiet in you":lab(k,v).toLowerCase()+" is loudest"},p:function(){return{home:"you are at home",work:"you are at work or study",way:"you are on the way",out:"you are outdoors",in:"you are somewhere else inside"}[v]},
  w:function(){return v==="alone"?"you are alone":"you are with "+{partner:"your partner",family:"family",friends:"friends",others:"colleagues or others"}[v]},d:function(){return"you are "+lab(k,v).toLowerCase()},
- ch:function(){return v==="yes"?"it is your choice":"you had to"},dp:function(){return"it is "+lab(k,v).toLowerCase()},tg:function(){return"“"+lab(k,v).toLowerCase()+"” is part of it"},ct:function(){return"“"+v+"” is part of it"},wk:function(){return v==="end"?"it is the weekend":"it is a weekday"},cy:function(){return v==="per"?"it is a period day":v==="pre"?"it is the week before your period":"it is between your period and the week before the next"}};return o[k]()}
+ ch:function(){return v==="yes"?"it is your choice":"you had to"},dp:function(){return"it is "+lab(k,v).toLowerCase()},tg:function(){return"it is about “"+lab(k,v).toLowerCase()+"”"},ct:function(){return"it is about “"+v+"”"},wk:function(){return v==="end"?"it is the weekend":"it is a weekday"},cy:function(){return v==="per"?"it is a period day":v==="pre"?"it is the week before your period":"it is between your period and the week before the next"}};return o[k]()}
 /* ---------- data: your moments, or a made-up example ---------- */
 function mine(){return S.all().filter(function(x){return x.v!=null&&x.t}).map(norm)}
 function norm(x){var d=new Date(x.t),h=d.getHours()+d.getMinutes()/60,c=x.c||{},o={t:x.t,v:x.v,e:x.e==null?0:x.e,w:x.w||"",h:h,c:{},tg:(x.tags||[]).slice(),ct:(x.ct||[]).slice(),id:x.id};for(var k in c)o.c[k]=c[k];
@@ -214,7 +214,7 @@ var src="mine",M=[],flt={},sel=null,hold=false;
 function load(){var my=mine();var withC=my.filter(function(x){return x.c.l||x.c.p||x.c.w||x.c.d||x.tg.length}).length;
  $("hs-nm").textContent=my.length;var none=$("hs-none"),body=$("hs-body");if(none&&body){var empty=!my.length&&src!=="ex";none.hidden=!empty;body.hidden=empty}else if(src==="mine"&&!my.length)src="ex";M=src==="ex"?example():my;
  document.querySelectorAll("[data-src]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.src===src)});
- $("hs-ban").innerHTML=src==="ex"?"<b>This is a made-up example</b>, so you can see how it works. Your own space fills as you check in with the new “where and what” step. Nothing leaves this device.":
+ $("hs-ban").innerHTML=src==="ex"?"<b>This is a made-up example</b>, so you can see how it works. Your own picture fills in as you check in with the new “where and what” step. Nothing leaves this device.":
   (withC<8?"You have <b>"+my.length+"</b> moment"+(my.length===1?"":"s")+", <b>"+withC+"</b> with a place or activity. Patterns start to show from about two weeks of check-ins; until then, read them as hints.":"Your own moments: <b>"+my.length+"</b>, of which <b>"+withC+"</b> say where and what. Everything here is computed on this device.");
  if(!hold){flt={};sel=null}hold=false;draw();chips();panel();lead();var keep=M;M=my;sig();week();choices();M=keep}
 /* ---------- stats ---------- */
@@ -223,7 +223,7 @@ function sd(a){var m=mean(a);return Math.sqrt(a.reduce(function(s,x){return s+(x
 function slice(f){return M.filter(function(x){for(var k in f)if(!has(x,k,f[k]))return false;return true})}
 function compare(sub){var all=M.map(function(x){return x.v}),a=sub.map(function(x){return x.v}),n=a.length;if(n<1)return null;var mu=mean(all),s=sd(all)||.5,d=mean(a)-mu,z=n>1?d/(s/Math.sqrt(n)):0;
  return{n:n,m:mean(a),d:d,z:z,pos:a.filter(function(v){return v>.05}).length,e:mean(sub.map(function(x){return x.e}))-mean(M.map(function(x){return x.e})),cl:n<4?-1:Math.abs(z)>=2&&Math.abs(d)>=.15?2:Math.abs(z)>=1?1:0}}
-function clar(c){return c.cl<0?'<span class="hs-clar c0">Too few moments yet</span>':c.cl===2?'<span class="hs-clar c2">Clear in your moments</span>':c.cl===1?'<span class="hs-clar c1">A hint</span>':'<span class="hs-clar c0">No clear difference</span>'}
+function clar(c){return c.cl<0?'<span class="hs-clar c0">Too few moments yet</span>':c.cl===2?'<span class="hs-clar c2">Clear</span>':c.cl===1?'<span class="hs-clar c1">Possible</span>':'<span class="hs-clar c0">No clear difference</span>'}
 /* ---------- the space: your day as a strip of sky, then where, with whom and what, each on one shared scale ----------
    Why not a clock and circles: people read position on a common scale far more accurately than angles, areas or colour,
    and a linear 24-hour chart was read as well as or better than a radial one even for daily patterns. */
@@ -243,11 +243,11 @@ function draw(){var svg=$("hs-svg");if(!svg)return;var W=Math.max(280,Math.round
  for(var t=3;t<24;t+=3)h+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="#fff" stroke-width="'+(t%6?1:1.8)+'" opacity="'+(t%6?.55:.95)+'"/>';
  h+='<line x1="'+X(0)+'" x2="'+X(24)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#A89878" stroke-width="1" stroke-dasharray="3 5"/>';
  [[0,"Midnight"],[6,"6:00"],[12,"Noon"],[18,"18:00"],[24,"Midnight"]].forEach(function(q,i){h+='<text class="ax" x="'+X(q[0])+'" y="'+(H-9)+'" text-anchor="'+(i===0?"start":i===4?"end":"middle")+'">'+q[1]+'</text>'});
- if(!narrow)h+='<text class="ax" x="'+(ml-10)+'" y="'+(Y(.72)+4)+'" text-anchor="end">Pleasant</text><text class="ax" x="'+(ml-10)+'" y="'+(Y(0)+4)+'" text-anchor="end">Neutral</text><text class="ax" x="'+(ml-10)+'" y="'+(Y(-.72)+4)+'" text-anchor="end">Hard</text>';
- else h+='<text class="ax" x="'+(X(0)+10)+'" y="'+(mt+16)+'">Pleasant</text><text class="ax" x="'+(X(0)+10)+'" y="'+(H-mb-8)+'">Hard</text>';
+ if(!narrow)h+='<text class="ax" x="'+(ml-10)+'" y="'+(Y(.72)+4)+'" text-anchor="end">Pleasant</text><text class="ax" x="'+(ml-10)+'" y="'+(Y(0)+4)+'" text-anchor="end">Neutral</text><text class="ax" x="'+(ml-10)+'" y="'+(Y(-.72)+4)+'" text-anchor="end">Unpleasant</text>';
+ else h+='<text class="ax" x="'+(X(0)+10)+'" y="'+(mt+16)+'">Pleasant</text><text class="ax" x="'+(X(0)+10)+'" y="'+(H-mb-8)+'">Unpleasant</text>';
  h+='<path class="usual" d="'+path(smooth(M),X,Y)+'"/><path class="these" d=""/>';
  h+='<g class="dots">';M.forEach(function(m,i){var j=(hash(m.t)-.5)*(narrow?3:5);m._x=X(m.h);m._y=Y(Math.max(-.95,Math.min(.95,m.v)))+j;h+='<g class="dot" data-i="'+i+'"><circle cx="'+m._x.toFixed(1)+'" cy="'+m._y.toFixed(1)+'" r="'+((narrow?3.2:4.2)+(narrow?2.2:3.2)*(m.e+1)/2).toFixed(1)+'" fill="'+col(m.v,m.e)+'"><title>'+esc(moLabel(m))+'</title></circle></g>'});h+='</g>';
- svg.innerHTML=h;svg.setAttribute("aria-label","Your moments across the hours of the day: "+M.length+" in all. Higher is more pleasant. The scales below say the same in words.");
+ svg.innerHTML=h;svg.setAttribute("aria-label","Your moments across the hours of the day: "+M.length+" in all. Higher is more pleasant. The rows below say the same in words.");
  svg.querySelectorAll(".dot").forEach(function(g){g.addEventListener("click",function(){pick(+g.dataset.i)})});mark()}
 function moLabel(m){var d=new Date(m.t),s=d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})+", "+d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"});return(m.w?m.w+", ":"")+s}
 function mark(){var any=Object.keys(flt).length>0,hs=$("hs");if(!hs)return;hs.classList.toggle("f",any||sel!=null);
@@ -274,10 +274,10 @@ function chips(){var box=$("hs-f");if(!box)return;var all=M.map(function(x){retu
  DM().forEach(function(d){var k=d[0];var rows=vals(k).map(function(v){var sub=M.filter(function(x){return has(x,k,v)}),n=sub.length;if(!n)return null;var dd=mean(sub.map(function(x){return x.v}))-mu,se=n>1?s/Math.sqrt(n):s,c=compare(sub);return{v:v,n:n,d:dd,se:se,cl:c?c.cl:-1}}).filter(Boolean);
   if(!rows.length)return;if(MAIN.indexOf(k)<0){extra++;if(!more)return}
   rows.sort(function(a,b){return((b.n>=4)-(a.n>=4))||(b.d-a.d)});
-  h+='<div class="hs-sc'+(k==="l"&&trio()?" lay":"")+'" role="group" aria-label="'+esc(d[1])+'"><h4>'+esc(d[1])+'</h4>'+(k==="l"?trio():"")+'<div class="hs-rows">'+rows.map(function(r){var c0=r.n<4?"few":r.cl>=1?(r.d>0?"up":"dn"):"eq",say=r.n<4?"too few moments to tell":r.cl<1?"about your usual":r.d>0?"more pleasant than your usual"+(r.cl===2?", clearly":", a hint"):"harder than your usual"+(r.cl===2?", clearly":", a hint");
+  h+='<div class="hs-sc'+(k==="l"&&trio()?" lay":"")+'" role="group" aria-label="'+esc(d[1])+'"><h4>'+esc(d[1])+'</h4>'+(k==="l"?trio():"")+'<div class="hs-rows">'+rows.map(function(r){var c0=r.n<4?"few":r.cl>=1?(r.d>0?"up":"dn"):"eq",say=r.n<4?"too few moments to tell":r.cl<1?"about your usual":r.d>0?"better than your usual"+(r.cl===2?", clear":", possible"):"harder than your usual"+(r.cl===2?", clear":", possible");
    return'<button type="button" class="hs-r '+c0+'" data-k="'+k+'" data-v="'+esc(r.v)+'" aria-pressed="'+(flt[k]===r.v)+'" aria-label="'+esc(lab(k,r.v)+": "+r.n+" moment"+(r.n>1?"s":"")+", "+say)+'"><span class="nm">'+(k==="l"?'<i class="sw" style="background:'+(LCOL[r.v]||"#999")+'"></i>':"")+esc(lab(k,r.v))+'</span>'+
     '<span class="tr" aria-hidden="true"><i class="bd" style="left:'+px(r.d-r.se).toFixed(1)+'%;width:'+Math.max(2,px(r.d+r.se)-px(r.d-r.se)).toFixed(1)+'%"></i><i class="pt" style="left:'+px(r.d).toFixed(1)+'%"></i></span><span class="n">'+r.n+'</span></button>'}).join("")+'</div></div>'});
- if(extra)h+='<p style="margin:4px 0 0"><button type="button" class="hs-mr" id="hs-mr" aria-expanded="'+more+'">'+(more?"Show fewer":"Show more: what was part of it, your own tags, weekday or weekend"+(S.cyOn&&S.cyOn()?", your cycle":""))+'</button></p>';
+ if(extra)h+='<p style="margin:4px 0 0"><button type="button" class="hs-mr" id="hs-mr" aria-expanded="'+more+'">'+(more?"Show fewer":"Show more: what it was about, your own tags, weekday or weekend"+(S.cyOn&&S.cyOn()?", your cycle":""))+'</button></p>';
  if(!M.length)h='<p class="hs-empty">No moments yet.</p>';
  box.innerHTML=h;
  box.querySelectorAll(".hs-r").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.k,v=b.dataset.v;if(flt[k]===v)delete flt[k];else flt[k]=v;sel=null;chips();mark();panel();var nb=null;box.querySelectorAll(".hs-r").forEach(function(x){if(x.dataset.k===k&&x.dataset.v===v)nb=x});if(nb)nb.focus()})});
@@ -286,7 +286,7 @@ function chips(){var box=$("hs-f");if(!box)return;var all=M.map(function(x){retu
 /* on a phone the summary rides along at the bottom, so a tap far down the list still shows its answer */
 function bar(){var b=$("hs-bar");if(!b)return;var keys=Object.keys(flt);if(!keys.length){b.hidden=true;b.innerHTML="";return}
  var sub=slice(flt),c=compare(sub),t=keys.map(function(k){return lab(k,flt[k])}).join(" · ");
- b.hidden=false;b.innerHTML='<span><b>'+esc(t)+'</b> · '+(c?c.n+' moment'+(c.n>1?"s":"")+', '+(c.n<4?"too few to tell":c.cl<1?"about your usual":c.d>0?"more pleasant":"harder"):"none")+'</span><button type="button" id="hs-bsee">See</button><button type="button" id="hs-bclr">Clear</button>';
+ b.hidden=false;b.innerHTML='<span><b>'+esc(t)+'</b> · '+(c?c.n+' moment'+(c.n>1?"s":"")+', '+(c.n<4?"too few to tell":c.cl<1?"about your usual":c.d>0?"better":"harder"):"none")+'</span><button type="button" id="hs-bsee">See</button><button type="button" id="hs-bclr">Clear</button>';
  $("hs-bsee").addEventListener("click",function(){var d=$("hs-day");if(d)d.scrollIntoView({behavior:"smooth",block:"start"})});$("hs-bclr").addEventListener("click",clearAll)}
 function linkList(k,v){var l=(LINKS[k]||{})[v]||[];return l.length?'<div class="hs-links">'+l.map(function(p){return'<a href="'+R+(p==="life"?"life.html":p+".html")+'">'+esc(NAMES[p]||p)+' →</a>'}).join("")+'</div>':""}
 function note(k,v){var n=NOTES[k+":"+v];if(!n)return"";var s=n[1]&&SRC[n[1]];return'<div class="hs-note">'+esc(n[0])+(s?'<small>'+esc(s[1])+'</small>':"")+'</div>'}
@@ -299,8 +299,8 @@ function panel(){var p=$("hs-p"),keys=Object.keys(flt);
  var h='<button type="button" class="hs-x" data-clear="1">Clear</button><h3>'+esc(title)+'</h3>';
  if(!c){h+='<p class="hs-empty">No moments here yet.</p>'}else{
   h+='<div class="hs-stat"><div><b>'+c.n+'</b><small>moment'+(c.n>1?"s":"")+'</small></div><div><b>'+c.pos+' of '+c.n+'</b><small>pleasant</small></div><div><b>'+(c.e>.12?"More":c.e<-.12?"Less":"Usual")+'</b><small>energy</small></div></div>';
-  var dir=c.d>.05?"more pleasant":c.d<-.05?"less pleasant":"about as pleasant";
-  h+='<p>Compared with your usual, these moments feel <b>'+dir+'</b>.'+clar(c)+'</p>';
+  var dir=c.d>.05?"better":c.d<-.05?"harder":"about the same";
+  h+='<p>Compared with your usual, these moments were <b>'+dir+'</b>.'+clar(c)+'</p>';
   var top={};sub.forEach(function(x){["d","w","p"].forEach(function(k){if(flt[k]||!x.c[k])return;var key=k+":"+x.c[k];top[key]=(top[key]||0)+1})});
   var tl=Object.keys(top).sort(function(a,b){return top[b]-top[a]}).slice(0,3);if(tl.length)h+='<p class="k">Most often with it</p><p style="margin:0">'+tl.map(function(t){var s=t.split(":");return esc(lab(s[0],s[1]))+" ("+top[t]+")"}).join(", ")+'</p>';
   var ws=sub.filter(function(x){return x.w}).map(function(x){return x.w}),wc={};ws.forEach(function(w){wc[w]=(wc[w]||0)+1});var wl=Object.keys(wc).sort(function(a,b){return wc[b]-wc[a]}).slice(0,4);
@@ -317,17 +317,17 @@ function sig(){var out=sigList();var up=out.filter(function(o){return o.c.d>0}).
  var more=$("hs-more");if(more)more.hidden=M.length<10;
  if(M.length<10){box.innerHTML='<p class="hs-empty" style="font-size:1rem">Your patterns appear after about ten check-ins that say where and what. You have <b>'+M.length+'</b>.</p><p style="margin:12px 0 0"><a class="ci-next" href="#today" style="display:inline-block">Note how you are now</a></p>';return}
  if(!up.length&&!dn.length){box.innerHTML='<p class="hs-empty">Nothing stands out yet. That is an answer too: so far, your moments feel much the same across places and times.</p>';return}
- var li=function(o,cls){return'<li class="'+cls+'"><button type="button" data-k="'+o.k+'" data-v="'+o.v+'"><span class="ar">'+(cls==="up"?"↑":"↓")+'</span><span><b>If '+esc(phr(o.k,o.v))+'</b>, then your moments tend to be '+(cls==="up"?"more":"less")+' pleasant than usual <small style="color:#8A7A5A">('+o.c.pos+' of '+o.c.n+' pleasant)</small></span>'+clar(o.c)+'</button></li>'};
- box.innerHTML=(up.length?'<p class="k" style="font:700 .72rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A6420">Brighter for you</p><ul class="hs-sig">'+up.map(function(o){return li(o,"up")}).join("")+'</ul>':"")+
-  (dn.length?'<p class="k" style="font:700 .72rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#56607A;margin-top:16px">Heavier for you</p><ul class="hs-sig">'+dn.map(function(o){return li(o,"dn")}).join("")+'</ul>':"");
+ var li=function(o,cls){return'<li class="'+cls+'"><button type="button" data-k="'+o.k+'" data-v="'+o.v+'"><span class="ar">'+(cls==="up"?"↑":"↓")+'</span><span><b>If '+esc(phr(o.k,o.v))+'</b>, then your moments tend to be '+(cls==="up"?"better":"harder")+' than usual <small style="color:#8A7A5A">('+o.c.pos+' of '+o.c.n+' pleasant)</small></span>'+clar(o.c)+'</button></li>'};
+ box.innerHTML=(up.length?'<p class="k" style="font:700 .72rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A6420">Better for you</p><ul class="hs-sig">'+up.map(function(o){return li(o,"up")}).join("")+'</ul>':"")+
+  (dn.length?'<p class="k" style="font:700 .72rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#56607A;margin-top:16px">Harder for you</p><ul class="hs-sig">'+dn.map(function(o){return li(o,"dn")}).join("")+'</ul>':"");
  box.querySelectorAll("button[data-k]").forEach(function(b){b.addEventListener("click",function(){window.HS.filter(b.dataset.k,b.dataset.v)})})}
 /* ---------- your week ---------- */
-function week(){var days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],box=$("hs-wk");if(M.length<5){box.innerHTML='<p class="hs-empty">Your week fills in after a few check-ins.</p>';return}
+function week(){var days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],box=$("hs-wk");if(M.length<5){box.innerHTML='<p class="hs-empty">This fills in after a few check-ins.</p>';return}
  var h='<table><thead><tr><th></th>'+DP.map(function(p){return'<th>'+p[1]+'</th>'}).join("")+'</tr></thead><tbody>';
  days.forEach(function(dn,di){h+='<tr><th>'+dn+'</th>';DP.forEach(function(p){var c=M.filter(function(x){var w=(new Date(x.t).getDay()+6)%7;return w===di&&x.c.dp===p[0]});
   if(!c.length){h+='<td></td>';return}var m=mean(c.map(function(x){return x.v})),bg=m>=0?"rgba(214,160,48,"+(0.15+Math.min(.75,m*.9))+")":"rgba(110,125,165,"+(0.15+Math.min(.75,-m*.9))+")";
   h+='<td style="background:'+bg+'" title="'+c.length+' moments">'+(m>.05?"+":m<-.05?"−":"·")+'<small>'+c.length+'</small></td>'});h+='</tr>'});
- box.innerHTML=h+'</tbody></table><p style="font-size:.84rem;color:#6B6350;margin:8px 0 0">Gold means more pleasant, slate means less; the small number is how many moments. Empty cells: no check-ins then.</p>'}
+ box.innerHTML=h+'</tbody></table><p style="font-size:.84rem;color:#6B6350;margin:8px 0 0">Gold means better than usual, slate means harder; the small number is how many moments. Empty cells: no check-ins then.</p>'}
 /* ---------- your choices: what came after hard moments ---------- */
 function choices(){var box=$("hs-ch"),pairs=[];for(var i=0;i+1<M.length;i++){var a=M[i],b=M[i+1];if(b.t-a.t<12*36e5&&a.v<0&&b.c.d)pairs.push([a,b])}
  if(pairs.length<5){box.innerHTML='<p class="hs-empty">After a few hard moments followed by another check-in within twelve hours, this shows what you were doing next, and how that next moment felt. You have '+pairs.length+' so far.</p>';return}
