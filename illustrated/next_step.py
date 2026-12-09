@@ -287,7 +287,7 @@ function curHtml(cur){var now=Date.now(),ex=exps().filter(function(x){return x.i
  if(!done){var day=Math.floor((d0(now)-d0(cur.due))/DAY)+1,n=ex?(ex.did||[]).length:0;
   h+='<p class="nx-lede">'+(now<d0(cur.due)?'Your first time: <b>'+when(cur.due)+'</b>.':(now<cur.due?'Today, at '+new Date(cur.due).toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})+'. ':'')+'Day '+Math.max(1,Math.min(7,day))+' of 7'+(n?', done on '+pl(n,"day"):'')+'.')+' Check in on other days too: the comparison needs both.</p>';
   h+='<div class="nx-foot"><span class="row">'+didBtn(cur)+'<button type="button" class="jl-btn ghost" id="nx-cal">Add to my calendar</button>'+(cur.href?'<a class="jl-btn ghost" href="'+cur.href+'">Why it may help</a>':'')+'</span><button type="button" class="jl-btn ghost" id="nx-stop">Stop this step</button></div>';
- }else{h+='<p class="nx-lede">The week is over. Look at the comparison in the experiment below, then say how it went: the journal learns from your answer.</p>'+
+ }else{h+='<p class="nx-lede">'+(now<cur.review?'You ended the experiment early.':'The week is over.')+' Look at the comparison in the experiment below, then say how it went: the journal learns from your answer.</p>'+
   '<div class="nx-res"><button type="button" class="jl-btn" data-res="habit">It helped: keep it as a habit</button><button type="button" class="jl-btn ghost" data-res="yes">It helped, that is enough</button><button type="button" class="jl-btn ghost" data-res="unsure">Not sure</button><button type="button" class="jl-btn ghost" data-res="no">It did not help</button></div>'}
  return h}
 

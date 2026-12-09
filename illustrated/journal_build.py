@@ -132,7 +132,7 @@ function loop(){var M=moments(),now=Date.now(),wk=M.filter(function(x){return x.
 /* ---------------- experiments ---------------- */
 function exps(){return ld("tmm-exp",[])}
 function active(){return exps().filter(function(x){return!x.end})[0]||null}
-function setExp(id,patch){var l=exps();l.forEach(function(x){if(x.id===id)for(var k in patch)x[k]=patch[k]});sv("tmm-exp",l)}
+function setExp(id,patch){var l=exps();l.forEach(function(x){if(x.id===id)for(var k in patch)x[k]=patch[k]});sv("tmm-exp",l);if(window.TMM_NEXT)setTimeout(window.TMM_NEXT.draw,0)}
 function matches(x,m){if(!m)return false;for(var k in m)if(!H.has(x,k,m[k]))return false;return true}
 function didDays(ex){var set={};(ex.did||[]).forEach(function(t){set[d0(t)]=1});if(ex.m)moments().forEach(function(x){if(x.t>=d0(ex.start)&&matches(x,ex.m))set[d0(x.t)]=1});return set}
 function result(ex){var st=d0(ex.start),en=ex.end?d0(ex.end)+DAY:st+ex.days*DAY,M=moments(),did=didDays(ex);
