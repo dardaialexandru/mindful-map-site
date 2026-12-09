@@ -17,6 +17,7 @@ import harmony_build as HB
 import cycle_build as CB
 import life_build as LF
 from yourmap import need_data
+import next_step as NS
 
 E = html.escape
 
@@ -41,7 +42,7 @@ PRESETS = [
     (None, "An evening without screens after nine", None),
 ]
 DOOR_NAMES = {s: v for s, v in (("nature", "Time in nature"), ("exercise", "Exercise"), ("morning-light", "Morning light"), ("regular-sleep", "Regular sleep"), ("breathing", "Conscious breathing"),
-                                 ("gratitude", "Gratitude"), ("kindness", "Acts of kindness"), ("mindfulness", "Mindfulness"), ("music", "Music"), ("wanted-touch", "Wanted touch"), ("reappraisal", "Seeing a situation differently"))}
+                                 ("gratitude", "Gratitude"), ("kindness", "Acts of kindness"), ("mindfulness", "Mindfulness"), ("music", "Music"), ("wanted-touch", "Wanted touch"), ("cbt", "Writing down a thought"), ("reappraisal", "Seeing a situation differently"))}
 
 CSS = r'''<style>
 .jl-loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 6px;counter-reset:st}
@@ -125,7 +126,7 @@ function loop(){var M=moments(),now=Date.now(),wk=M.filter(function(x){return x.
  $("lp-note").textContent=wk?wk+" this week":"Start with one, today";
  $("lp-see").textContent=M.length?M.length+" moment"+(M.length>1?"s":"")+" in your space":"An example until you have yours";
  $("lp-und").textContent=M.length<10?"Patterns from about ten check-ins ("+M.length+" so far)":sig.length?sig.length+" pattern"+(sig.length>1?"s":"")+" so far":"Nothing stands out yet";
- $("lp-try").textContent=ex?"Day "+Math.min(ex.days,Math.floor((d0(now)-d0(ex.start))/DAY)+1)+" of "+ex.days+": "+ex.title.toLowerCase():"Try one change for a week";
+ var nx=window.TMM_NEXT&&window.TMM_NEXT.state().cur;$("lp-try").textContent=nx?"Your step: "+nx.t.toLowerCase():ex&&ex.start>now?"Starts "+fmtDay(ex.start)+": "+ex.title.toLowerCase():ex?"Day "+Math.min(ex.days,Math.floor((d0(now)-d0(ex.start))/DAY)+1)+" of "+ex.days+": "+ex.title.toLowerCase():"One small change, tested for a week";
  var rv=ld("tmm-review",[]),last=rv.length?rv[rv.length-1]:null;$("lp-rev").textContent=last&&now-last.t<7*DAY?"Reviewed "+fmtDay(last.t):"Two minutes, once a week"}
 
 /* ---------------- experiments ---------------- */
@@ -148,7 +149,7 @@ function expDraw(){var box=$("jl-exp"),ex=active(),now=Date.now();
   h+='<div class="jl-days" aria-label="Days of the experiment">';for(var i=0;i<ex.days;i++){var t=st+i*DAY,c=did[t]?"did":"";if(t>d0(now))c+=" fut";if(t===d0(now))c+=" tdy";
    h+='<div class="'+c+'">'+new Date(t).toLocaleDateString(undefined,{weekday:"short"})+'<b>'+(did[t]?"✓":new Date(t).getDate())+'</b></div>'}h+='</div>';
   var td=!!did[d0(now)],manual=(ex.did||[]).some(function(t){return d0(t)===d0(now)});
-  h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="jl-btn" id="ex-did"'+(td&&!manual?" disabled":"")+'>'+(manual?"Undo today":td?"Counted today ✓":"I did it today")+'</button><button type="button" class="jl-btn ghost" id="ex-end">End and keep the result</button></div>';
+  h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="jl-btn" id="ex-did"'+((td&&!manual)||d0(now)<st?" disabled":"")+'>'+(d0(now)<st?"Starts "+fmtDay(st):manual?"Undo today":td?"Counted today ✓":"I did it today")+'</button><button type="button" class="jl-btn ghost" id="ex-end">End and keep the result</button></div>';
   if(ex.m)h+='<p class="jl-cap">Days also count by themselves when a check-in says '+Object.keys(ex.m).map(function(k){return"“"+esc(H.lab(k,ex.m[k]))+"”"}).join(" and ")+'.</p>';
   h+='<div class="jl-res">'+resText(result(ex))+'</div><p class="jl-cap">Check in on days you do it and on days you do not: the comparison needs both. One week is short; if it seems to help, try another week.</p>';
   box.innerHTML=h;
@@ -212,7 +213,8 @@ var tl=$("jr-tl");if(tl)tl.addEventListener("click",function(ev){var b=ev.target
 
 /* ---------------- one part at a time: the tabs ---------------- */
 var TABS=["today","space","patterns","life","cycle","needs","try","week","entries","data"],links=[].slice.call(document.querySelectorAll(".jl-sub a"));
-function tab(id,scroll){if(id==="why")id="data";if(TABS.indexOf(id)<0)id="today";
+var ALIAS={experiments:"try",experiment:"try",next:"try",step:"try",review:"week",plans:"today",checkin:"today",harmony:"space",calendar:"space",signature:"patterns",map:"needs",backup:"data",privacy:"data",good:"patterns",timeline:"entries"};
+function tab(id,scroll){if(ALIAS[id])id=ALIAS[id];if(id==="why")id="data";if(TABS.indexOf(id)<0)id="today";
  TABS.concat(["why"]).forEach(function(t){var el=$(t);if(el)el.hidden=!(t===id||(id==="data"&&t==="why"))});
  links.forEach(function(a){var on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  [].forEach.call(document.querySelectorAll("#"+id+" .rv"),function(e){e.classList.add("in")});
@@ -220,11 +222,12 @@ function tab(id,scroll){if(id==="why")id="data";if(TABS.indexOf(id)<0)id="today"
  if(scroll){var bar=document.querySelector(".jl-sub");if(bar){var y=bar.getBoundingClientRect().top+scrollY;if(scrollY>y||scroll==="always")scrollTo({top:Math.max(0,y-4),behavior:"smooth"})}}}
 function fromHash(sc){var h=decodeURIComponent(location.hash.slice(1));tab(h||"today",sc)}
 window.addEventListener("hashchange",function(){fromHash("always")});
-document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute("href").slice(1);if(TABS.indexOf(id)<0&&id!=="why")return;e.preventDefault();
+document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute("href").slice(1);if(TABS.indexOf(id)<0&&id!=="why"&&!ALIAS[id])return;e.preventDefault();
  if(location.hash!=="#"+id){try{history.pushState(null,"","#"+id)}catch(x){}}tab(id,"always")});
 window.addEventListener("popstate",function(){fromHash(true)});
 fromHash(false);
 
+window.TMM_JR={result:result};
 function all(){loop();expDraw();weekDraw();needsDraw()}
 document.addEventListener("tmm-change",function(){clearTimeout(all.t);all.t=setTimeout(all,50)});
 all();
@@ -234,21 +237,21 @@ all();
 def build():
     h = SB.hero("YOUR JOURNAL", "Your journal",
                 "Thirty seconds to note how you are. Keep a good moment in one tap, or get a racing mind onto a list. Over days it becomes your own space: when, where, with whom and after which choices you feel better, with your menstrual cycle too if you choose. Then you try one change, and see if it helps. It stays on this device.",
-                SB.art_journal(), ("Note, see, understand, try, review", "Stays on your device", "No account"))
+                SB.art_journal(), ("Note, see, understand, one step, review", "Stays on your device", "No account"))
     loop = ('<div class="jl-loop">'
             '<a href="#today"><small>1 · Note</small><b>Today</b><span id="lp-note"></span></a>'
             '<a href="#space"><small>2 · See</small><b>Your space</b><span id="lp-see"></span></a>'
             '<a href="#patterns"><small>3 · Understand</small><b>Patterns</b><span id="lp-und"></span></a>'
-            '<a href="#try"><small>4 · Try</small><b>Experiments</b><span id="lp-try"></span></a>'
+            '<a href="#try"><small>4 · Next step</small><b>One change</b><span id="lp-try"></span></a>'
             '<a href="#week"><small>5 · Review</small><b>Your week</b><span id="lp-rev"></span></a></div>'
-            '<p class="jl-cap">One loop: what you note becomes your space; your space shows patterns; a pattern becomes a small experiment; once a week you look back and choose the next step. Start with today: the rest fills in as you go.</p>')
+            '<p class="jl-cap">One loop: what you note becomes your space; your space shows patterns; your patterns, your needs and the research behind them become one small step, tested for a week; once a week you look back and choose the next step. Start with today: the rest fills in as you go.</p>')
     sub = ('<nav class="jl-sub" aria-label="Parts of your journal"><div class="wrap">'
            + "".join(f'<a href="#{i}"><i>{n}</i>{t}</a>' for i, n, t in (("today", "1", "Today"), ("space", "2", "Your space"), ("patterns", "3", "Patterns"), ("life", "", "Changes and notes"), ("cycle", "", "Your cycle"), ("needs", "", "Your needs"),
-                                                                         ("try", "4", "Experiments"), ("week", "5", "Your week"), ("entries", "", "All entries"), ("data", "", "Your data")))
+                                                                         ("try", "4", "Next step"), ("week", "5", "Your week"), ("entries", "", "All entries"), ("data", "", "Your data")))
            + '</div></nav>').replace('<a href="#cycle">', '<a href="#cycle" id="jl-tabcyc" hidden>')
     today = (CB.QUICK_HTML + '<div class="jr-grid">'
              '<div class="jr-card rv" id="jr-ci"></div>'
-             '<div style="display:grid;gap:22px"><div class="jr-card rv"><h3>Your plans</h3><p class="s">From your sessions and weekly reviews. Tick them off when done.</p><ul class="jr-plans" id="jr-plans"></ul></div>'
+             '<div style="display:grid;gap:22px">' + NS.MINI + '<div class="jr-card rv"><h3>Your plans</h3><p class="s">From your next step, your sessions and your weekly reviews. Tick them off when done.</p><ul class="jr-plans" id="jr-plans"></ul></div>'
              '<div class="jr-card rv"><h3>Ten minutes that help</h3><p class="s">A guided session that ends with one small plan.</p>'
              '<div style="display:grid;gap:8px"><a class="ci-next soft" href="session/flat.html"><b style="font-size:1.15rem">When everything feels flat</b></a><a class="ci-next soft" href="session/tense.html"><b style="font-size:1.15rem">When your mind won\'t settle</b></a><a class="ci-next soft" href="session/lonely.html"><b style="font-size:1.15rem">When you feel alone</b></a></div></div></div></div>')
     space_inner = (f'<div class="hs" id="hs">{HB.CSS}'
@@ -292,14 +295,14 @@ def build():
               '<li><b>Nothing leaves this device.</b> Place is only a word you pick, never a location. No account, no server.</li></ul></div>'
               '<h3 style="margin:30px 0 12px;font-size:1.25rem">The five dimensions of your space, and what research says</h3>' + HB.dims())
     S2 = SB.sec
-    b = (f'{CSS}{CB.CSS}{LF.CSS}<section class="blk"><div class="wrap">{loop}</div></section>{sub}'
+    b = (f'{CSS}{NS.CSS}{CB.CSS}{LF.CSS}<section class="blk"><div class="wrap">{loop}</div></section>{sub}'
          + S2(1, "Today", "How are you, right now? Then, if you like, where you are and what you are doing.", today, "blk", "today")
          + S2(2, "Your space", "Mind, body and spirit inside the clock of the day. Place, people, time and choices are the filters.", space_inner, "blk tint", "space")
          + S2(3, "Patterns", "Not “I am an anxious person”, but “if this, then that”. People are steady in their own if-then patterns, even when their averages look alike.", patterns, "blk", "patterns")
          + S2("", "Changes and notes", "Mark what changed, and let the journal read your older notes. Optional.", LF.html(), "blk", "life")
          + S2("", "Your cycle", "Your own dates, your own mood and body, cycle by cycle. Optional, and only on this device.", CB.CYCLE_HTML, "blk tint", "cycle")
          + S2("", "Your needs", "The fourteen needs on the map, as you scored them.", needs, "blk", "needs")
-         + S2(4, "Experiments", "Turn a pattern into a small, fair test.", tryb, "blk", "try")
+         + S2(4, "Your next step", "From your own notes to one small change, with the research behind it, a real date, and a check after a week.", NS.HTML + '<div style="height:22px"></div>' + tryb, "blk", "try")
          + S2(5, "Your week", "Two minutes, once a week: look back, keep one thing, change one thing.", week, "blk tint", "week")
          + S2("", "All entries", "Check-ins, sessions, practices and your needs maps. Edit or delete any check-in.", entries, "blk", "entries")
          + S2("", "Your data", "Your journal lives only in this browser. Back it up, move it, or delete it.", data, "blk tint", "data")
@@ -307,7 +310,7 @@ def build():
          + SB.src_block([SB.SRC[k] for k in ("label", "gran", "gran2", "users", "mood", "adv")] + [SB.li(u, t, "research") for u, t in HB.SRC.values()] + [SB.li(u, t, "research") for u, t in CB.SRC.values()]))
     js = (HB.JS.replace("__LINKS__", json.dumps(HB.LINKS)).replace("__NAMES__", json.dumps(HB.NAMES)).replace("__NOTES__", json.dumps(HB.NOTES)).replace("__SRC__", json.dumps(HB.SRC))
           + SB.JOURNAL_JS
-          + JS.replace("__NEEDS__", json.dumps(NEEDS)).replace("__PRE__", json.dumps(PRESETS)).replace("__DN__", json.dumps(DOOR_NAMES)) + CB.JS + LF.JS)
+          + NS.JS.replace("__NX__", NS.data(ND)) + JS.replace("__NEEDS__", json.dumps(NEEDS)).replace("__PRE__", json.dumps(PRESETS)).replace("__DN__", json.dumps(DOOR_NAMES)) + CB.JS + LF.JS)
     SB.shell("journal.html", "Your journal | The Mindful Map",
              "A thirty-second check-in that grows into your own space: when, where, with whom and after which choices you feel better. Try one change for a week and see. Private, on your device.",
              ("#8A6420", "#F0E4C4", "#5E4416"), h, b, '<a href="contents.html">Contents</a> › <b>Your journal</b>', js)

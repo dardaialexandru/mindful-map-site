@@ -113,8 +113,15 @@
       var n = 0;
       Object.keys(o.data).forEach(function (k) {
         if (k.indexOf("tmm-") !== 0 || typeof o.data[k] !== "string") return;
-        if (k === KEY || k === PLAN || k.indexOf("tmm-log-") === 0 || k === "tmm-breath-log" || k === "tmm-map" || k === "tmm-exp" || k === "tmm-review" || k === "tmm-good" || k === "tmm-cycle" || k === "tmm-marks") {   /* merge lists, keep both */
-          var cur = load(k, []), inc = JSON.parse(o.data[k]); if (!Array.isArray(inc)) return;
+        var inc; try { inc = JSON.parse(o.data[k]) } catch (e) { return }
+        if (k === "tmm-next" && inc && typeof inc === "object") {   /* your next step: keep both histories; the step running here wins */
+          var nx = load(k, {}) || {}, hs = {}; nx.hist = nx.hist || []; nx.skip = nx.skip || {};
+          nx.hist.forEach(function (x) { hs[x.key + "|" + x.t] = 1 }); (inc.hist || []).forEach(function (x) { if (!hs[x.key + "|" + x.t]) { nx.hist.push(x); n++ } });
+          nx.hist.sort(function (a, b) { return a.t - b.t }); for (var sk in (inc.skip || {})) if (!nx.skip[sk] || nx.skip[sk] < inc.skip[sk]) nx.skip[sk] = inc.skip[sk];
+          if (!nx.cur && inc.cur) nx.cur = inc.cur; save(k, nx); return;
+        }
+        if (Array.isArray(inc) && Array.isArray(load(k, null) || [])) {   /* every list (check-ins, plans, experiments, logs, maps...): merge, keep both */
+          var cur = load(k, []);
           var seen = {}; cur.forEach(function (x) { seen[(x.id || "") + "|" + (x.t || x.d)] = 1 });
           inc.forEach(function (x) { var s = (x.id || "") + "|" + (x.t || x.d); if (!seen[s]) { cur.push(x); n++ } });
           cur.sort(function (a, b) { return (a.t || a.d) - (b.t || b.d) }); save(k, cur);
@@ -125,8 +132,8 @@
   };
 
   /* ---------- calendar reminder (.ics): no account, no server, works in every calendar app ---------- */
-  function ics(title, desc, hhmm, url, repeat) {
-    var d = new Date(), p = hhmm.split(":"); d.setHours(+p[0], +p[1], 0, 0); if (d < new Date()) d.setDate(d.getDate() + 1);
+  function ics(title, desc, hhmm, url, repeat, day) {
+    var d = day ? new Date(day) : new Date(), p = hhmm.split(":"); d.setHours(+p[0], +p[1], 0, 0); if (!day && d < new Date()) d.setDate(d.getDate() + 1);
     function f(x) { return x.getFullYear() + ("0" + (x.getMonth() + 1)).slice(-2) + ("0" + x.getDate()).slice(-2) + "T" + ("0" + x.getHours()).slice(-2) + ("0" + x.getMinutes()).slice(-2) + "00" }
     var end = new Date(d.getTime() + 5 * 60000), now = new Date();
     function fold(s) { return s.replace(/[\\;,]/g, function (c) { return "\\" + c }).replace(/\n/g, "\\n") }
