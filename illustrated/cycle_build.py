@@ -139,15 +139,18 @@ var cyOn=function(){return S.cyOn()};
 /* ================= the quick row on Today ================= */
 var open=null,wave={},qmsg="",cmsg="";
 function quick(){var h='',on=cyOn();
- h+='<button type="button" class="jq-b" data-q="note" aria-expanded="'+(open==="note")+'"><i aria-hidden="true">✎</i><div><b>Just write</b><span>Anything on your mind. No questions asked.</span></div></button>';
- h+='<button type="button" class="jq-b" data-q="good" aria-expanded="'+(open==="good")+'"><i aria-hidden="true">✦</i><div><b>A good moment</b><span>One tap. Keep what went well.</span></div></button>';
- h+='<a class="jq-b" href="#life"><i aria-hidden="true">⟳</i><div><b>Mark a life change</b><span>A new medicine, a move, a job: mark the day.</span></div></a>';
- h+='<button type="button" class="jq-b" data-q="wave" aria-expanded="'+(open==="wave")+'"><i aria-hidden="true">≈</i><div><b>Thoughts racing?</b><span>Get it out, sort it, one next step.</span></div></button>';
- if(on)h+='<button type="button" class="jq-b" data-q="start"><i aria-hidden="true">●</i><div><b>My period started today</b><span>One tap. Your cycle days follow.</span></div></button>';
+ h+='<button type="button" class="jq-b" data-q="feel" ><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 4v16M4 12h16" opacity=".4"/><circle cx="15.5" cy="8.5" r="1.9" fill="currentColor" stroke="none"/></svg><div><b>How I feel</b><span>A tap and a word</span></div></button>';
+ h+='<button type="button" class="jq-b" data-q="note" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg><div><b>Write</b><span>Anything, freely</span></div></button>';
+ h+='<button type="button" class="jq-b" data-q="good" aria-expanded="'+(open==="good")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg><div><b>A good moment</b><span>Keep what went well</span></div></button>';
+ h+='<button type="button" class="jq-b" data-q="wave" aria-expanded="'+(open==="wave")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg><div><b>Thoughts racing?</b><span>Out, sorted, one step</span></div></button>';
+ h+='<button type="button" class="jq-b" data-q="step" ><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg><div><b>I did my step</b><span>Tick it for today</span></div></button>';
+ h+='<a class="jq-b" href="#life"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><div><b>Mark a life change</b><span>A move, a medicine, a job</span></div></a>';
+ if(on)h+='<button type="button" class="jq-b" data-q="start" ><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none" opacity=".75"/></svg><div><b>My period started</b><span>One tap, today</span></div></button>';
  $("jq").innerHTML=h;
  $("jq-more").innerHTML='<span id="jq-msg" role="status">'+esc(qmsg)+(qmsg?" ":"")+'</span>'+(on?"":'Do you have a menstrual cycle? <button type="button" id="jq-cy">Track it here too</button>. It is off until you choose it.');
  var c=$("jq-cy");if(c)c.addEventListener("click",function(){S.cySet(true);location.hash="#cycle"});
  $("jq").querySelectorAll("[data-q]").forEach(function(b){b.addEventListener("click",function(){var q=b.dataset.q;
+  if((q==="feel"||q==="note"||q==="step")&&window.TMM_PP){open=null;panel();quick();window.TMM_PP.tool(q=="note"?"write":q);return}
   if(q==="start"){var r=S.addStart(Date.now());qmsg=r.ok?"Noted: your period started today. Your cycle days are in Menstrual cycle.":(r.why==="same"||r.why==="near")?"You already marked a period starting "+fdl(r.t)+". If that date is wrong, fix it in Menstrual cycle.":"Could not save that date.";quick();return}
   qmsg="";open=open===q?null:q;if(open==="wave")wave={step:1,text:"",kind:null};panel();quick()})})}
 function panel(){var box=$("jq-panel");if(!open){box.innerHTML="";return}

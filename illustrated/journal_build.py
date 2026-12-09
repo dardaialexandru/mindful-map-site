@@ -142,6 +142,104 @@ main section[hidden]{display:none!important}
 .jr-ed{display:grid;gap:8px;width:100%}
 .jr-ed .ci-cx{margin:0}
 .jr-ed .row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- Today: a page of paper on a desk. Tools on the left, the page in the middle, notes pinned on the right ---------- */
+.pp-desk{display:grid;grid-template-columns:190px minmax(0,1fr) 232px;gap:30px;align-items:start;margin:4px 0 0}
+.pp-h{margin:0 0 8px 4px;font:700 .66rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#A07A30}
+.pp-tools{position:sticky;top:78px}
+.pp-tools .jq{display:grid;gap:7px;margin:0}
+.pp-tools .jq .jq-b{flex:none;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;padding:9px 11px;min-height:0;border-radius:14px;background:#F8F2E4;border:1px solid #E6D9BB;color:inherit;text-decoration:none}
+.pp-tools .jq .jq-b:hover{background:#FFFBF1;border-color:#D8C390}
+.pp-tools .jq .jq-b[aria-expanded=true]{background:#2E2A22;border-color:#2E2A22;color:#fff}.pp-tools .jq .jq-b[aria-expanded=true] span{color:#E8DCC0}
+.jq .jq-b svg{width:34px;height:34px;padding:7px;box-sizing:border-box;border-radius:10px;background:#FFFDF7;border:1px solid #EADFC4;stroke:#8A6420;color:#8A6420;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pp-tools .jq .jq-b b{font-size:.93rem;line-height:1.2}.pp-tools .jq .jq-b span{font-size:.75rem;color:#8A7A5A;margin-top:1px}
+.pp-hard{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px dashed #D6C39A;font-size:.82rem;line-height:1.4;display:grid;gap:6px}
+.pp-hard b{font:700 .66rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A4A30}.pp-hard a{color:#5E4416;font-weight:600}
+.pp-nb{position:relative;min-width:0}
+.pp-nb::before,.pp-nb::after{content:"";position:absolute;inset:6px -6px -6px 6px;background:#FBF6EA;border-radius:4px 18px 18px 4px;box-shadow:0 1px 0 #E2D6BB;z-index:0}
+.pp-nb::after{inset:12px -12px -12px 12px;background:#F4ECDA;z-index:-1}
+.pp-paper{position:relative;z-index:1;background:#FFFDF7;border-radius:4px 18px 18px 4px;box-shadow:0 1px 2px rgba(80,60,20,.08),0 24px 50px rgba(80,60,20,.12);padding:26px 40px 34px 92px;min-height:560px;
+ background-image:linear-gradient(90deg,transparent 74px,#E6A897 74px,#E6A897 76px,transparent 76px);background-repeat:no-repeat}
+.pp-paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;border-radius:4px 0 0 4px;background:linear-gradient(90deg,rgba(120,90,40,.10),rgba(120,90,40,0))}
+.pp-holes{position:absolute;left:12px;top:60px;bottom:60px;display:flex;flex-direction:column;justify-content:space-around}.pp-holes i{width:12px;height:12px;border-radius:50%;background:#EFE4CC;box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.pp-dh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;min-height:78px}
+.pp-dh small{display:block;font:700 .7rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#B08A3E;margin-bottom:6px}
+.pp-dh h2{margin:0;font:600 clamp(2rem,4vw,2.6rem)/1 var(--serif);letter-spacing:-.01em}.pp-dh h2 span{color:#8A6420}
+.pp-nav{display:flex;gap:6px;align-items:center;margin-bottom:4px}
+.pp-nav button{all:unset;box-sizing:border-box;cursor:pointer;min-width:38px;height:38px;display:grid;place-items:center;border-radius:999px;border:1px solid #E6D9BB;background:#FFFDF7;color:#8A6420;font-size:1.2rem}
+.pp-nav button[hidden]{display:none}.pp-nav button.pp-tb{font:700 .78rem var(--sans);padding:0 12px}.pp-nav button:hover{background:#F8F0DC}.pp-nav button:disabled{opacity:.35;cursor:default}
+.pp-nav button:focus-visible,.pp-week button:focus-visible,.pp-ciq:focus-visible,.pp-keep:focus-visible{outline:3px solid #C79A3B;outline-offset:2px}
+.pp-week{display:flex;gap:6px;margin:4px 0 0;min-height:40px;align-items:center}
+.pp-week button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:4px;width:30px;padding:3px 0;border-radius:8px;font:600 .72rem/1 var(--sans);color:#A89878}
+.pp-week button i{width:5px;height:5px;border-radius:50%;background:transparent}.pp-week button.h i{background:#C79A3B}
+.pp-week button.v{color:#2E2A22;background:#F6EEDC}.pp-week button.t{color:#2E2A22;text-decoration:underline 2px;text-underline-offset:4px}.pp-week button:disabled{opacity:.4;cursor:default}
+.pp-lines{background-image:repeating-linear-gradient(transparent 0 39px,#E9DFC9 39px 40px);margin:0 -40px 0 0;padding:0 40px 0 0;min-height:200px}
+.pp-list{list-style:none;margin:0;padding:0}
+.pp-e{position:relative;display:flex;align-items:flex-start;gap:12px;font:500 1.2rem/40px var(--serif);color:#2E2A22;overflow-wrap:anywhere}
+.pp-e time{position:absolute;left:-86px;top:0;width:64px;text-align:right;font:600 .74rem/40px var(--sans);color:#B9A47A}
+.pp-e .pp-mk{display:block;flex:none;width:12px;height:12px;border-radius:50%;margin-top:14px;background:var(--c)}
+.pp-e .sy{display:block;flex:none;width:14px;text-align:center;font-size:1rem;color:var(--c)}
+.pp-e .tx{min-width:0;white-space:pre-wrap}.pp-e .cx{font:600 .78rem/40px var(--sans);color:#8A7A5A;letter-spacing:.02em;white-space:normal}
+.pp-e q{font-style:italic;color:#5C5545}.pp-e a{color:inherit}
+.pp-none{font:italic 500 1.15rem/40px var(--serif);color:#B7A57E}
+.pp-wr{display:flex;align-items:flex-start;gap:8px}
+.pp-wr textarea{flex:1;min-width:0;border:0;background:transparent;resize:none;overflow:hidden;padding:0;margin:0;font:500 1.2rem/40px var(--serif);color:#2E2A22;min-height:40px;outline:none;caret-color:#8A6420}
+.pp-wr textarea::placeholder{font-style:italic;color:#B7A57E;opacity:1}
+.pp-wr textarea:focus-visible{box-shadow:inset 0 -2px 0 #C79A3B}
+.pp-keep{all:unset;cursor:pointer;margin-top:5px;padding:0 14px;height:30px;line-height:30px;border-radius:999px;background:#2E2A22;color:#fff;font:700 .8rem/30px var(--sans);flex:none}
+.pp-keep[hidden]{display:none}
+.pp-hint{margin:0;min-height:40px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:600 .76rem/1.2 var(--sans);color:#A89878}
+.pp-hint kbd{font:600 .68rem/1 var(--sans);border:1px solid #E2D5B6;border-bottom-width:2px;border-radius:6px;padding:3px 6px;background:#FFFDF7;color:#6B6350}
+.pp-hint[hidden],.pp-wr[hidden]{display:none}
+#pp-out:empty{display:none}#pp-out{margin:0 0 8px}#pp-out .pp-ok{font:600 .86rem/1.4 var(--sans);color:#3F6446;margin:4px 0}
+.pp-offer{font:600 .86rem/1.45 var(--sans);color:#5C5545;background:#F7EFE0;border-radius:12px;padding:10px 12px;margin:8px 0}.pp-offer button{all:unset;cursor:pointer;color:#8A6420;font-weight:700;text-decoration:underline}
+.pp-ins{margin:22px 0 0;display:grid;gap:12px}
+.pp-ins .jh-now{margin:0}
+.pp-ciq{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1.5px dashed #D8C390;background:#FFFBF1}
+.pp-ciq:hover{background:#FBF3DF}.pp-ciq b{display:block;font:600 1.12rem/1.2 var(--serif)}.pp-ciq small{display:block;font-size:.8rem;color:#8A7A5A}
+.pp-ciq[aria-expanded=true]{display:none}
+.pp-ciqd{flex:none;width:30px;height:30px;border-radius:9px;background:conic-gradient(from 45deg,#D9A53A,#6FA07E,#5B6FA6,#C9674A,#D9A53A);opacity:.85}
+.pp-ci[hidden]{display:none}.pp-ci .jr-card{margin:0;box-shadow:0 10px 24px rgba(80,60,20,.10)}
+.pp-ins .jq-panel{margin:0}.pp-ins .jq-more{margin:0;font-size:.8rem}
+.pp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pp-notes{position:sticky;top:78px;display:grid;gap:20px;padding-top:8px}
+.pp-pin{position:relative;padding:18px 16px 14px;border-radius:2px;box-shadow:0 1px 1px rgba(0,0,0,.06),0 10px 22px rgba(80,60,20,.12);font-size:.88rem;line-height:1.4;min-width:0}
+.pp-pin::before{content:"";position:absolute;top:-9px;left:50%;width:74px;height:20px;margin-left:-37px;background:rgba(232,214,170,.78);transform:rotate(-2deg)}
+.pp-pin>small,.pp-pin .jh-k{display:block;font:700 .64rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+.pp-pin .jr-card{background:none;border:0;box-shadow:none;padding:0;margin:0;border-radius:0}
+.pp-pin h3{font-size:1.15rem;margin:0 0 4px}
+.pp-pin.p1{background:#FCF1C9;transform:rotate(-1.2deg)}.pp-pin.p1 .jh-k{color:#8A6420}
+.pp-pin.p2{background:#E7EFDF;transform:rotate(.8deg)}.pp-pin.p2 .jh-k{color:#3F6446}
+.pp-pin.p3{background:#F7E5DA;transform:rotate(-.6deg)}.pp-pin.p3>small{color:#8A4A30}
+.pp-pin.p4{background:#E9EBF3;transform:rotate(1deg)}.pp-pin.p4>small{color:#45507A}
+.pp-pin .jh-follow{margin:0}.pp-pin .jh-fl1{font-size:.88rem;margin:0}
+.pp-show{font:600 1.08rem/1.3 var(--serif);margin:0 0 6px}.pp-pin .jh-new{font-size:.82rem;margin:0 0 6px}
+.pp-lk{font:700 .8rem var(--sans);color:#8A4A30}
+.pp-pin .jr-plans{margin:0;padding:0}.pp-pin .jr-plans li{background:none;border:0;padding:4px 0;font-size:.86rem}
+@media(max-width:1180px){.pp-desk{grid-template-columns:176px minmax(0,1fr)}.pp-notes{grid-column:1/-1;position:static;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));padding-top:14px}}
+@media(max-width:760px){
+ .pp-desk{grid-template-columns:1fr;gap:18px}
+ .pp-tools{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;background:#F8F2E4;border-top:1px solid #E6D9BB;box-shadow:0 -4px 14px rgba(80,60,20,.1);padding:6px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+ .pp-tools .pp-h,.pp-hard{display:none}
+ .pp-tools .jq{display:flex;flex-wrap:nowrap;gap:0;overflow-x:auto;scrollbar-width:none}.pp-tools .jq a.jq-b{display:none}
+ .pp-tools .jq .jq-b{flex:1 0 64px;display:grid;grid-template-columns:1fr;justify-items:center;gap:3px;padding:4px 2px;background:none;border:0;border-radius:10px;text-align:center}
+ .pp-tools .jq .jq-b span{display:none}.pp-tools .jq .jq-b b{font-size:.64rem;line-height:1.15;font-weight:600;color:#6B5426}.pp-tools .jq .jq-b[aria-expanded=true] b{color:#fff}
+ .pp-tools .jq .jq-b svg{width:30px;height:30px;padding:5px}
+ #today{padding-bottom:84px}
+ .pp-nb::before,.pp-nb::after,.pp-holes,.pp-paper::before{display:none}
+ .pp-paper{padding:18px 14px 22px 60px;border-radius:14px;min-height:0;background-image:linear-gradient(90deg,transparent 50px,#E6A897 50px,#E6A897 52px,transparent 52px)}
+ .pp-lines{margin-right:-14px;padding-right:14px}
+ .pp-e{font-size:1.1rem}.pp-e time{left:-58px;width:42px;font-size:.66rem}
+ .pp-dh{min-height:64px}.pp-ins{margin-left:-46px}
+ .pp-dh{flex-wrap:wrap}.pp-nav button{min-width:34px;height:34px}.pp-ins .jq-more{margin-left:46px}
+ .pp-notes{grid-template-columns:1fr}
+}
+@media(pointer:coarse){.pp-hint{display:none!important}}
+.pp-pin .jh-new a{display:none}
+@media(prefers-reduced-motion:reduce){.pp-pin{transform:none!important}}
+.pp-bps{margin:22px 0 0}.pp-bps summary{cursor:pointer;list-style:none;display:grid;gap:2px}.pp-bps summary::-webkit-details-marker{display:none}
+.pp-bps summary b{font:600 1.2rem/1.25 var(--serif)}.pp-bps summary b::after{content:" +";color:#8A6420}.pp-bps[open] summary b::after{content:" −"}.pp-bps summary span{font-size:.86rem;color:#6B6350}
+.pp-bps textarea{width:100%;box-sizing:border-box;font:500 1.1rem/1.6 var(--serif);border:1.5px solid #D9CCB0;border-radius:12px;padding:10px 12px;background:#FFFDF7;resize:vertical}
 </style>'''
 
 JS = r'''<script>(function(){
@@ -249,7 +347,66 @@ function parts(){var M=moments(),now=Date.now(),ex=active(),sig=M.length>=10?H.m
  var mk=S.marks().length;set("pt-life",mk?plural(mk,"change","changes")+" marked":"Mark a change; read your older notes");
  var n=S.all().length+S.others().length;set("pt-entries",n?plural(n,"entry","entries"):"Everything you keep, in one list");
  set("pt-data","Back up, reminder, delete");newDraw()}
-function home(){nowDraw();backDraw();followDraw();qDraw();parts()}
+/* ---------- the page of the day: what you noted, in the order it happened, and one line to write on ---------- */
+var PV=d0(Date.now()),ciOpen=null,kindShown=false;
+var GOODN={air:"Sun or fresh air",kind:"Someone was kind",laugh:"A laugh",taste:"Good food or drink",quiet:"A quiet moment",music:"Music",body:"My body felt okay",made:"Something I made or finished",place:"A place I like",touch:"A hug or a warm touch"};
+var MARKN={med:"A new medicine or pill",move:"A move",job:"A new job or study",loss:"A loss",rel:"A change in a relationship",trip:"A trip or a break",body:"A change in my body or health",other:"Something else"};
+var PNAME={breathing:"Breathing",gratitude:"Three good things",mindfulness:"Five quiet minutes",kindness:"Kindness",exercise:"Movement",cbt:"Thought record","regular-sleep":"Sleep log","morning-light":"Morning light","wanted-touch":"Touch",nature:"Nature",music:"Music",reappraisal:"Seeing it differently"};
+function hm(t){return new Date(t).toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})}
+function dayItems(t0){var t1=addD(t0,1),out=[],X=function(t){return typeof t==="number"&&t>=t0&&t<t1};
+ S.all().forEach(function(x){if(!X(x.t))return;if(x.v!=null){var e=x.e==null?0:x.e,c=x.c||{},cx=[];["p","w","d"].forEach(function(k){if(c[k]){try{cx.push(H.lab(k,c[k]).toLowerCase())}catch(er){}}});
+   out.push({t:x.t,k:"ci",c:T.colourOf(x.v,e),txt:x.w||T.QN[T.quad(x.v,e)].toLowerCase(),cx:cx.join(" · "),note:x.note||""})}
+  else out.push({t:x.t,k:x.src==="note"?"note":"sess",txt:x.src==="note"?(x.note||""):(x.title||"A session"),cx:x.src==="note"&&x.title&&x.title!=="A note"?x.title.toLowerCase():"",note:x.src==="note"?"":(x.note||"")})});
+ S.others().forEach(function(x){if(!X(x.t))return;if(x.kind==="good")out.push({t:x.t,k:"good",txt:x.w||GOODN[x.k]||"A good moment"});else if(x.kind==="mark")out.push({t:x.t,k:"mark",txt:"A life change: "+(MARKN[x.k]||"a change").toLowerCase()+(x.w?" · "+x.w:"")});
+  else if(x.kind==="period")out.push({t:x.t,k:"period",txt:"Period started"});else if(x.kind==="practice")out.push({t:x.t,k:"prac",txt:(PNAME[x.slug]||x.slug)+(x.a!=null?" · felt "+x.a+"/10 after":"")});else if(x.kind==="map")out.push({t:x.t,k:"map",txt:"Your needs map"})});
+ S.plans().forEach(function(p){if(p.done&&X(p.dt))out.push({t:p.dt,k:"plan",txt:p.text||"A plan"})});
+ exps().forEach(function(ex){(ex.did||[]).forEach(function(t){if(X(t))out.push({t:t,k:"step",txt:ex.title||"Your step",cx:"your step"})})});
+ return out.sort(function(a,b){return a.t-b.t})}
+var SYM={note:["✎","#8A6420"],sess:["◐","#6E5A93"],good:["✦","#C79A3B"],mark:["⟳","#6E5A93"],period:["●","#B77D6E"],prac:["◦","#8A7A5A"],map:["◈","#C79A3B"],plan:["✓","#45507A"],step:["✓","#3F6446"]};
+function prompt(){var h=new Date().getHours();return h<5||h>=22?"Anything to leave here tonight?":h<11?"What is on your mind?":h<17?"What is happening right now?":"What went well today?"}
+function ppDraw(){var list=$("pp-list");if(!list)return;var today=d0(Date.now());if(PV>today)PV=today;var isT=PV===today,d=new Date(PV);
+ $("pp-wd").textContent=isT?"Today · "+d.toLocaleDateString(undefined,{weekday:"long"}):d.toLocaleDateString(undefined,{weekday:"long",year:d.getFullYear()!==new Date().getFullYear()?"numeric":undefined});
+ $("pp-date").innerHTML='<span>'+d.getDate()+'</span> '+esc(d.toLocaleDateString(undefined,{month:"long"}));
+ $("pp-next").disabled=isT;$("pp-today").hidden=isT;
+ var wd=(d.getDay()+6)%7,mon=addD(PV,-wd),h="";for(var i=0;i<7;i++){var t=addD(mon,i),has=dayItems(t).length>0,dd=new Date(t);
+  h+='<button type="button" data-day="'+t+'" class="'+(has?"h ":"")+(t===PV?"v ":"")+(t===today?"t":"")+'"'+(t>today?" disabled":"")+' aria-label="'+esc(dd.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"}))+(has?", has notes":"")+'"'+(t===PV?' aria-current="date"':"")+'>'+esc(dd.toLocaleDateString(undefined,{weekday:"narrow"}))+'<i></i></button>'}
+ $("pp-week").innerHTML=h;$("pp-week").querySelectorAll("[data-day]").forEach(function(b){b.addEventListener("click",function(){PV=+b.dataset.day;ppDraw()})});
+ var it=dayItems(PV);
+ list.innerHTML=it.length?it.map(function(x){var s=SYM[x.k],mk=x.k==="ci"?'<span class="pp-mk" style="--c:'+x.c+'" aria-hidden="true"></span>':'<span class="sy" style="--c:'+s[1]+'" aria-hidden="true">'+s[0]+'</span>';
+   return'<li class="pp-e"><time>'+hm(x.t)+'</time>'+mk+'<span class="tx">'+esc(x.txt)+(x.cx?' <span class="cx">· '+esc(x.cx)+'</span>':"")+(x.note?' <q>'+esc(x.note)+'</q>':"")+'</span></li>'}).join(""):(isT?"":'<li class="pp-none">Nothing noted on this day.</li>');
+ $("pp-wr").hidden=!isT;$("pp-hint").hidden=!isT;var ta=$("pp-w");if(!ta.dataset.kind)ta.placeholder=prompt();
+ var ciT=moments().some(function(m){return m.t>=today});if(ciOpen===null)ciOpen=!ciT;ciShow();showDraw()}
+function ciShow(){var b=$("pp-ciq"),p=$("pp-ci");if(!b||!p)return;var isT=PV===d0(Date.now());p.hidden=!(ciOpen&&isT);b.hidden=!isT;b.setAttribute("aria-expanded",!!(ciOpen&&isT))}
+function grow(){var ta=$("pp-w");if(!ta)return;ta.style.height="40px";ta.style.height=Math.max(40,Math.ceil(ta.scrollHeight/40)*40)+"px";$("pp-keep").hidden=!ta.value.trim()}
+function keepLine(){var ta=$("pp-w"),t=ta.value.trim();if(!t)return;var kind=ta.dataset.kind==="1",x=S.add({src:"note",title:kind?"A letter to myself":"A note",note:t,v:null});
+ ta.value="";delete ta.dataset.kind;ta.placeholder=prompt();grow();
+ var out=$("pp-out"),heavy=moments().filter(function(m){return m.t>=d0(Date.now())}).slice(-1)[0];
+ out.innerHTML=(T.crisis(t)?T.helpCard(""):"")+(x?"":'<p class="pp-offer">This browser is not keeping data, so the line could not be saved here.</p>')+
+  (x&&!kind&&!kindShown&&heavy&&heavy.v<=-.3?'<p class="pp-offer">A heavy day. Some people find it helps to write to themselves the way they would write to a good friend who felt this: kind and honest. <button type="button" id="pp-kind">Try that on the next line</button></p>':"");
+ var k=$("pp-kind");if(k){kindShown=true;k.addEventListener("click",function(){ta.dataset.kind="1";ta.placeholder="Write to yourself as you would to a friend who feels this way…";out.innerHTML="";ta.focus()})}
+ ta.focus()}
+(function(){var ta=$("pp-w");if(!ta)return;
+ ta.addEventListener("input",grow);ta.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();keepLine()}});
+ $("pp-keep").addEventListener("click",keepLine);
+ $("pp-prev").addEventListener("click",function(){PV=addD(PV,-1);ppDraw()});$("pp-next").addEventListener("click",function(){PV=Math.min(d0(Date.now()),addD(PV,1));ppDraw()});
+ $("pp-today").addEventListener("click",function(){PV=d0(Date.now());ppDraw();$("pp-w").focus()});
+ $("pp-ciq").addEventListener("click",function(){ciOpen=true;ciShow();if(window.TMM_CI)window.TMM_CI.refresh();var c=$("jr-ci");c.scrollIntoView({behavior:"smooth",block:"nearest"})});
+ window.TMM_PP={tool:function(q){var today=d0(Date.now());if(PV!==today){PV=today;ppDraw()}
+  if(q==="feel"){ciOpen=true;ciShow();goTo("jr-ci","button,input");return}
+  if(q==="write"){var w=$("pp-w");w.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){w.focus({preventScroll:true})},350);return}
+  if(q==="step"){var b=document.querySelector('#jl-nx-mini [data-did]'),out=$("pp-out");if(b&&b.getAttribute("aria-pressed")!=="true"){b.click();out.innerHTML='<p class="pp-ok">Ticked: your step for today. It is on your page.</p>'}
+   else if(b){out.innerHTML='<p class="pp-ok">Already ticked for today. To undo it, tap “Done today” on your step note.</p>'}else{goTo("jl-nx-mini","button,a");out.innerHTML='<p class="pp-ok">You have no step for today yet. Choose one in the note on the right.</p>'}}},open:function(){ciOpen=true;ciShow()}};
+ var cta=document.querySelector('.hcta[data-to="jr-ci"]');if(cta)cta.addEventListener("click",function(){ciOpen=true;ciShow()},true);
+ document.addEventListener("click",function(e){if(e.target.closest("#jl-nx-mini [data-did]"))setTimeout(ppDraw,40)});document.addEventListener("change",function(e){if(e.target.closest("#jr-plans"))setTimeout(ppDraw,40)});
+ grow()})();
+(function(){var k=$("pp-bpk");if(!k)return;k.addEventListener("click",function(){var ta=$("pp-bpt"),t=ta.value.trim(),o=$("pp-bpo");if(!t){o.textContent="Write a few lines first.";return}
+ var x=S.add({src:"note",title:"My best possible self",note:t,v:null});o.innerHTML=(T.crisis(t)?T.helpCard(""):"")+(x?"Kept. It is on today’s page and in All entries.":"This browser is not keeping data, so it could not be saved.");if(x)ta.value=""})})();
+/* the pinned note: what your notes show, in one sentence */
+function showDraw(){var box=$("pp-show");if(!box)return;var M=moments(),wc=M.filter(function(x){return x.c.p||x.c.w||x.c.d}).length;
+ if(M.length<10||wc<6){box.textContent=M.length?"After about ten check-ins that say where and with whom, this says when you tend to feel better. You have "+M.length+".":"Your notes will say here when you tend to feel better.";return}
+ var sig=H.mineSig(),up=sig.filter(function(o){return o.c.d>0})[0],dn=sig.filter(function(o){return o.c.d<0})[0];
+ box.textContent=up||dn?(up?"Better when "+H.phr(up.k,up.v)+". ":"")+(dn?"Harder when "+H.phr(dn.k,dn.v)+".":""):"Nothing stands out clearly yet. That is useful to know too."}
+function home(){nowDraw();backDraw();followDraw();qDraw();parts();ppDraw()}
 
 /* ---------------- experiments ---------------- */
 function exps(){var l=ld("tmm-exp",[]);return Array.isArray(l)?l.filter(function(x){return x&&typeof x==="object"&&typeof x.start==="number"}):[]}
@@ -378,24 +535,40 @@ def build():
            + '<span class="jl-sep" aria-hidden="true">More</span>'
            + "".join(f'<a class="jl-2nd" href="#{i}">{t}</a>' for i, t in (("needs", "Your needs"), ("cycle", "Menstrual cycle"), ("life", "Life changes"), ("entries", "All entries"), ("data", "Backup and settings")))
            + '</div></nav>').replace('<a class="jl-2nd" href="#cycle">', '<a class="jl-2nd" href="#cycle" id="jl-tabcyc" hidden>')
-    today = ('<div class="jh-back" id="jh-back" role="status" hidden></div><div class="jh-now" id="jh-now" hidden></div><div class="jh-follow" id="jh-follow"></div>' + CB.QUICK_HTML + '<div class="jr-grid">'
-             '<div class="jr-card rv" id="jr-ci"></div>'
-             '<div style="display:grid;gap:22px">' + NS.MINI + '<div class="jr-card rv"><h3>Your plans</h3><p class="s">From your step, your sessions and your weekly look back. Tick them off when done.</p><ul class="jr-plans" id="jr-plans"></ul></div>'
-             '<div class="jr-card rv"><h3>Guided 10-minute sessions</h3><p class="s">A guided session that ends with one small plan.</p>'
-             '<div style="display:grid;gap:8px"><a class="ci-next soft" href="session/flat.html"><b style="font-size:1.15rem">When everything feels flat</b></a><a class="ci-next soft" href="session/tense.html"><b style="font-size:1.15rem">When your mind won\'t settle</b></a><a class="ci-next soft" href="session/lonely.html"><b style="font-size:1.15rem">When you feel alone</b></a></div></div></div></div>'
-             + '<p class="jh-new" id="jh-new"></p>'
+    today = ('<div class="pp-desk">'
+             '<aside class="pp-tools" aria-label="Write it down"><h4 class="pp-h">Write it down</h4><div class="jq" id="jq"></div>'
+             '<div class="pp-hard"><b>When it is hard</b><a href="session/flat.html">When everything feels flat</a><a href="session/tense.html">When your mind won&rsquo;t settle</a><a href="session/lonely.html">When you feel alone</a><a href="help.html">Someone to talk to now</a></div></aside>'
+             '<div class="pp-nb"><article class="pp-paper" aria-labelledby="pp-date"><div class="pp-holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'
+             '<header class="pp-dh"><div><small id="pp-wd"></small><h2 id="pp-date">Today</h2></div><div class="pp-nav"><button type="button" id="pp-prev" aria-label="Previous day">&lsaquo;</button><button type="button" id="pp-today" class="pp-tb" hidden>Back to today</button><button type="button" id="pp-next" aria-label="Next day">&rsaquo;</button></div></header>'
+             '<div class="pp-week" id="pp-week" role="group" aria-label="Days of this week"></div>'
+             '<div class="jh-back" id="jh-back" role="status" hidden></div>'
+             '<div class="pp-lines"><ol class="pp-list" id="pp-list" aria-label="What you noted on this day"></ol>'
+             '<div class="pp-wr" id="pp-wr"><label class="pp-sr" for="pp-w">Write a line for today</label><textarea id="pp-w" rows="1" maxlength="2000"></textarea><button type="button" class="pp-keep" id="pp-keep" hidden>Keep it</button></div>'
+             '<p class="pp-hint" id="pp-hint"><kbd>Enter</kbd> keeps it &middot; <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line</p><div id="pp-out" role="status"></div></div>'
+             '<div class="pp-ins"><div class="jh-now" id="jh-now" hidden></div>'
+             '<button type="button" class="pp-ciq" id="pp-ciq" aria-expanded="false" aria-controls="pp-ci"><span class="pp-ciqd" aria-hidden="true"></span><span><b>How do you feel right now?</b><small>A tap on the square, a word, and where you are</small></span></button>'
+             '<div class="pp-ci" id="pp-ci" hidden><div class="jr-card" id="jr-ci"></div></div>'
+             '<div id="jq-panel"></div><p class="jq-more" id="jq-more"></p></div>'
+             '</article></div>'
+             '<aside class="pp-notes" aria-label="Pinned beside your page">'
+             '<div class="pp-pin p2">' + NS.MINI.replace(' rv"', '"') + '</div>'
+             '<div class="pp-pin p1"><div class="jh-follow" id="jh-follow"></div></div>'
+             '<div class="pp-pin p3"><small>What your notes show</small><p class="pp-show" id="pp-show"></p><p class="jh-new" id="jh-new"></p><a class="pp-lk" href="#space">See what your notes show &rarr;</a></div>'
+             '<div class="pp-pin p4"><small>Your plans</small><ul class="jr-plans" id="jr-plans"></ul></div>'
+             '</aside></div>'
              '<nav class="jh-sec" aria-label="Every part of your journal"><h3>Your journal, step by step</h3><p class="jh-sub">You note here. Then you see what your notes show, try one small step, and look back once a week. Jump to any part, any time.</p><div class="jh-parts jh-main"><a class="main" href="#space"><b>2 · What your notes show</b><span id="pt-space"></span></a><a class="main" href="#try"><b>3 · Your step</b><span id="pt-try"></span></a><a class="main" href="#week"><b>4 · Weekly look back</b><span id="pt-week"></span></a></div>'
              '<h4 class="jh-k" style="margin:20px 0 8px">More</h4><div class="jh-parts"><a href="#needs"><b>Your needs</b><span id="pt-needs"></span></a><a href="#cycle"><b>Menstrual cycle</b><span id="pt-cycle"></span></a><a href="#life"><b>Life changes</b><span id="pt-life"></span></a><a href="#entries"><b>All entries</b><span id="pt-entries"></span></a><a href="#data"><b>Backup and settings</b><span id="pt-data"></span></a><a href="#why"><b>The research and its limits</b><span>What studies show, and what they cannot</span></a></div></nav>'
              '<p class="jl-next"><a href="#space">Next: what your notes show →</a></p>')
     space_inner = (f'<div class="hs" id="hs">{HB.CSS}'
-                   '<div class="jl-card" id="hs-none" hidden><h3 style="margin-top:0">This fills in as you check in</h3><p>Each moment you note becomes a dot in your day, and every place, person and activity gets a row that shows whether those moments feel better or harder than your usual. After a few check-ins you will see where, when and with whom you feel better.</p><p style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0"><a class="ci-next" href="#today">Note how you are now</a><button type="button" class="ci-next soft" data-src="ex">See a made-up example</button></p></div><div id="hs-body"><div class="hs-src" style="margin:0 0 6px"><button type="button" data-src="mine" aria-pressed="true">My moments (<span id="hs-nm">0</span>)</button><button type="button" data-src="ex" aria-pressed="false">A made-up example</button></div><p class="hs-ban" id="hs-ban"></p>'
-                                      '<div class="hs-day" id="hs-day"><div class="hs-dh"><h3>Your day</h3><div class="hs-dk"><span><i class="d"></i>A moment: higher is more pleasant, bigger is more energy</span><span><i class="l1"></i>Your usual</span><span id="hs-lgt" hidden><i class="l2"></i>The moments you picked</span></div></div>'
-                   '<svg class="hs-svg" id="hs-svg" role="img" aria-label="Your moments across the hours of the day"></svg></div>'
-                   '<div class="hs-grid2"><div class="hs-f" id="hs-f"></div><aside class="hs-p hs-card" id="hs-p" aria-live="polite"></aside></div><div class="hs-bar" id="hs-bar" role="status" hidden></div>'
+                   '<div class="jl-card" id="hs-none" hidden><h3 style="margin-top:0">This fills in as you check in</h3><p>Each moment you note shapes your landscape, and every place, person and activity gets a row that shows whether those moments feel better or harder than your usual. After a few check-ins you will see where, when and with whom you feel better.</p><p style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0"><a class="ci-next" href="#today">Note how you are now</a><button type="button" class="ci-next soft" data-src="ex">See a made-up example</button></p></div><div id="hs-body"><div class="hs-src" style="margin:0 0 6px"><button type="button" data-src="mine" aria-pressed="true">My moments (<span id="hs-nm">0</span>)</button><button type="button" data-src="ex" aria-pressed="false">A made-up example</button></div><p class="hs-ban" id="hs-ban"></p>'
+                                      '<div class="hs-stage"><div class="hs-day" id="hs-day"><div class="hs-dh"><h3>Your landscape</h3><div class="hs-ctl"><button type="button" data-land="l" aria-label="Turn left">↺ Turn</button><button type="button" data-land="r" aria-label="Turn right">Turn ↻</button><button type="button" data-land="top" aria-pressed="false">View from above</button></div></div>'
+                   '<canvas class="hs-land" id="hs-land" tabindex="0" role="img" aria-label="Your landscape"></canvas><p class="hs-say" id="hs-say" aria-live="polite"></p><div class="hs-key" aria-label="Symbols"><span><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M7.5 1.5 14 6.6 12.8 14H2.2L1 6.6Z" fill="#D9C79E" stroke="#8A7A5A" stroke-width=".8"/></svg>Where</span><span><svg viewBox="0 0 15 15" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6.5" fill="#D9C79E" stroke="#8A7A5A" stroke-width=".8"/><circle cx="7.5" cy="5.6" r="1.9" fill="#FFFDF8"/><path d="M3.9 11.6a3.6 3.6 0 0 1 7.2 0Z" fill="#FFFDF8"/></svg>With whom</span><span><svg viewBox="0 0 15 15" aria-hidden="true"><rect x="1.5" y="1.5" width="12" height="12" rx="3.6" fill="#D9C79E" stroke="#8A7A5A" stroke-width=".8"/></svg>Doing</span><span><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M2 1.5 14 6.5 2 11.5Z" fill="#D9C79E" stroke="#8A7A5A" stroke-width=".8"/></svg>Your choice or not</span><span><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M7.5 0 9 4 13 2.5 11 6.3 15 7.5 11 8.7 13 12.5 9 11 7.5 15 6 11 2 12.5 4 8.7 0 7.5 4 6.3 2 2.5 6 4Z" fill="#D9C79E" stroke="#8A7A5A" stroke-width=".8"/></svg>Time of day</span><span><svg viewBox="0 0 15 15" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6.5" fill="#9E8CC0" stroke="#8A7A5A" stroke-width=".8"/></svg>Mind, body or spirit</span><span><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M4 14V1" stroke="#8A6420" stroke-width="1.6"/><path d="M4 1.5 12 4.5 4 7.5Z" fill="#C79A3B"/></svg>Your usual</span></div><p class="hs-hint">Drag to turn it. Tap a symbol to open it.</p><span id="hs-land-st" class="sr-only" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span><span id="hs-lgt" hidden></span></div>'
+                   '<aside class="hs-p hs-card" id="hs-p" aria-live="polite"></aside></div>'
+                   '<h3 class="hs-lh">Every place, person and time, as a list</h3><p class="jh-sub" style="margin:0 0 12px">The same moments on one scale each, from harder to better than your usual. Tap a row to open it in the panel.</p><div class="hs-f" id="hs-f"></div><div class="hs-bar" id="hs-bar" role="status" hidden></div>'
                    '<div id="hs-home" hidden><h3>How to read it</h3>'
-                   '<p><b>Your day:</b> each dot is a moment you noted, at its hour. Higher is more pleasant, bigger is more energy. The gold line is how you usually feel across the day.</p>'
-                   '<p><b>The scales:</b> each row is a place, a person or something you were doing. Its point sits right of the middle when those moments felt better than your usual, left when they were harder. The band shows how sure: the narrower, the surer. A hollow point means too few moments to tell.</p>'
-                   '<p>Tap a row to see only those moments, in your day and here. Tap two to combine them. Tap a dot to see one moment.</p>'
+                   '<p><b>The ground</b> is the check-in square: more pleasant toward the right, more energy toward the back. Hills rise where your moments gather; the thin lines are like those on a walking map.</p>'
+                   '<p><b>Each symbol</b> is a place, a person, something you were doing, a time of day, or mind, body or spirit. <b>The gold flag</b> is your usual. A symbol stands farther from the flag the more those moments differ, and in the direction they lean: toward pleasant, unpleasant, calmer or more energy.</p>'
+                   '<p>Tap a symbol: the ground reshapes to those moments only, and this panel says what they show. Tap it again, or the flag, to see everything.</p>'
                    '<p style="font-size:.86rem;color:#6B6350">Why your own moments, and not averages? What is true for most people may not be true for you: studies that followed people one by one found that group results often miss the individual.</p></div>'
                    '<h3 style="margin:34px 0 8px;font-size:1.25rem">Your last five weeks</h3>'
                    '<div class="jr-grid"><div class="jr-card rv"><div class="jr-cal" id="jr-cal"></div><div class="jr-legend"><span><i style="background:#D9A53A"></i>Pleasant, more energy</span><span><i style="background:#6FA07E"></i>Pleasant, calmer</span><span><i style="background:#C9674A"></i>Unpleasant, more energy</span><span><i style="background:#5B6FA6"></i>Unpleasant, low energy</span></div><p class="sp-small" id="jr-calc" style="margin:8px 0 0"></p></div>'
@@ -433,7 +606,7 @@ def build():
          + S2(1, "Today", "Note anything, any way you like. Nothing is required.", today, "blk", "today")
          + S2(2, "What your notes show", "When, where and with whom you feel better, and what affects you, from your own moments.", '<p class="hs-lead" id="hs-lead" aria-live="polite"></p><div id="jh-qs-box" class="jh-qwrap"></div>' + space_inner + patterns + '<p class="jl-next"><a href="#try">Next: try a small step for this →</a></p>', "blk tint", "space")
          + S2(3, "Your step", "One small change at a time, tested for a week: with the research behind it and a fair comparison of your own days.", NS.HTML + '<div style="height:22px"></div>' + tryb + '<p class="jl-next"><a href="#week">Next: look back at your week →</a></p>', "blk", "try")
-         + S2(4, "Weekly look back", "Two minutes, once a week: what went well, how your step went, and what you do next.", week + '<p class="jl-next"><a href="#today">Back to today →</a></p>', "blk tint", "week")
+         + S2(4, "Weekly look back", "Two minutes, once a week: what went well, how your step went, and what you do next.", week + '<details class="jl-card pp-bps" id="pp-bps"><summary><b>Once in a while: your best possible self</b><span>Five minutes of writing, when you feel like it</span></summary><p>Picture yourself a year from now, when things have gone about as well as they reasonably could. Not perfect: good, and still you. Write what your days look like, who is around you, and what you are doing.</p><textarea id="pp-bpt" rows="5" maxlength="4000" aria-label="Your best possible self"></textarea><p style="margin:10px 0 0"><button type="button" class="jl-btn" id="pp-bpk">Keep it in my journal</button></p><p id="pp-bpo" role="status" class="jh-sub" style="margin:8px 0 0"></p><p class="jh-sub" style="margin:10px 0 0">Why: in studies, people who wrote this a few times felt a little more hopeful and a little better. It is a small lift, not a fix, and it is fine to skip it.</p></details><p class="jl-next"><a href="#today">Back to today →</a></p>', "blk tint", "week")
          + S2("", "Your needs", "The fourteen needs on the map, as you scored them.", needs, "blk", "needs")
          + S2("", "Menstrual cycle", "Your own dates, your own mood and body, cycle by cycle. Optional, and only on this device.", CB.CYCLE_HTML, "blk tint", "cycle")
          + S2("", "Life changes", "Mark what changed, and let the journal read your older notes. Optional.", LF.html(), "blk", "life")
