@@ -1,7 +1,7 @@
 """Your next step: the journal's filter.
 
 The human filter (first): three questions, one step. 1 What weighs on you most right now (nine answers in everyday
-words, TROUBLES below); 2 how much energy you have (a two-minute or a twenty-minute step); 3 where it fits in your day
+words, TROUBLES below); 2 how much energy you have (a small step of a few minutes or a bigger one); 3 where it fits in your day
 (a when-then plan: "When I get home, ..."). The person's own words weigh more than what the journal infers; their own
 signals that agree are shown beside it. Or "Use my notes": the chain below, from their own moments.
 A step that helped can be kept as a habit: about ten weeks, an "I did it today" tick, checks around week four and week
@@ -54,13 +54,13 @@ RULES = [
     {"k": "l", "v": "mind", "dir": -1, "need": "competence", "t": "Write down one thought that bothered you, and one more balanced way to see it", "door": "cbt", "m": None},
     {"k": "d", "v": "work", "dir": -1, "need": "control", "t": "After work, one hour that is fully yours, away from work messages", "door": None, "m": None},
 ]
-# the human filter: what weighs on a person, in their words. Two sizes of step (two minutes, twenty minutes),
+# the human filter: what weighs on a person, in their words. Two sizes of step (a few minutes, up to half an hour),
 # the moment of the day it fits best, the safety line that comes before any step, and the own-data signals that agree.
 # Research labels are not written here: they come from the site page behind each step (research() in the JS).
 TROUBLES = [
     {"id": "sleep", "w": "I don't sleep well", "need": "sleep", "pillar": "Rest",
-     "s": {"t": "wake up at the same time tomorrow, weekend included", "door": "regular-sleep", "cue": "wake"},
-     "b": {"t": "leave your phone outside the bedroom tonight", "door": "regular-sleep", "cue": "bed"},
+     "s": {"t": "set one wake-up time for every day this week, weekend included", "door": "regular-sleep", "cue": "bed"},
+     "b": {"t": "leave your phone outside the bedroom, every night this week", "door": "regular-sleep", "cue": "bed"},
      "safe": "If poor sleep has lasted more than a month, talk to a doctor: there is a short, well-tested therapy for insomnia.",
      "agree": ["tag:sleep", "map:sleep"]},
     {"id": "alone", "w": "I feel alone", "need": "belonging", "pillar": "Someone to confide in",
@@ -72,21 +72,21 @@ TROUBLES = [
      "b": {"t": "split the task over three days, one small part each day", "door": None, "cue": "lunch"},
      "safe": "", "agree": ["ctx:l:mind", "map:competence"]},
     {"id": "worn", "w": "I'm worn out after work", "need": "control", "pillar": "Rest",
-     "s": {"t": "twenty minutes away from work messages, phone on silent", "door": None, "cue": "home"},
+     "s": {"t": "spend ten minutes away from work messages, phone on silent", "door": None, "cue": "home"},
      "b": {"t": "move for twenty minutes, any way you like", "door": "exercise", "cue": "home"},
      "safe": "If you have felt this way for months, talk to a doctor; long exhaustion can have causes worth checking.",
      "agree": ["ctx:d:work", "map:control"]},
     {"id": "phone", "w": "I'm on my phone too much", "need": "rhythm-light", "pillar": "Body in rhythm",
-     "s": {"t": "your phone stays out of the bedroom tonight", "door": None, "cue": "bed"},
-     "b": {"t": "one hour less on your phone each day this week, not zero", "door": None, "cue": "dinner"},
+     "s": {"t": "put your phone outside the bedroom", "door": None, "cue": "bed"},
+     "b": {"t": "put your phone in another room for one hour; less, not zero, is what helps", "door": None, "cue": "dinner"},
      "safe": "", "agree": ["ctx:d:screens", "tag:screens"]},
     {"id": "fights", "w": "We keep arguing", "need": "belonging", "pillar": "Someone to confide in",
-     "s": {"t": "a concrete apology for your part: what you did, that you are sorry, what you will change", "door": None, "cue": "dinner"},
-     "b": {"t": "a calm talk about what feels fair to each of you, at a time you both choose", "door": None, "cue": "dinner"},
+     "s": {"t": "make a concrete apology for your part: what you did, that you are sorry, what you will change", "door": None, "cue": "dinner"},
+     "b": {"t": "have a calm talk about what feels fair to each of you, at a time you both choose", "door": None, "cue": "dinner"},
      "safe": "If you are afraid of someone, or there is violence, this is not a step to take: get help first.",
      "agree": ["map:belonging", "map:intimacy"]},
     {"id": "flat", "w": "I don't feel like doing anything", "need": "movement", "pillar": "Body in rhythm",
-     "s": {"t": "ten minutes walking outside", "door": "exercise", "cue": "lunch"},
+     "s": {"t": "walk outside for ten minutes", "door": "exercise", "cue": "lunch"},
      "b": {"t": "move three times this week, any way you like", "door": "exercise", "cue": "home"},
      "safe": "If this has lasted more than two weeks, or heavy thoughts come, talk to a doctor or a helpline first. That comes before any step.",
      "agree": ["ctx:d:move", "ctx:p:out", "map:movement"]},
@@ -96,7 +96,7 @@ TROUBLES = [
      "safe": "Real worries need real help. A small step does not replace it.",
      "agree": ["map:stability"]},
     {"id": "better", "w": "I just want to feel a bit better", "need": "meaning", "pillar": "Small repeatable steps",
-     "s": {"t": "do one small good thing for someone today", "door": "kindness", "cue": "lunch"},
+     "s": {"t": "do one small good thing for someone", "door": "kindness", "cue": "lunch"},
      "b": {"t": "move for twenty minutes, somewhere you like", "door": "exercise", "cue": "home"},
      "safe": "", "agree": ["ctx:d:care", "ctx:d:move"]},
 ]
@@ -134,9 +134,9 @@ CSS = r'''<style>
 .nx-pill{display:inline-block;font:700 .66rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:#E3EFE6;color:#2F6B4F;vertical-align:middle;margin-right:6px}
 .nx-pill.own{background:#F1E7D2;color:#8A6420}
 .nx-when{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
-.nx-when button[aria-pressed]{font:700 .86rem/1 var(--sans);border:1.5px solid #D9CCB0;background:#fff;color:#2E2A22;border-radius:999px;padding:9px 14px;cursor:pointer}
+.nx-when button[aria-pressed]{font:700 .86rem/1 var(--sans);border:1.5px solid #D9CCB0;background:#fff;color:#2E2A22;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
 .nx-when button[aria-pressed="true"]{background:#2E2A22;color:#fff;border-color:#2E2A22}
-.nx-when input[type=time]{font:inherit;font-size:.95rem;border:1.5px solid #D9CCB0;border-radius:12px;padding:7px 10px;background:#fff}
+.nx-when input[type=time]{font:inherit;font-size:.95rem;min-height:44px;border:1.5px solid #D9CCB0;border-radius:12px;padding:7px 10px;background:#fff}
 .nx-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:14px 0 0;font-size:.85rem;color:#6B6350}
 .nx-foot .row{display:flex;gap:8px;flex-wrap:wrap}
 .nx-sup{background:#F6EADF;border:1px solid #E8D2BE;border-radius:16px;padding:12px 15px;margin:0 0 14px;font-size:.93rem;line-height:1.45}
@@ -157,7 +157,7 @@ CSS = r'''<style>
 .nx-en button b{display:block;font-family:var(--serif);font-size:1.25rem}
 .nx-en button span{display:block;font-size:.88rem;color:#6B6350;margin-top:2px}
 .nx-en button:hover,.nx-en button:focus-visible{border-color:#8A6420;background:#FBF5E8}
-.nx-link{background:none;border:0;padding:6px 2px;font:600 .88rem/1.2 var(--sans);color:#8A6420;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.nx-link{background:none;border:0;padding:6px 2px;min-height:44px;font:600 .88rem/1.2 var(--sans);color:#8A6420;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .nx-back{margin:10px 0 0}
 .nx-cues button[aria-pressed]{font-weight:600}
 .nx-plan{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#F6F0E2;font-size:.92rem}
@@ -167,6 +167,7 @@ CSS = r'''<style>
 .nx-habit b{display:block;font-family:var(--serif);font-size:1.12rem;line-height:1.25}
 .nx-habit p{margin:6px 0 0;font-size:.9rem}
 .nx-mini-do{margin-top:10px}
+.nx .jl-btn,.nx-mini-do .jl-btn,.nx-habit .jl-btn{min-height:44px}
 .jl-btn:disabled{opacity:.45;cursor:default}
 </style>'''
 
@@ -264,7 +265,7 @@ function askHtml(L){var h='<h3>What weighs on you most right now?</h3><p class="
  if(L.length)h+='<div class="nx-notes"><span>Or let your notes decide. They point to: <b>'+L[0].sig+'</b></span><button type="button" class="jl-btn ghost" data-tr="notes">Use my notes</button></div>';
  return h}
 function energyHtml(T0){return'<h3>How much energy do you have for a change?</h3><p class="nx-lede">You said: “'+esc(T0.w)+'”. An honest answer gives a step you can actually do.</p><div class="nx-en">'+
- '<button type="button" data-en="s"><b>A little</b><span>A step of about two minutes</span></button><button type="button" data-en="b"><b>Some</b><span>A step of about twenty minutes</span></button></div><p class="nx-back"><button type="button" class="nx-link" data-back="1">← Change my answer</button></p>'}
+ '<button type="button" data-en="s"><b>A little</b><span>A small step, ten minutes or less</span></button><button type="button" data-en="b"><b>Some</b><span>A bigger step, up to half an hour</span></button></div><p class="nx-back"><button type="button" class="nx-link" data-back="1">← Change my answer</button></p>'}
 function whenHtml(c){var cueId=pick.cue||"home";return'<p>When will you do it first, and where in your day?</p><div class="nx-when"><button type="button" aria-pressed="'+(pick.day===0)+'" data-day="0">Today</button><button type="button" aria-pressed="'+(pick.day===1)+'" data-day="1">Tomorrow</button></div>'+
  '<div class="nx-when nx-cues">'+NX.cues.map(function(q){return'<button type="button" aria-pressed="'+(q[0]===cueId)+'" data-cue="'+q[0]+'">'+esc(q[1])+'</button>'}).join("")+
  '<label><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Time</span><input type="time" id="nx-time" value="'+pick.time+'"></label></div>'+
@@ -275,7 +276,7 @@ function chainHtml(c,count){var r=c.res,n=NX.needs[c.need]||{n:""},h=(c.safe?'<d
  h+='<li><small>What research says</small>'+(c.practical?'<p style="margin:0"><span class="nx-pill own">A practical step</span>Here the studies do not support a well-being tip, so this is a practical step: it helps you act on the worry, it does not promise to change how you feel.</p>':
   r?'<p style="margin:0"><span class="nx-pill">'+esc(r.lab)+'</span>The need behind it: <b>'+esc(n.n)+'</b>. <a href="'+r.href+'">'+(r.href.indexOf("door/")===0?esc(r.name)+': w':'W')+'hat the studies found →</a></p>'
   :'<p style="margin:0"><span class="nx-pill own">Your own moments</span>Research on this step is not strong enough yet to recommend it to everyone, so it rests on your own notes alone. That is why the next week checks it.</p>')+'</li>';
- h+='<li><small>One small step'+(c.size?(c.size==="b"?' · about twenty minutes':' · about two minutes'):'')+'</small><b class="big">'+esc(cap(c.step.t))+'</b>'+whenHtml(c)+'</li>';
+ h+='<li><small>'+(c.size?(c.size==="b"?'Your step · a bigger one':'Your step · a small one'):'One small step')+'</small><b class="big">'+esc(cap(c.step.t))+'</b>'+whenHtml(c)+'</li>';
  h+='<li><small>In seven days</small><p style="margin:0">Tap “I did it today” on the days you do it, and keep checking in on the other days too. After a week the journal compares them and asks you whether it helped. If it did not, it will not suggest it again for a while.</p></li></ol>';
  h+='<div class="nx-foot"><span>One change at a time.</span><span class="row">'+(c.said?'<button type="button" class="jl-btn ghost" data-back="1">Change my answer</button>':(count>1?'<button type="button" class="jl-btn ghost" id="nx-other">Show another</button>':'')+'<button type="button" class="jl-btn ghost" data-back="1">Back</button><button type="button" class="jl-btn ghost" id="nx-skip">Not now</button>')+'</span></div>';
  return h}
@@ -331,7 +332,7 @@ function wire(box){var c=box._c;
  var other=$("nx-other");if(other)other.addEventListener("click",function(){idx++;draw()});
  var skip=$("nx-skip");if(skip)skip.addEventListener("click",function(){var s2=st();s2.skip[c.key]=Date.now();sv("tmm-next",s2);idx=0;setAsk(null,null);draw()});
  var go=$("nx-go");if(go&&c){var act=active();if(act){go.disabled=true;$("nx-msg").innerHTML='You already have an experiment running (“'+esc(act.title)+'”). Finish it first: one change at a time.'}
-  go.addEventListener("click",function(){if(active())return;var cueId=pick.cue||"home",p=(pick.time||cueTime(cueId)).split(":"),due=new Date(d0(Date.now())+pick.day*DAY);due.setHours(+p[0]||18,+p[1]||0,0,0);due=due.getTime();
+  go.addEventListener("click",function(){if(active())return;var cueId=pick.cue||"home",p=(pick.time||cueTime(cueId)).split(":"),due=new Date(d0(Date.now())+pick.day*DAY);var hh=parseInt(p[0],10),mm=parseInt(p[1],10);due.setHours(isNaN(hh)?18:hh,isNaN(mm)?0:mm,0,0);due=due.getTime();
    if(due<Date.now()-5*60000){$("nx-msg").textContent="That time has passed today. Choose a later time, or tomorrow.";return}
    var r=c.res,pt=plan(c.step.t,cueId),eid="x"+Date.now().toString(36),l=exps();l.push({id:eid,title:pt,door:c.step.door||null,m:c.step.m||null,start:due,days:7,did:[],nx:c.key});sv("tmm-exp",l);
    S.addPlan({text:pt,when:"",due:due,src:"next",need:c.need,done:false});
