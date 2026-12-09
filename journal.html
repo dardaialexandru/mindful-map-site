@@ -534,7 +534,7 @@ button.ci-next{font:inherit;cursor:pointer}
 <section class="blk" id="life"><div class="wrap"><div class="sh"><h2>Changes and notes</h2><small>Mark what changed, and let the journal read your older notes. Optional.</small></div><div class="lf-grid"><div class="lf-card rv" id="lf-marks"><h3>Something changed</h3><p class="s">A new medicine, a move, a job, a loss: mark the day, and the journal shows how your moments looked before and after. Optional, and only on this device.</p><div class="lf-row"><select id="lf-k" aria-label="What changed"><option value="med">A new medicine or pill</option><option value="move">A move</option><option value="job">A new job or study</option><option value="loss">A loss</option><option value="rel">A change in a relationship</option><option value="trip">A trip or a break</option><option value="body">A change in my body or health</option><option value="other">Something else</option></select><input type="date" id="lf-d" aria-label="The day it changed"></div><div class="lf-row"><input type="text" id="lf-w" maxlength="60" placeholder="A few words, if you like" aria-label="A few words about it"><button type="button" class="lf-btn go" id="lf-add">Mark it</button></div><p class="lf-msg" id="lf-m" role="status"></p><ul class="lf-list" id="lf-list"></ul><p class="lf-lim">Before and after is not cause and effect: other things change around a change, and weeks of ordinary ups and downs fit inside any two weeks. It needs at least four check-ins on each side. Never start, stop or change a medicine because of this page: that is a conversation with your doctor or pharmacist.</p></div><div class="lf-card rv" id="lf-read"><h3>Read my notes</h3><p class="s">A word list in English, Romanian and Spanish reads your older notes and offers topics you did not tag, and shows the words and names that keep coming back. Nothing is added until you tap, and every change can be undone. It does not understand sentences, and it never guesses a mood.</p><div id="lf-rb"></div><p class="lf-msg" id="lf-rm" role="status"></p></div></div></div></section>
 <section class="blk tint" id="cycle"><div class="wrap"><div class="sh"><h2>Your cycle</h2><small>Your own dates, your own mood and body, cycle by cycle. Optional, and only on this device.</small></div><div id="cy-off" class="jl-card" hidden><h3>Cycle tracking is off</h3><p>If you have a menstrual cycle, you can turn this on to see your mood and body next to it. It is off for everyone until they choose it, and nothing about it leaves this device.</p><p style="margin:12px 0 0"><button type="button" class="jl-btn" id="cy-enable">Turn on cycle tracking</button></p></div><div id="cy-on" hidden><div class="jl-2"><div class="jl-card" id="cy-now"></div><div class="jl-card" id="cy-dates"></div></div><h3 style="margin:30px 0 8px;font-size:1.25rem">Your mood across the cycle</h3><div class="jl-card" id="cy-chart"></div><h3 style="margin:30px 0 8px;font-size:1.25rem">Is there a steady pattern?</h3><div class="jl-card" id="cy-pat"></div><div id="cy-care" style="margin-top:18px"></div><div class="jl-2" style="margin-top:30px"><div><h3 style="margin:0 0 8px;font-size:1.25rem">Symptoms you noted</h3><div class="jl-card" id="cy-sym"></div></div><div><h3 style="margin:0 0 8px;font-size:1.25rem">What else stands out</h3><div class="jl-card" id="cy-else"></div></div></div><h3 style="margin:30px 0 8px;font-size:1.25rem">Take it to a doctor</h3><div class="jl-card" id="cy-doc"></div><h3 style="margin:30px 0 8px;font-size:1.25rem">Read the research</h3><div class="jl-card"><p style="margin:0 0 10px">Short pages with sources, in plain words: what is normal, and what studies do and do not show.</p><div class="hs-links"><a href="cycle.html">Your cycle: the basics →</a><a href="cycle-mood.html">Mood →</a><a href="cycle-sleep.html">Sleep →</a><a href="cycle-thinking.html">Thinking and memory →</a><a href="cycle-pain-iron.html">Pain, heavy periods and iron →</a><a href="cycle-pill.html">The pill and mood →</a><a href="cycle-movement.html">Movement →</a><a href="perimenopause.html">The years before menopause →</a></div></div><h3 style="margin:30px 0 8px;font-size:1.25rem">What this can and cannot tell you</h3><div class="jl-card"><ul style="margin:0;padding-left:20px;display:grid;gap:8px"><li><b>Your cycle does not move everyone’s mood.</b> A review of 47 studies that followed women day by day did not find clear evidence of a general premenstrual mood pattern, and the studies differed too much to pool. That is why this page checks <i>your</i> notes, cycle by cycle, and says so when there is nothing steady.</li><li><b>Memory is a poor witness.</b> Looking back is an unreliable way to tell, which is why a diagnosis needs daily ratings over at least two cycles. Writing it down the same day is what makes a pattern believable, to you and to a doctor.</li><li><b>Some people do have a strong, steady pattern.</b> For about 3 to 8 in 100 people who menstruate it is severe enough to be a recognised condition, and it can be treated. Only a doctor can say what it is. Diagnosis needs daily ratings over at least two cycles, which is what this journal helps you gather.</li><li><b>No predictions of how you will feel, and no “cycle syncing”.</b> In 2026 The BMJ argued that neither tracking nor matching food and exercise to cycle phases has been convincingly shown to improve health. Here the cycle is one more thing you can look at, next to sleep, people, places and needs.</li><li><b>Tracking is not treatment.</b> If watching your cycle or mood makes you more anxious, stop and turn it off. There are no streaks to keep.</li></ul></div></div></div></section>
 <section class="blk" id="needs"><div class="wrap"><div class="sh"><h2>Your needs</h2><small>The fourteen needs on the map, as you scored them.</small></div><div class="jl-card rv" id="jl-needs"></div></div></section>
-<section class="blk" id="try"><div class="wrap"><div class="sh"><span class="n">4</span><h2>Your next step</h2><small>From your own notes to one small change, with the research behind it, a real date, and a check after a week.</small></div><div class="nx rv" id="jl-nx" aria-live="polite"></div><div style="height:22px"></div><div class="jl-2"><div class="jl-card rv" id="jl-exp"></div><div><div class="jl-card rv"><h3>Your past experiments</h3><div id="jl-exh"></div></div><div class="jl-card rv" style="margin-top:22px"><h3>Why experiments</h3><p class="jl-cap" style="margin:0">A pattern in your notes can come from many things at once. Trying one change on purpose, and comparing the days you did it with the days you did not, is the fairest test you can run on yourself. It is still not proof: a week is short, and a good week brings good days on its own.</p></div></div></div></div></section>
+<section class="blk" id="try"><div class="wrap"><div class="sh"><span class="n">4</span><h2>Your next step</h2><small>From your own notes to one small change, with the research behind it, a real date, and a check after a week.</small></div><div class="nx rv" id="jl-nx"></div><div style="height:22px"></div><div class="jl-2"><div class="jl-card rv" id="jl-exp"></div><div><div class="jl-card rv"><h3>Your past experiments</h3><div id="jl-exh"></div></div><div class="jl-card rv" style="margin-top:22px"><h3>Why experiments</h3><p class="jl-cap" style="margin:0">A pattern in your notes can come from many things at once. Trying one change on purpose, and comparing the days you did it with the days you did not, is the fairest test you can run on yourself. It is still not proof: a week is short, and a good week brings good days on its own.</p></div></div></div></div></section>
 <section class="blk tint" id="week"><div class="wrap"><div class="sh"><span class="n">5</span><h2>Your week</h2><small>Two minutes, once a week: look back, keep one thing, change one thing.</small></div><div class="jl-card rv" id="jl-week"></div><h3 style="margin:30px 0 8px;font-size:1.25rem">A note for someone close</h3><div class="jl-card" id="jl-share"></div></div></section>
 <section class="blk" id="entries"><div class="wrap"><div class="sh"><h2>All entries</h2><small>Check-ins, sessions, practices and your needs maps. Edit or delete any check-in.</small></div><div style="max-width:860px"><ul class="jr-tl" id="jr-tl"></ul></div></div></section>
 <section class="blk tint" id="data"><div class="wrap"><div class="sh"><h2>Your data</h2><small>Your journal lives only in this browser. Back it up, move it, or delete it.</small></div><div class="jr-card" style="max-width:860px;margin-bottom:18px" id="jl-cyset"></div><div class="jr-card rv" style="max-width:860px"><div class="jr-tools"><button type="button" class="sp-btn" id="jr-exp">Download a backup</button><label class="sp-btn ghost" style="cursor:pointer">Restore from a backup<input type="file" id="jr-imp" accept="application/json,.json" hidden></label></div><p class="sp-small" style="margin:10px 0 18px">A backup is a small file you keep, with your check-ins, plans, experiments, reviews and needs. Restore it on another phone or computer to carry your journal over. Restoring adds to what is here; it does not delete anything.</p><div class="jr-tools"><span style="font-weight:700">A daily reminder at</span><input type="time" id="jr-time" value="20:00" aria-label="Time for the reminder"><button type="button" class="sp-btn ghost" id="jr-rem">Add to my calendar</button></div><p class="sp-small" style="margin:10px 0 18px">This downloads a calendar file. Open it and your calendar adds a daily reminder. No account and no app needed; remove it from your calendar any time.</p><div class="jr-tools"><button type="button" class="sp-btn ghost" id="jr-wipe" style="color:#8C3A2E">Delete my journal</button></div><p class="sp-small" id="jr-km" role="status" style="margin-top:10px"></p></div></div></section>
@@ -715,6 +715,9 @@ function say(m){flash={t:Date.now(),m:m}}
 function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function d0(t){var d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
+/* calendar days, not 24-hour blocks: a day can be 23 or 25 hours long when the clocks change */
+function addD(t,n){var d=new Date(t);d.setDate(d.getDate()+n);return d.getTime()}
+function dd(a,b){return Math.round((d0(a)-d0(b))/DAY)}
 function mean(a){return a.reduce(function(s,x){return s+x},0)/(a.length||1)}
 function sd(a){var m=mean(a);return Math.sqrt(a.reduce(function(s,x){return s+(x-m)*(x-m)},0)/Math.max(1,a.length-1))}
 function diff(a,b){if(a.length<2||b.length<2)return null;var d=mean(a)-mean(b),s=Math.sqrt(sd(a)*sd(a)/a.length+sd(b)*sd(b)/b.length)||.3,z=d/s;
@@ -724,6 +727,7 @@ function st(){var s=ld("tmm-next",null);if(!s||typeof s!=="object")s={};s.hist=s
 function exps(){return ld("tmm-exp",[])}
 function active(){return exps().filter(function(x){return!x.end})[0]||null}
 function moments(){return S.all().filter(function(x){return x.v!=null&&x.t}).map(H.norm)}
+function saidNo(key){var now=Date.now();return st().hist.some(function(h){return h.key===key&&h.res==="no"&&now-h.t<60*DAY})}
 function pl(n,w){return n+" "+w+(n===1?"":"s")}
 
 /* ---------- gate 1: safety ---------- */
@@ -772,7 +776,7 @@ function candidates(){var now=Date.now(),M=moments().filter(function(x){return x
   var o={};for(var k in top)o[k]=top[k];o.also=g.slice(1,3);o.score=top.score+.5*(g.length-1);return o});
  /* what the person already said: not now (14 days), did not help (60 days) */
  list=list.filter(function(c){return!(s.skip[c.key]&&now-s.skip[c.key]<14*DAY)});
- list.forEach(function(c){if(s.hist.some(function(h){return h.key===c.key&&h.res==="no"&&now-h.t<60*DAY}))c.score*=.3});
+ list=list.filter(function(c){return!saidNo(c.key)});
  list.sort(function(a,b){return b.score-a.score});
  return{list:list,n:M.length,map:!!map}}
 
@@ -785,10 +789,14 @@ function cueTime(id){return cue(id)[2]}
 function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}
 function plan(stepT,cueId){return cue(cueId)[1]+", "+stepT}
 /* a step from what the person said; the person's own signals that agree are shown, never invented */
-function fromTrouble(tr,en,L){var T0=trouble(tr);if(!T0)return null;var z=T0[en==="b"?"b":"s"],step={t:z.t,need:T0.need,door:z.door,m:null};
+function fromTrouble(tr,en,L){var T0=trouble(tr);if(!T0)return null;var sz=en==="b"?"b":"s",ot=sz==="b"?"s":"b",note="";
+ /* a step the person said did not help is not offered again for 60 days: the other size comes instead, said plainly */
+ if(saidNo("tr:"+tr+":"+sz)){if(!saidNo("tr:"+tr+":"+ot)){note="Last time, the "+(sz==="b"?"bigger":"smaller")+" step did not help you, so here is the "+(sz==="b"?"smaller":"bigger")+" one.";sz=ot}
+  else note="Neither step for this helped you last time. That is useful to know: talking it through with someone you trust, or with a doctor, may help more than another small step."}
+ en=sz;var z=T0[sz],step={t:z.t,need:T0.need,door:z.door,m:null};
  var agree=L.filter(function(c){return T0.agree.indexOf(c.key)>-1||c.need===T0.need||(c.also||[]).some(function(a){return T0.agree.indexOf(a.key)>-1})}).slice(0,2);
  return{key:"tr:"+tr+":"+(en==="b"?"b":"s"),need:T0.need,said:T0.w,safe:T0.safe,pillar:T0.pillar,practical:!!z.practical,
-  sig:'“'+esc(T0.w)+'”',ev:agree.length?'Your notes agree: '+agree.map(function(a){return a.ev}).join(" "):'',also:[],
+  sig:'“'+esc(T0.w)+'”',ev:(note?esc(note)+' ':'')+(agree.length?'Your notes agree: '+agree.map(function(a){return a.ev}).join(" "):''),also:[],
   res:z.practical?null:research(step),step:step,own:false,size:en==="b"?"b":"s"}}
 
 /* ---------- drawing ---------- */
@@ -819,7 +827,7 @@ function doneToday(cur){var ex=exps().filter(function(x){return x.id===cur.exp})
 function didBtn(cur){if(Date.now()<d0(cur.due))return'';var on=doneToday(cur);return'<button type="button" class="jl-btn'+(on?' ghost':'')+'" data-did="1" aria-pressed="'+on+'">'+(on?'Done today ✓ (tap to undo)':'I did it today')+'</button>'}
 function curHtml(cur){var now=Date.now(),ex=exps().filter(function(x){return x.id===cur.exp})[0],done=now>=cur.review||(ex&&ex.end);
  var h='<h3>Your step: '+esc(cur.plan||cur.t)+'</h3>';
- if(!done){var day=Math.floor((d0(now)-d0(cur.due))/DAY)+1,n=ex?(ex.did||[]).length:0;
+ if(!done){var day=dd(now,cur.due)+1,n=ex?(ex.did||[]).length:0;
   h+='<p class="nx-lede">'+(now<d0(cur.due)?'Your first time: <b>'+when(cur.due)+'</b>.':(now<cur.due?'Today, at '+new Date(cur.due).toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})+'. ':'')+'Day '+Math.max(1,Math.min(7,day))+' of 7'+(n?', done on '+pl(n,"day"):'')+'.')+' Check in on other days too: the comparison needs both.</p>';
   h+='<div class="nx-foot"><span class="row">'+didBtn(cur)+'<button type="button" class="jl-btn ghost" id="nx-cal">Add to my calendar</button>'+(cur.href?'<a class="jl-btn ghost" href="'+cur.href+'">Why it may help</a>':'')+'</span><button type="button" class="jl-btn ghost" id="nx-stop">Stop this step</button></div>';
  }else{h+='<p class="nx-lede">'+(now<cur.review?'You ended the experiment early.':'The week is over.')+' Look at the comparison in the experiment below, then say how it went: the journal learns from your answer.</p>'+
@@ -828,35 +836,43 @@ function curHtml(cur){var now=Date.now(),ex=exps().filter(function(x){return x.i
 
 /* ---------- habits: a step that helped, kept for about ten weeks; a missed day does not undo it ---------- */
 function habits(){return(st().habits||[]).filter(function(x){return!x.end})}
-function hWeek(x){return Math.floor((d0(Date.now())-d0(x.start))/(7*DAY))+1}
-function hCheck(x){var days=Math.floor((d0(Date.now())-d0(x.start))/DAY);var due=(x.next||28);return days>=due?due:0}
+function wk(w){return w>10?'week '+w:'week '+w+' of about 10'}
+function hWeek(x){return Math.floor(dd(Date.now(),x.start)/7)+1}
+function hCheck(x){var days=dd(Date.now(),x.start);var due=(x.next||28);return days>=due?due:0}
 function habitHtml(){var L=habits();if(!L.length)return'';return'<div class="nx-habits">'+L.map(function(x){var on=(x.did||[]).some(function(t){return d0(t)===d0(Date.now())}),ck=hCheck(x),w=hWeek(x);
- return'<div class="nx-habit"><small>Your habit · week '+w+' of about 10</small><b>'+esc(x.plan||x.t)+'</b>'+
+ return'<div class="nx-habit"><small>Your habit · '+wk(w)+'</small><b>'+esc(x.plan||x.t)+'</b>'+
   (ck?'<p>Is it becoming automatic, something you do without deciding to?</p><div class="nx-res"><button type="button" class="jl-btn" data-hk="yes" data-h="'+x.id+'">Yes, mostly</button><button type="button" class="jl-btn ghost" data-hk="no" data-h="'+x.id+'">Not yet</button></div>'
   :'<p>A missed day does not undo it. Habits take about ten weeks on average, often less, sometimes more.</p><div class="nx-res"><button type="button" class="jl-btn'+(on?' ghost':'')+'" data-hd="'+x.id+'">'+(on?'Done today ✓ (tap to undo)':'I did it today')+'</button><button type="button" class="nx-link" data-hs="'+x.id+'">Stop this habit</button></div>')+'</div>'}).join("")+'</div>'}
 function setHabit(id,fn){var s=st();(s.habits||[]).forEach(function(x){if(x.id===id)fn(x)});sv("tmm-next",s)}
 
 function draw(){var box=$("jl-nx"),mini=$("jl-nx-mini");if(!box&&!mini)return;var s=st(),saf=safety(),h="",m="",hb=habits();
  if(saf==="crisis"){h='<h3>Your next step</h3>'+supportHtml("crisis");m='<small>Your next step</small><b>Talking to someone comes first</b>';}
- else if(s.cur){h=curHtml(s.cur);var cu=s.cur,past=Date.now()>=cu.review;
-  m='<a class="nx-mini" href="#try"><small>Your step</small><b>'+esc(cu.plan||cu.t)+'</b><span>'+(past?'A week is over: did it help? →':(Date.now()<d0(cu.due)?'First time: '+when(cu.due):'Day '+Math.max(1,Math.min(7,Math.floor((d0(Date.now())-d0(cu.due))/DAY)+1))+' of 7'))+'</span></a>'+(past?'':'<div class="nx-mini-do">'+didBtn(cu)+'</div>');}
+ else if(s.cur){h=curHtml(s.cur);if(saf==="heavy")h=h.replace(/(<\/h3>)/,'$1'+supportHtml("heavy"));var cu=s.cur,past=Date.now()>=cu.review;
+  m='<a class="nx-mini" href="#try"><small>Your step</small><b>'+esc(cu.plan||cu.t)+'</b><span>'+(past?'A week is over: did it help? →':(Date.now()<d0(cu.due)?'First time: '+when(cu.due):'Day '+Math.max(1,Math.min(7,dd(Date.now(),cu.due)+1))+' of 7'))+'</span></a>'+(past?'':'<div class="nx-mini-do">'+didBtn(cu)+'</div>');}
  else{var c=candidates(),L=c.list,cc=null;if(idx>=L.length)idx=0;
   h=(saf==="heavy"?supportHtml("heavy"):"");
-  if(!ask.tr)h=askHtml(L)+h;
-  else if(ask.tr==="notes"){if(L.length){cc=L[idx];h='<h3>Your notes, the research, one step</h3><p class="nx-lede">One thing your notes point to, what research says about it, and one small step to test for a week.</p>'+h+chainHtml(cc,L.length)}else{ask={tr:null,en:null};h=askHtml(L)+h}}
-  else{var T0=trouble(ask.tr);if(!T0){ask={tr:null,en:null};h=askHtml(L)+h}
-   else if(!ask.en)h=energyHtml(T0)+h;
+  var sup=h,top=function(x){return sup?x.replace(/(<\/p>)/,'$1'+sup):x};
+  if(!ask.tr)h=top(askHtml(L));
+  else if(ask.tr==="notes"){if(L.length){cc=L[idx];h='<h3>Your notes, the research, one step</h3><p class="nx-lede">One thing your notes point to, what research says about it, and one small step to test for a week.</p>'+h+chainHtml(cc,L.length)}else{ask={tr:null,en:null};h=top(askHtml(L))}}
+  else{var T0=trouble(ask.tr);if(!T0){ask={tr:null,en:null};h=top(askHtml(L))}
+   else if(!ask.en)h=top(energyHtml(T0));
    else{cc=fromTrouble(ask.tr,ask.en,L);h='<h3>One small step</h3><p class="nx-lede">From what you said'+(cc.ev?' and what your notes show':'')+', with the research behind it.</p>'+h+chainHtml(cc,1)}}
   box&&(box._c=cc);
   m=L.length?'<a class="nx-mini" href="#try"><small>Your notes point to one small step</small><b>'+esc(cap(L[0].step.t))+'</b><span>'+L[0].sig+' · see why →</span></a>':'<a class="nx-mini" href="#try"><small>Your next step</small><b>What weighs on you most right now?</b><span>Three taps, one small step that fits →</span></a>'}
  if(hb.length&&saf!=="crisis"){h=h.replace(/(<\/p>)/,'$1'+habitHtml());if(h.indexOf("nx-habits")<0)h=habitHtml()+h;
-  if(!s.cur)m='<a class="nx-mini" href="#try"><small>Your habit · week '+hWeek(hb[0])+' of about 10</small><b>'+esc(hb[0].plan||hb[0].t)+'</b><span>A missed day does not undo it.</span></a>'}
- if(box){if(flash.m&&Date.now()-flash.t<15000)h=h.replace(/<\/h3>/,'</h3><p class="nx-ok" style="margin:0 0 12px">'+esc(flash.m)+'</p>');box.innerHTML=h;wire(box)}
+  if(!s.cur){var h0=hb[0],on0=(h0.did||[]).some(function(t){return d0(t)===d0(Date.now())});m='<a class="nx-mini" href="#try"><small>Your habit · '+wk(hWeek(h0))+'</small><b>'+esc(h0.plan||h0.t)+'</b><span>A missed day does not undo it.</span></a>'+(hCheck(h0)?'':'<div class="nx-mini-do"><button type="button" class="jl-btn'+(on0?' ghost':'')+'" data-mhd="'+h0.id+'">'+(on0?'Done today ✓ (tap to undo)':'I did it today')+'</button></div>')}}
+ if(box){if(flash.m&&Date.now()-flash.t<15000)h='<p class="nx-ok" role="status" style="margin:0 0 14px">'+esc(flash.m)+'</p>'+h;
+  /* keep the keyboard where it was: the same control if it is still there, else the card's heading */
+  var ae=document.activeElement,keep=null,had=ae&&box.contains(ae)&&ae!==box;
+  if(had){var at=["data-did","data-hd","data-hk","data-hs","data-tr","data-en","data-res","id"];for(var i=0;i<at.length;i++){var v=ae.getAttribute(at[i]);if(v!=null&&v!==""){keep="["+at[i]+'="'+v+'"]';break}}}
+  box.innerHTML=h;wire(box);
+  if(had){var nf=keep&&box.querySelector(keep);if(!nf){nf=box.querySelector("h3");if(nf)nf.setAttribute("tabindex","-1")}if(nf)try{nf.focus({preventScroll:false})}catch(e){}}}
  if(mini){mini.hidden=!m;mini.innerHTML=m;wireMini(mini)}}
 
 function toggleDid(cur){var l=exps();l.forEach(function(x){if(x.id===cur.exp){var t0=d0(Date.now()),had=(x.did||[]).some(function(t){return d0(t)===t0});x.did=(x.did||[]).filter(function(t){return d0(t)!==t0});if(!had)x.did.push(Date.now())}});sv("tmm-exp",l);
  try{document.dispatchEvent(new CustomEvent("tmm-change"))}catch(e){}draw()}
-function wireMini(mini){mini.querySelectorAll("[data-did]").forEach(function(b){b.addEventListener("click",function(){var cu=st().cur;if(cu)toggleDid(cu)})})}
+function wireMini(mini){mini.querySelectorAll("[data-did]").forEach(function(b){b.addEventListener("click",function(){var cu=st().cur;if(cu)toggleDid(cu)})});
+ mini.querySelectorAll("[data-mhd]").forEach(function(b){b.addEventListener("click",function(){var t0=d0(Date.now());setHabit(b.dataset.mhd,function(x){var had=(x.did||[]).some(function(t){return d0(t)===t0});x.did=(x.did||[]).filter(function(t){return d0(t)!==t0});if(!had)x.did.push(Date.now())});draw();var nb=mini.querySelector("[data-mhd]");if(nb)nb.focus()})})}
 function wire(box){var c=box._c;
  box.querySelectorAll("[data-tr]").forEach(function(b){b.addEventListener("click",function(){var v=b.dataset.tr;setAsk(v,v==="notes"?"-":null);idx=0;draw();box.scrollIntoView({block:"start",behavior:"smooth"})})});
  box.querySelectorAll("[data-en]").forEach(function(b){b.addEventListener("click",function(){setAsk(ask.tr,b.dataset.en);draw()})});
@@ -867,11 +883,11 @@ function wire(box){var c=box._c;
  var other=$("nx-other");if(other)other.addEventListener("click",function(){idx++;draw()});
  var skip=$("nx-skip");if(skip)skip.addEventListener("click",function(){var s2=st();s2.skip[c.key]=Date.now();sv("tmm-next",s2);idx=0;setAsk(null,null);draw()});
  var go=$("nx-go");if(go&&c){var act=active();if(act){go.disabled=true;$("nx-msg").innerHTML='You already have an experiment running (“'+esc(act.title)+'”). Finish it first: one change at a time.'}
-  go.addEventListener("click",function(){if(active())return;var cueId=pick.cue||"home",p=(pick.time||cueTime(cueId)).split(":"),due=new Date(d0(Date.now())+pick.day*DAY);var hh=parseInt(p[0],10),mm=parseInt(p[1],10);due.setHours(isNaN(hh)?18:hh,isNaN(mm)?0:mm,0,0);due=due.getTime();
+  go.addEventListener("click",function(){if(active())return;var cueId=pick.cue||"home",p=(pick.time||cueTime(cueId)).split(":"),due=new Date(addD(d0(Date.now()),pick.day));var hh=parseInt(p[0],10),mm=parseInt(p[1],10);due.setHours(isNaN(hh)?18:hh,isNaN(mm)?0:mm,0,0);due=due.getTime();
    if(due<Date.now()-5*60000){$("nx-msg").textContent="That time has passed today. Choose a later time, or tomorrow.";return}
    var r=c.res,pt=plan(c.step.t,cueId),eid="x"+Date.now().toString(36),l=exps();l.push({id:eid,title:pt,door:c.step.door||null,m:c.step.m||null,start:due,days:7,did:[],nx:c.key});sv("tmm-exp",l);
    S.addPlan({text:pt,when:"",due:due,src:"next",need:c.need,done:false});
-   var s2=st();s2.cur={key:c.key,t:c.step.t,plan:pt,cue:cueId,need:c.need,exp:eid,due:due,review:d0(due)+7*DAY,start:Date.now(),href:r?r.href:null};s2.ask=null;sv("tmm-next",s2);ask={tr:null,en:null};
+   var s2=st();s2.cur={key:c.key,t:c.step.t,plan:pt,cue:cueId,need:c.need,exp:eid,due:due,review:addD(d0(due),7),start:Date.now(),href:r?r.href:null};s2.ask=null;sv("tmm-next",s2);ask={tr:null,en:null};
    say("Started. It is in your plans and in the experiment below. Add it to your calendar so you do not have to remember it.");idx=0;
    try{document.dispatchEvent(new CustomEvent("tmm-change"))}catch(e){}draw()})}
  var cal=$("nx-cal");if(cal)cal.addEventListener("click",function(){var cu=st().cur;if(!cu)return;var d=new Date(cu.due);T.ics(cu.plan||cu.t,"Your next step, from your journal.",("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2),location.origin+location.pathname+"#try",false,cu.due)});
@@ -915,17 +931,18 @@ function loop(){var M=moments(),now=Date.now(),wk=M.filter(function(x){return x.
  $("lp-note").textContent=wk?wk+" this week":"Start with one, today";
  $("lp-see").textContent=M.length?M.length+" moment"+(M.length>1?"s":"")+" in your space":"An example until you have yours";
  $("lp-und").textContent=M.length<10?"Patterns from about ten check-ins ("+M.length+" so far)":sig.length?sig.length+" pattern"+(sig.length>1?"s":"")+" so far":"Nothing stands out yet";
- var nx=window.TMM_NEXT&&window.TMM_NEXT.state().cur;$("lp-try").textContent=nx?"Your step: "+nx.t.toLowerCase():ex&&ex.start>now?"Starts "+fmtDay(ex.start)+": "+ex.title.toLowerCase():ex?"Day "+Math.min(ex.days,Math.floor((d0(now)-d0(ex.start))/DAY)+1)+" of "+ex.days+": "+ex.title.toLowerCase():"One small change, tested for a week";
+ var nx=window.TMM_NEXT&&window.TMM_NEXT.state().cur;$("lp-try").textContent=nx?"Your step: "+nx.t.toLowerCase():ex&&ex.start>now?"Starts "+fmtDay(ex.start)+": "+ex.title.toLowerCase():ex?"Day "+Math.min(ex.days,Math.round((d0(now)-d0(ex.start))/DAY)+1)+" of "+ex.days+": "+ex.title.toLowerCase():"One small change, tested for a week";
  var rv=ld("tmm-review",[]),last=rv.length?rv[rv.length-1]:null;$("lp-rev").textContent=last&&now-last.t<7*DAY?"Reviewed "+fmtDay(last.t):"Two minutes, once a week"}
 
 /* ---------------- experiments ---------------- */
 function exps(){return ld("tmm-exp",[])}
 function active(){return exps().filter(function(x){return!x.end})[0]||null}
+function addD(t,n){var d=new Date(t);d.setDate(d.getDate()+n);return d.getTime()}
 function setExp(id,patch){var l=exps();l.forEach(function(x){if(x.id===id)for(var k in patch)x[k]=patch[k]});sv("tmm-exp",l);if(window.TMM_NEXT)setTimeout(window.TMM_NEXT.draw,0)}
 function matches(x,m){if(!m)return false;for(var k in m)if(!H.has(x,k,m[k]))return false;return true}
 function didDays(ex){var set={};(ex.did||[]).forEach(function(t){set[d0(t)]=1});if(ex.m)moments().forEach(function(x){if(x.t>=d0(ex.start)&&matches(x,ex.m))set[d0(x.t)]=1});return set}
-function result(ex){var st=d0(ex.start),en=ex.end?d0(ex.end)+DAY:st+ex.days*DAY,M=moments(),did=didDays(ex);
- var inW=M.filter(function(x){return x.t>=st&&x.t<en}),before=M.filter(function(x){return x.t>=st-14*DAY&&x.t<st});
+function result(ex){var st=d0(ex.start),en=ex.end?addD(d0(ex.end),1):addD(st,ex.days),M=moments(),did=didDays(ex);
+ var inW=M.filter(function(x){return x.t>=st&&x.t<en}),before=M.filter(function(x){return x.t>=addD(st,-14)&&x.t<st});
  var a=inW.filter(function(x){return did[d0(x.t)]}).map(function(x){return x.v}),b=inW.filter(function(x){return!did[d0(x.t)]}).map(function(x){return x.v});
  return{days:Object.keys(did).filter(function(k){return+k>=st&&+k<en}).length,inn:diff(a,b),bef:diff(inW.map(function(x){return x.v}),before.map(function(x){return x.v})),n:inW.length}}
 function resText(r){var h="";
@@ -935,7 +952,7 @@ function resText(r){var h="";
  return h}
 function expDraw(){var box=$("jl-exp"),ex=active(),now=Date.now();
  if(ex){var st=d0(ex.start),did=didDays(ex),h='<h3>'+esc(ex.title)+'</h3>'+(ex.door?'<p class="jl-cap" style="margin:0 0 6px">From <a href="door/'+ex.door+'.html">'+esc(DN[ex.door]||ex.door)+'</a>.</p>':"");
-  h+='<div class="jl-days" aria-label="Days of the experiment">';for(var i=0;i<ex.days;i++){var t=st+i*DAY,c=did[t]?"did":"";if(t>d0(now))c+=" fut";if(t===d0(now))c+=" tdy";
+  h+='<div class="jl-days" aria-label="Days of the experiment">';for(var i=0;i<ex.days;i++){var t=addD(st,i),c=did[t]?"did":"";if(t>d0(now))c+=" fut";if(t===d0(now))c+=" tdy";
    h+='<div class="'+c+'">'+new Date(t).toLocaleDateString(undefined,{weekday:"short"})+'<b>'+(did[t]?"✓":new Date(t).getDate())+'</b></div>'}h+='</div>';
   var td=!!did[d0(now)],manual=(ex.did||[]).some(function(t){return d0(t)===d0(now)});
   h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="jl-btn" id="ex-did"'+((td&&!manual)||d0(now)<st?" disabled":"")+'>'+(d0(now)<st?"Starts "+fmtDay(st):manual?"Undo today":td?"Counted today ✓":"I did it today")+'</button><button type="button" class="jl-btn ghost" id="ex-end">End and keep the result</button></div>';
@@ -944,7 +961,7 @@ function expDraw(){var box=$("jl-exp"),ex=active(),now=Date.now();
   box.innerHTML=h;
   $("ex-did").addEventListener("click",function(){var l=(ex.did||[]).filter(function(t){return d0(t)!==d0(Date.now())});if(!manual)l.push(Date.now());setExp(ex.id,{did:l});all()});
   $("ex-end").addEventListener("click",function(){var b=$("ex-end");if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap again to end it";return}var r=result(ex);setExp(ex.id,{end:Date.now(),res:{days:r.days,inn:r.inn,bef:r.bef,n:r.n}});all()});
-  if(d0(now)>=st+ex.days*DAY){box.insertAdjacentHTML("afterbegin",'<p class="jl-res" style="background:#E4EBDC;margin:0 0 12px"><b>The week is over.</b> Read the result below, then end it to keep it in your history.</p>')}
+  if(d0(now)>=addD(st,ex.days)){box.insertAdjacentHTML("afterbegin",'<p class="jl-res" style="background:#E4EBDC;margin:0 0 12px"><b>The week is over.</b> Read the result below, then end it to keep it in your history.</p>')}
  }else{var sig=H.mineSig().filter(function(o){return o.c.d>0&&["p","w","d","l"].indexOf(o.k)>-1}).slice(0,3);
   var h='<h3>Try one change for a week</h3><p class="jl-cap" style="margin:0 0 4px">Pick one. Each day you do it, tick it. The journal then compares your check-ins on days you did it with days you did not.</p><ul class="jl-pre">';
   sig.forEach(function(o){var m={};m[o.k]=o.v;h+='<li><button type="button" data-t="'+esc("More moments when "+H.phr(o.k,o.v))+'" data-m=\''+JSON.stringify(m)+'\'><span class="tag you">From your patterns</span>More moments when '+esc(H.phr(o.k,o.v))+'</button></li>'});

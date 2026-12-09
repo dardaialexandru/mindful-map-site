@@ -126,17 +126,18 @@ function loop(){var M=moments(),now=Date.now(),wk=M.filter(function(x){return x.
  $("lp-note").textContent=wk?wk+" this week":"Start with one, today";
  $("lp-see").textContent=M.length?M.length+" moment"+(M.length>1?"s":"")+" in your space":"An example until you have yours";
  $("lp-und").textContent=M.length<10?"Patterns from about ten check-ins ("+M.length+" so far)":sig.length?sig.length+" pattern"+(sig.length>1?"s":"")+" so far":"Nothing stands out yet";
- var nx=window.TMM_NEXT&&window.TMM_NEXT.state().cur;$("lp-try").textContent=nx?"Your step: "+nx.t.toLowerCase():ex&&ex.start>now?"Starts "+fmtDay(ex.start)+": "+ex.title.toLowerCase():ex?"Day "+Math.min(ex.days,Math.floor((d0(now)-d0(ex.start))/DAY)+1)+" of "+ex.days+": "+ex.title.toLowerCase():"One small change, tested for a week";
+ var nx=window.TMM_NEXT&&window.TMM_NEXT.state().cur;$("lp-try").textContent=nx?"Your step: "+nx.t.toLowerCase():ex&&ex.start>now?"Starts "+fmtDay(ex.start)+": "+ex.title.toLowerCase():ex?"Day "+Math.min(ex.days,Math.round((d0(now)-d0(ex.start))/DAY)+1)+" of "+ex.days+": "+ex.title.toLowerCase():"One small change, tested for a week";
  var rv=ld("tmm-review",[]),last=rv.length?rv[rv.length-1]:null;$("lp-rev").textContent=last&&now-last.t<7*DAY?"Reviewed "+fmtDay(last.t):"Two minutes, once a week"}
 
 /* ---------------- experiments ---------------- */
 function exps(){return ld("tmm-exp",[])}
 function active(){return exps().filter(function(x){return!x.end})[0]||null}
+function addD(t,n){var d=new Date(t);d.setDate(d.getDate()+n);return d.getTime()}
 function setExp(id,patch){var l=exps();l.forEach(function(x){if(x.id===id)for(var k in patch)x[k]=patch[k]});sv("tmm-exp",l);if(window.TMM_NEXT)setTimeout(window.TMM_NEXT.draw,0)}
 function matches(x,m){if(!m)return false;for(var k in m)if(!H.has(x,k,m[k]))return false;return true}
 function didDays(ex){var set={};(ex.did||[]).forEach(function(t){set[d0(t)]=1});if(ex.m)moments().forEach(function(x){if(x.t>=d0(ex.start)&&matches(x,ex.m))set[d0(x.t)]=1});return set}
-function result(ex){var st=d0(ex.start),en=ex.end?d0(ex.end)+DAY:st+ex.days*DAY,M=moments(),did=didDays(ex);
- var inW=M.filter(function(x){return x.t>=st&&x.t<en}),before=M.filter(function(x){return x.t>=st-14*DAY&&x.t<st});
+function result(ex){var st=d0(ex.start),en=ex.end?addD(d0(ex.end),1):addD(st,ex.days),M=moments(),did=didDays(ex);
+ var inW=M.filter(function(x){return x.t>=st&&x.t<en}),before=M.filter(function(x){return x.t>=addD(st,-14)&&x.t<st});
  var a=inW.filter(function(x){return did[d0(x.t)]}).map(function(x){return x.v}),b=inW.filter(function(x){return!did[d0(x.t)]}).map(function(x){return x.v});
  return{days:Object.keys(did).filter(function(k){return+k>=st&&+k<en}).length,inn:diff(a,b),bef:diff(inW.map(function(x){return x.v}),before.map(function(x){return x.v})),n:inW.length}}
 function resText(r){var h="";
@@ -146,7 +147,7 @@ function resText(r){var h="";
  return h}
 function expDraw(){var box=$("jl-exp"),ex=active(),now=Date.now();
  if(ex){var st=d0(ex.start),did=didDays(ex),h='<h3>'+esc(ex.title)+'</h3>'+(ex.door?'<p class="jl-cap" style="margin:0 0 6px">From <a href="door/'+ex.door+'.html">'+esc(DN[ex.door]||ex.door)+'</a>.</p>':"");
-  h+='<div class="jl-days" aria-label="Days of the experiment">';for(var i=0;i<ex.days;i++){var t=st+i*DAY,c=did[t]?"did":"";if(t>d0(now))c+=" fut";if(t===d0(now))c+=" tdy";
+  h+='<div class="jl-days" aria-label="Days of the experiment">';for(var i=0;i<ex.days;i++){var t=addD(st,i),c=did[t]?"did":"";if(t>d0(now))c+=" fut";if(t===d0(now))c+=" tdy";
    h+='<div class="'+c+'">'+new Date(t).toLocaleDateString(undefined,{weekday:"short"})+'<b>'+(did[t]?"✓":new Date(t).getDate())+'</b></div>'}h+='</div>';
   var td=!!did[d0(now)],manual=(ex.did||[]).some(function(t){return d0(t)===d0(now)});
   h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="jl-btn" id="ex-did"'+((td&&!manual)||d0(now)<st?" disabled":"")+'>'+(d0(now)<st?"Starts "+fmtDay(st):manual?"Undo today":td?"Counted today ✓":"I did it today")+'</button><button type="button" class="jl-btn ghost" id="ex-end">End and keep the result</button></div>';
@@ -155,7 +156,7 @@ function expDraw(){var box=$("jl-exp"),ex=active(),now=Date.now();
   box.innerHTML=h;
   $("ex-did").addEventListener("click",function(){var l=(ex.did||[]).filter(function(t){return d0(t)!==d0(Date.now())});if(!manual)l.push(Date.now());setExp(ex.id,{did:l});all()});
   $("ex-end").addEventListener("click",function(){var b=$("ex-end");if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap again to end it";return}var r=result(ex);setExp(ex.id,{end:Date.now(),res:{days:r.days,inn:r.inn,bef:r.bef,n:r.n}});all()});
-  if(d0(now)>=st+ex.days*DAY){box.insertAdjacentHTML("afterbegin",'<p class="jl-res" style="background:#E4EBDC;margin:0 0 12px"><b>The week is over.</b> Read the result below, then end it to keep it in your history.</p>')}
+  if(d0(now)>=addD(st,ex.days)){box.insertAdjacentHTML("afterbegin",'<p class="jl-res" style="background:#E4EBDC;margin:0 0 12px"><b>The week is over.</b> Read the result below, then end it to keep it in your history.</p>')}
  }else{var sig=H.mineSig().filter(function(o){return o.c.d>0&&["p","w","d","l"].indexOf(o.k)>-1}).slice(0,3);
   var h='<h3>Try one change for a week</h3><p class="jl-cap" style="margin:0 0 4px">Pick one. Each day you do it, tick it. The journal then compares your check-ins on days you did it with days you did not.</p><ul class="jl-pre">';
   sig.forEach(function(o){var m={};m[o.k]=o.v;h+='<li><button type="button" data-t="'+esc("More moments when "+H.phr(o.k,o.v))+'" data-m=\''+JSON.stringify(m)+'\'><span class="tag you">From your patterns</span>More moments when '+esc(H.phr(o.k,o.v))+'</button></li>'});
