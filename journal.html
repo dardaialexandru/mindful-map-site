@@ -859,7 +859,7 @@ function draw(){var box=$("jl-nx"),mini=$("jl-nx-mini");if(!box&&!mini)return;va
    else{cc=fromTrouble(ask.tr,ask.en,L);h='<h3>One small step</h3><p class="nx-lede">From what you said'+(cc.ev?' and what your notes show':'')+', with the research behind it.</p>'+h+chainHtml(cc,1)}}
   box&&(box._c=cc);
   m=L.length?'<a class="nx-mini" href="#try"><small>Your notes point to one small step</small><b>'+esc(cap(L[0].step.t))+'</b><span>'+L[0].sig+' · see why →</span></a>':'<a class="nx-mini" href="#try"><small>Your next step</small><b>What weighs on you most right now?</b><span>Three taps, one small step that fits →</span></a>'}
- if(hb.length&&saf!=="crisis"){h=h.replace(/(<\/p>)/,'$1'+habitHtml());if(h.indexOf("nx-habits")<0)h=habitHtml()+h;
+ if(hb.length&&saf!=="crisis"){if(s.cur)h+='<div style="height:16px"></div>'+habitHtml();else{h=h.replace(/(<\/p>)/,'$1'+habitHtml());if(h.indexOf("nx-habits")<0)h=habitHtml()+h}
   if(!s.cur){var h0=hb[0],on0=(h0.did||[]).some(function(t){return d0(t)===d0(Date.now())});m='<a class="nx-mini" href="#try"><small>Your habit · '+wk(hWeek(h0))+'</small><b>'+esc(h0.plan||h0.t)+'</b><span>A missed day does not undo it.</span></a>'+(hCheck(h0)?'':'<div class="nx-mini-do"><button type="button" class="jl-btn'+(on0?' ghost':'')+'" data-mhd="'+h0.id+'">'+(on0?'Done today ✓ (tap to undo)':'I did it today')+'</button></div>')}}
  if(box){if(flash.m&&Date.now()-flash.t<15000)h='<p class="nx-ok" role="status" style="margin:0 0 14px">'+esc(flash.m)+'</p>'+h;
   /* keep the keyboard where it was: the same control if it is still there, else the card's heading */
