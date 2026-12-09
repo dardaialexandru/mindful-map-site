@@ -62,3 +62,13 @@ header.top .brand{flex:none}header.top .wm1{white-space:nowrap}
 @media(max-width:440px){.nav2 .nmenu span{display:none}.nav2 .nmenu{padding:7px 9px}}
 @media(max-width:440px){header.top .brand .wm1{font-size:1rem}header.top .brand svg{width:30px;height:30px}.nav2{gap:4px}.nav2 .sos{padding:6px 9px;font-size:.84rem}.njr,.nsr,.nav2 .nmenu{padding:6px 8px}}
 @media(max-width:370px){header.top .brand .wm1{display:none}}
+
+/* first view: no empty strip above a coloured hero; one clear action in the hero (see illustrated/first_view.py) */
+main.page.v2:has(>.hero){padding-top:0}
+.hcta{display:inline-flex;align-items:center;gap:10px;min-height:50px;margin:26px 0 0;padding:13px 26px;border-radius:999px;background:#FBF3E0;color:#2E2A22!important;font:700 1.05rem/1.2 var(--sans,system-ui,sans-serif);text-decoration:none!important;box-shadow:0 12px 28px rgba(0,0,0,.22);transition:transform .15s,box-shadow .15s}
+.hcta:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(0,0,0,.28)}
+.hcta:focus-visible{outline:3px solid #F2D79A;outline-offset:3px}
+.hmeta{margin:14px 0 0;font:600 .92rem/1.45 var(--sans,system-ui,sans-serif);opacity:.88}
+.hans{margin:22px 0 0;max-width:36em;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);font-size:1.02rem;line-height:1.45}
+.hans[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.hcta{transition:none}.hcta:hover{transform:none}}
