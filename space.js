@@ -52,7 +52,8 @@
   /* every change to the journal tells the page, so all its parts stay in step */
   function tell() { try { document.dispatchEvent(new CustomEvent("tmm-change")) } catch (e) { } }
   var S = {
-    all: function () { return load(KEY, []) },
+    /* only well-formed entries: a list of objects with a real time; anything else (an old or damaged backup) is skipped, never a crash */
+    all: function () { var l = load(KEY, []); return Array.isArray(l) ? l.filter(function (x) { return x && typeof x === "object" && typeof x.t === "number" && isFinite(x.t) }) : [] },
     add: function (en) { var l = S.all(); en.id = en.id || uid(); en.t = en.t || Date.now(); l.push(en); var ok = save(KEY, l.slice(-3000)); tell(); return ok ? en : null },
     update: function (id, patch) { var l = S.all(); l.forEach(function (x) { if (x.id === id) for (var k in patch) { if (patch[k] === null) delete x[k]; else x[k] = patch[k] } }); var ok = save(KEY, l); tell(); return ok },
     remove: function (id) { var ok = save(KEY, S.all().filter(function (x) { return x.id !== id })); tell(); return ok },
@@ -84,7 +85,7 @@
     removeMark: function (id) { var ok = save("tmm-marks", S.marks().filter(function (x) { return x.id !== id })); tell(); return ok },
     /* the person's own tags (a name, a hobby, anything), with how often each is used */
     ctags: function () { var c = {}; S.all().forEach(function (x) { (x.ct || []).forEach(function (t) { c[t] = (c[t] || 0) + 1 }) }); return Object.keys(c).map(function (t) { return { t: t, n: c[t] } }).sort(function (a, b) { return b.n - a.n }) },
-    plans: function () { return load(PLAN, []) },
+    plans: function () { var l = load(PLAN, []); return Array.isArray(l) ? l.filter(function (x) { return x && typeof x === "object" }) : [] },
     addPlan: function (p) { var l = S.plans(); p.id = uid(); p.t = Date.now(); l.push(p); save(PLAN, l.slice(-200)); return p },
     setPlan: function (id, patch) { var l = S.plans(); l.forEach(function (x) { if (x.id === id) for (var k in patch) x[k] = patch[k] }); save(PLAN, l) },
     /* everything else this site keeps on this device, read only, for the timeline */
@@ -97,7 +98,7 @@
         }
       } catch (e) { }
       load("tmm-breath-log", []).forEach(function (x) { out.push({ t: x.d, kind: "practice", slug: "breathing", a: x.a, b: x.b, f: {} }) });
-      load("tmm-map", []).forEach(function (x) { out.push({ t: x.d, kind: "map", v: x.v }) });
+      var mp = load("tmm-map", []); (Array.isArray(mp) ? mp : []).forEach(function (x) { if (x && typeof x.d === "number" && x.v && typeof x.v === "object") out.push({ t: x.d, kind: "map", v: x.v }) });
       S.good().forEach(function (x) { out.push({ t: x.t, kind: "good", id: x.id, k: x.k || "", w: x.w || "" }) });
       S.marks().forEach(function (x) { out.push({ t: x.t, kind: "mark", id: x.id, k: x.k || "", w: x.w || "" }) });
       if (S.cyOn()) S.starts().forEach(function (x) { out.push({ t: x.t + 12 * 36e5, kind: "period", id: x.id }) });

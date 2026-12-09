@@ -434,7 +434,8 @@ var ta=root.querySelector(".t3-all");if(ta)ta.addEventListener("click",function(
 var fd=root.querySelector(".t3-find");if(fd)fd.addEventListener("change",function(){var v=fd.value;if(!v)return;if(v.indexOf("atlas:")===0)showFeel(v.slice(6));else select(v,true);toStage()});
 /* my tree: Your map scores, practices you have tried */
 function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}}
-var maps=ld("tmm-map",[]);D.my=maps.length?maps[maps.length-1].v:null;var tried=[];
+function vMaps(l){return Array.isArray(l)?l.filter(function(m){return m&&typeof m==="object"&&typeof m.d==="number"&&isFinite(m.d)&&m.v&&typeof m.v==="object"&&!Array.isArray(m.v)}):[]}
+var maps=vMaps(ld("tmm-map",[]));D.my=maps.length?maps[maps.length-1].v:null;var tried=[];
 try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf("tmm-log-")===0&&ld(k,[]).length)tried.push(k.slice(8))}}catch(e){}if(ld("tmm-breath-log",[]).length)tried.push("breathing");
 function applyMine(on){mine=on;root.classList.toggle("mine",on);root.querySelectorAll(".t3-n").forEach(function(a){var i=a.dataset.id,v=D.my&&D.my[i.slice(5)];
  if(i.indexOf("need/")===0){a.style.setProperty("--o",on&&v!=null?(.4+.6*v/10).toFixed(2):"1");a.classList.toggle("low",!!(on&&v!=null&&v<=4))}

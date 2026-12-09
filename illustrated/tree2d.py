@@ -314,7 +314,8 @@ if(st&&!red){st.addEventListener("pointermove",function(e){if(e.pointerType!=="m
  st.addEventListener("pointerleave",function(){root.style.setProperty("--px",0);root.style.setProperty("--py",0)})}
 /* my tree: Your map scores, the sky from the journal, fruit you have tried */
 function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}}
-var maps=ld("tmm-map",[]);D.my=maps.length?maps[maps.length-1].v:null;
+function vMaps(l){return Array.isArray(l)?l.filter(function(m){return m&&typeof m==="object"&&typeof m.d==="number"&&isFinite(m.d)&&m.v&&typeof m.v==="object"&&!Array.isArray(m.v)}):[]}
+var maps=vMaps(ld("tmm-map",[]));D.my=maps.length?maps[maps.length-1].v:null;
 var jr=ld("tmm-journal",[]).filter(function(x){return x.v!=null&&x.t>Date.now()-7*864e5}),sky=jr.length?jr.reduce(function(a,x){return a+x.v},0)/jr.length:null;
 var tried=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf("tmm-log-")===0&&ld(k,[]).length)tried.push(k.slice(8))}}catch(e){}if(ld("tmm-breath-log",[]).length)tried.push("breathing");
 function applyMine(on){mine=on;root.classList.toggle("mine",on);root.querySelectorAll(".t2-n").forEach(function(a){var v=D.my&&D.my[a.dataset.id.slice(5)];

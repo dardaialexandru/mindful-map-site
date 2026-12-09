@@ -188,8 +188,15 @@ function sd(a){var m=mean(a);return Math.sqrt(a.reduce(function(s,x){return s+(x
 function diff(a,b){if(a.length<2||b.length<2)return null;var d=mean(a)-mean(b),s=Math.sqrt(sd(a)*sd(a)/a.length+sd(b)*sd(b)/b.length)||.3,z=d/s;
  return{d:d,z:z,na:a.length,nb:b.length,cl:a.length+b.length<6?-1:Math.abs(z)>=2&&Math.abs(d)>=.15?2:Math.abs(z)>=1?1:0}}
 function when(t){return new Date(t).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})+", "+new Date(t).toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})}
-function st(){var s=ld("tmm-next",null);if(!s||typeof s!=="object")s={};s.hist=s.hist||[];s.skip=s.skip||{};s.cur=s.cur||null;return s}
-function exps(){return ld("tmm-exp",[])}
+function num(v){return typeof v==="number"&&isFinite(v)}
+/* the step's own record, checked field by field: a damaged or old copy never breaks the card */
+function st(){var s=ld("tmm-next",null);if(!s||typeof s!=="object"||Array.isArray(s))s={};
+ s.hist=Array.isArray(s.hist)?s.hist.filter(function(h){return h&&typeof h==="object"}):[];
+ s.skip=s.skip&&typeof s.skip==="object"&&!Array.isArray(s.skip)?s.skip:{};
+ var c=s.cur;s.cur=c&&typeof c==="object"&&num(c.due)&&num(c.review)&&typeof(c.plan||c.t)==="string"?c:null;
+ s.habits=Array.isArray(s.habits)?s.habits.filter(function(x){return x&&typeof x==="object"&&x.id&&num(x.start)&&typeof(x.plan||x.t)==="string"}).map(function(x){if(!Array.isArray(x.did))x.did=[];return x}):[];
+ return s}
+function exps(){var l=ld("tmm-exp",[]);return Array.isArray(l)?l.filter(function(x){return x&&typeof x==="object"}):[]}
 function active(){return exps().filter(function(x){return!x.end})[0]||null}
 function moments(){return S.all().filter(function(x){return x.v!=null&&x.t}).map(H.norm)}
 function saidNo(key){var now=Date.now();return st().hist.some(function(h){return h.key===key&&h.res==="no"&&now-h.t<60*DAY})}
@@ -212,7 +219,7 @@ function needStep(id){var n=NX.needs[id];if(!n)return null;
 
 /* ---------- gates 2 to 4: history, evidence, fit ---------- */
 function candidates(){var now=Date.now(),M=moments().filter(function(x){return x.t>now-42*DAY}),out=[],s=st();
- var maps=ld("tmm-map",[]),map=maps.length?maps[maps.length-1]:null;if(map&&now-map.d>60*DAY)map=null;
+ var maps=ld("tmm-map",[]);if(!Array.isArray(maps))maps=[];var map=maps.length?maps[maps.length-1]:null;if(!map||typeof map!=="object"||!num(map.d)||now-map.d>60*DAY||!map.v||typeof map.v!=="object")map=null;
  if(M.length<4&&!map)return{list:[],n:M.length,map:!!map};
  /* own signals from the context of each moment */
  if(M.length>=4)NX.rules.forEach(function(r){var a=[],b=[];M.forEach(function(x){(H.has(x,r.k,r.v)?a:b).push(x.v)});var c=diff(a,b);
@@ -300,7 +307,7 @@ function curHtml(cur){var now=Date.now(),ex=exps().filter(function(x){return x.i
  return h}
 
 /* ---------- habits: a step that helped, kept for about ten weeks; a missed day does not undo it ---------- */
-function habits(){return(st().habits||[]).filter(function(x){return!x.end})}
+function habits(){return st().habits.filter(function(x){return!x.end})}
 function wk(w){return w>10?'week '+w:'week '+w+' of about 10'}
 function hWeek(x){return Math.floor(dd(Date.now(),x.start)/7)+1}
 function hCheck(x){var days=dd(Date.now(),x.start);var due=(x.next||28);return days>=due?due:0}

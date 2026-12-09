@@ -351,7 +351,7 @@ function draw(){var r=res,ok=r.min>=3,top=ok?r.order[r.order.length-1]:r.low[0],
 function shade(h){var n=parseInt(h.slice(1),16),r=(n>>16)*.62|0,g=(n>>8&255)*.62|0,b=(n&255)*.62|0;return"rgb("+r+","+g+","+b+")"}
 $("nr-again").addEventListener("click",function(){ans=[];i=0;$("nr").hidden=true;$("nq").hidden=false;show();$("nq").scrollIntoView({behavior:"smooth",block:"start"})});
 $("nr-save").addEventListener("click",function(){var v={};Object.keys(res.sc).forEach(function(k){v[k]=[0,3,5,8,10][res.sc[k]]});
- try{var l=JSON.parse(localStorage.getItem("tmm-map")||"[]");l.push({d:Date.now(),v:v,src:"check"});localStorage.setItem("tmm-map",JSON.stringify(l.slice(-60)));
+ try{var l=JSON.parse(localStorage.getItem("tmm-map")||"[]");if(!Array.isArray(l))l=[];l.push({d:Date.now(),v:v,src:"check"});localStorage.setItem("tmm-map",JSON.stringify(l.slice(-60)));
   $("nr-msg").innerHTML='Saved on this device. <a href="your-map.html">See it on your wheel →</a>'}catch(e){$("nr-msg").textContent="This browser is not keeping data, so it could not be saved."}});
 function canvas(){var r=res,ok=r.min>=3,top=ok?r.order[r.order.length-1]:r.low[0],n=by[top],W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,shade(n.col));g.addColorStop(1,n.col);x.fillStyle=g;x.fillRect(0,0,W,H);

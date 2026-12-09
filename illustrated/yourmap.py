@@ -59,7 +59,7 @@ CSS = r'''<style>
 JS = r'''<script>(function(){
 var N=JSON.parse(document.getElementById("ym-data").textContent),P=JSON.parse(document.getElementById("ym-pairs").textContent);
 var KEY="tmm-map",val={},$=function(i){return document.getElementById(i)};
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
+function load(){try{var l=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(l)?l.filter(function(m){return m&&typeof m==="object"&&typeof m.d==="number"&&m.v&&typeof m.v==="object"}):[]}catch(e){return[]}}
 function store(l){try{localStorage.setItem(KEY,JSON.stringify(l.slice(-60)));return true}catch(e){return false}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 N.forEach(function(n){var r=$("ym-"+n.id),o=$("ym-"+n.id+"v");r.addEventListener("input",function(){val[n.id]=+r.value;r.style.setProperty("--p",(r.value*10)+"%");o.textContent=r.value;r.closest(".ym-row").classList.remove("skip");draw();results()})});

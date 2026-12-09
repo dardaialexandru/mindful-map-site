@@ -130,7 +130,7 @@ function loop(){var M=moments(),now=Date.now(),wk=M.filter(function(x){return x.
  var rv=ld("tmm-review",[]),last=rv.length?rv[rv.length-1]:null;$("lp-rev").textContent=last&&now-last.t<7*DAY?"Reviewed "+fmtDay(last.t):"Two minutes, once a week"}
 
 /* ---------------- experiments ---------------- */
-function exps(){return ld("tmm-exp",[])}
+function exps(){var l=ld("tmm-exp",[]);return Array.isArray(l)?l.filter(function(x){return x&&typeof x==="object"&&typeof x.start==="number"}):[]}
 function active(){return exps().filter(function(x){return!x.end})[0]||null}
 function addD(t,n){var d=new Date(t);d.setDate(d.getDate()+n);return d.getTime()}
 function setExp(id,patch){var l=exps();l.forEach(function(x){if(x.id===id)for(var k in patch)x[k]=patch[k]});sv("tmm-exp",l);if(window.TMM_NEXT)setTimeout(window.TMM_NEXT.draw,0)}
@@ -193,7 +193,8 @@ function weekDraw(){var M=moments(),now=Date.now(),a=M.filter(function(x){return
   all();$("rv-msg").textContent="Saved."})}
 
 /* ---------------- your needs ---------------- */
-function needsDraw(){var maps=ld("tmm-map",[]),box=$("jl-needs");
+function vMaps(l){return Array.isArray(l)?l.filter(function(m){return m&&typeof m==="object"&&typeof m.d==="number"&&isFinite(m.d)&&m.v&&typeof m.v==="object"&&!Array.isArray(m.v)}):[]}
+function needsDraw(){var maps=vMaps(ld("tmm-map",[])),box=$("jl-needs");
  if(!maps.length){box.innerHTML='<p class="jl-empty">Your fourteen needs, scored from 0 to 10 in about two minutes. Do it once a month and see how they move.</p><p style="margin:12px 0 0"><a class="jl-btn" href="your-map.html">Score your needs →</a></p>';return}
  var cur=maps[maps.length-1],prev=maps.length>1?maps[maps.length-2]:null,l=NEEDS.filter(function(n){return cur.v[n.id]!=null}).sort(function(a,b){return cur.v[a.id]-cur.v[b.id]});
  var h='<p class="jl-cap" style="margin:0 0 6px">Your last map, '+fmtDay(cur.d)+(prev?', against '+fmtDay(prev.d):"")+'. Lowest first: those are the places to start.</p><ul class="jl-nd">';
