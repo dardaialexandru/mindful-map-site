@@ -380,7 +380,7 @@ function finish(res){var s=st(),cu=s.cur;if(!cu)return;s.hist.push({key:cu.key,t
  var msg={habit:full?"You already keep three habits, which is plenty. This one is noted as helpful.":"Kept as a habit. Tap “I did it today” when you do it; the journal checks in around week four and week ten.",yes:"Noted as helpful. The journal will look for the next step.",unsure:"Noted. Unsure is a fair answer after one week; you can try it again later.",no:"Noted. The journal will not suggest it again for a while, and looks for something else.",stopped:"Stopped. Your next step is below when you want one."}[res];
  say(msg);try{document.dispatchEvent(new CustomEvent("tmm-change"))}catch(e){}draw()}
 
-window.TMM_NEXT={draw:draw,state:st};
+window.TMM_NEXT={draw:draw,state:st,troubles:function(){return NX.tr},ask:function(tr){if(!trouble(tr))return false;setAsk(tr,null);draw();return true}};
 document.addEventListener("tmm-change",function(){clearTimeout(draw.t);draw.t=setTimeout(draw,80)});
 draw();
 })();</script>'''

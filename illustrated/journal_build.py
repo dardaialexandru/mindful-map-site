@@ -45,15 +45,48 @@ DOOR_NAMES = {s: v for s, v in (("nature", "Time in nature"), ("exercise", "Exer
                                  ("gratitude", "Gratitude"), ("kindness", "Acts of kindness"), ("mindfulness", "Mindfulness"), ("music", "Music"), ("wanted-touch", "Wanted touch"), ("cbt", "Writing down a thought"), ("reappraisal", "Seeing a situation differently"))}
 
 CSS = r'''<style>
-.v2 .hero.jh{padding:40px 0 96px}.v2 .hero.jh h1{font-size:clamp(2.8rem,6.4vw,4.6rem)}.v2 .hero.jh .lede{max-width:30ch;font-size:1.3rem}.v2 .hero.jh .art{max-width:330px;justify-self:end}#jr-ci{scroll-margin-top:66px}.blk.jl-top{padding-top:14px}@media(max-width:820px){.v2 .hero.jh{padding:26px 0 74px}.v2 .hero.jh .art{display:none}.v2 .hero.jh .lede{font-size:1.15rem}}
-.jl-loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 6px;counter-reset:st}
-.jl-loop a{display:block;text-decoration:none;color:var(--ink);background:#FFFDF8;border:1px solid #E6DCC6;border-radius:18px;padding:13px 14px;position:relative}
-.jl-loop a:hover{border-color:#C9B98F}
-.jl-loop b{display:block;font-family:var(--serif);font-size:1.25rem}
-.jl-loop small{display:block;font:700 .66rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A6420;margin:0 0 4px}
-.jl-loop span{display:block;font-size:.84rem;color:#6B6350;margin-top:4px;line-height:1.35}
-.jl-loop a:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-weight:800;color:#C79A3B;z-index:1}
-@media(max-width:820px){.jl-loop{grid-template-columns:1fr 1fr}.jl-loop a::after{display:none}.jl-loop a:last-child{grid-column:1/-1}}
+.v2 .hero.jh{padding:40px 0 96px}.v2 .hero.jh h1{font-size:clamp(2.8rem,6.4vw,4.6rem)}.v2 .hero.jh .lede{max-width:30ch;font-size:1.3rem}.v2 .hero.jh .art{max-width:330px;justify-self:end}#jr-ci{scroll-margin-top:66px}@media(max-width:820px){.v2 .hero.jh{padding:26px 0 74px}.v2 .hero.jh .art{display:none}.v2 .hero.jh .lede{font-size:1.15rem}}
+.jh-now[hidden],.jh-back[hidden]{display:none}
+.jh-now,.jh-back{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:start;border-radius:22px;padding:16px 16px 16px 20px;margin:0 0 16px}
+.jh-now{background:linear-gradient(135deg,#FBF3E0,#F4E6C6);border:1px solid #E5D2A6}
+.jh-back{background:#E9EFE3;border:1px solid #CFDCC6}
+.jh-now small,.jh-back small,.jh-k{display:block;font:700 .68rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A6420;margin:0 0 5px}
+.jh-back small{color:#3F6446}
+.jh-now b,.jh-back b.t{display:block;font-family:var(--serif);font-size:1.32rem;line-height:1.2}
+.jh-now p,.jh-back p{margin:5px 0 0;font-size:.93rem;color:#5C5545;line-height:1.45}
+.jh-now .jl-btn{margin-top:12px}
+.jh-x{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem;line-height:1;color:#6B6350}
+.jh-x:hover{background:rgba(0,0,0,.06)}.jh-x:focus-visible{outline:3px solid #C79A3B;outline-offset:2px}
+.jh-sec{margin:40px 0 0}
+.jh-sec>h3{font-size:1.4rem;margin:0 0 4px}
+.jh-sub{color:#6B6350;font-size:.93rem;margin:0 0 14px;max-width:62ch}
+.jh-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.jh-chips button{font:600 .9rem/1.25 var(--sans);text-align:left;border:1.5px solid #D9CCB0;background:#fff;color:#2E2A22;border-radius:999px;padding:10px 15px;min-height:44px;cursor:pointer}
+.jh-chips button[aria-pressed="true"]{background:#2E2A22;color:#fff;border-color:#2E2A22}
+.jh-chips button:focus-visible,.jh-more:focus-visible{outline:3px solid #C79A3B;outline-offset:2px}
+.jh-more{all:unset;cursor:pointer;color:#8A6420;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.jh-qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:0 0 16px}
+.jh-q{background:#FFFDF8;border:1px solid #E6DCC6;border-radius:20px;padding:16px 18px;min-width:0}
+.jh-q h4{font-family:var(--serif);font-size:1.25rem;margin:0 0 10px;line-height:1.2}
+.jh-q dl{margin:0;display:grid;gap:10px}
+.jh-q dt{font:700 .66rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A6420}
+.jh-q dd{margin:3px 0 0;font-size:.92rem;line-height:1.45}
+.jh-q .safe{margin:12px 0 0;font-size:.84rem;color:#6B6350}
+.jh-found{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.jh-found li{background:#FFFDF8;border:1px solid #E6DCC6;border-radius:16px;padding:12px 15px;font-size:.95rem;line-height:1.45;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
+.jh-found .ar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:#C79A3B}.jh-found .dn .ar{background:#7F8DAE}
+.jh-fl{display:block}.jh-fl+.jh-fl{margin-top:8px}.jh-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px;font-size:.8rem;color:#8A7A5A}
+.jh-cl{display:inline-block;font:700 .66rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:999px;background:#EFE6D2;color:#6B5426}
+.jh-empty{background:#FFFDF8;border:1px dashed #D9CCB0;border-radius:16px;padding:14px 16px;font-size:.93rem;color:#5C5545;margin:0}
+.jh-parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.jh-parts a{display:block;text-decoration:none;color:var(--ink);background:#FFFDF8;border:1px solid #E6DCC6;border-radius:18px;padding:14px 15px;min-height:44px;transition:border-color .15s,transform .15s}
+.jh-parts a:hover{border-color:#C9B98F;transform:translateY(-1px)}.jh-parts a:focus-visible{outline:3px solid #C79A3B;outline-offset:2px}
+.jh-parts b{display:block;font-family:var(--serif);font-size:1.22rem;line-height:1.2}
+.jh-parts span{display:block;font-size:.85rem;color:#6B6350;margin-top:4px;line-height:1.35}
+.jh-parts i{font-style:normal;color:#C79A3B;font-weight:800;margin-right:6px}
+@media(max-width:820px){.jh-parts{grid-template-columns:1fr 1fr}.jh-parts b{font-size:1.1rem}.jh-sec{margin-top:32px}}
+@media(max-width:380px){.jh-parts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.jh-parts a{transition:none}.jh-parts a:hover{transform:none}}
 .jl-cap{font-size:.86rem;color:#6B6350;margin:6px 0 0}
 .jl-sub{position:sticky;top:0;z-index:20;background:rgba(247,241,228,.94);backdrop-filter:blur(6px);border-bottom:1px solid #E6DCC6}
 .jl-sub .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
@@ -122,13 +155,89 @@ function diff(a,b){if(a.length<2||b.length<2)return null;var d=mean(a)-mean(b),s
 function feel(d){return d>.05?"more pleasant":d<-.05?"less pleasant":"about the same"}
 function fmtDay(t){return new Date(t).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})}
 
-/* ---------------- the loop at the top ---------------- */
-function loop(){var M=moments(),now=Date.now(),wk=M.filter(function(x){return x.t>now-7*DAY}).length,ex=active(),sig=H.mineSig();
- $("lp-note").textContent=wk?wk+" this week":"30 seconds: how you feel, where, with whom";
- $("lp-see").textContent=M.length?M.length+" moment"+(M.length>1?"s":"")+" in your space":"When and where you feel better";
- $("lp-und").textContent=M.length<10?(M.length?"Patterns from about ten check-ins ("+M.length+" so far)":"Your own if-then patterns, after about ten notes"):sig.length?sig.length+" pattern"+(sig.length>1?"s":"")+" so far":"Nothing stands out yet";
- var nx=window.TMM_NEXT&&window.TMM_NEXT.state().cur;$("lp-try").textContent=nx?"Your step: "+nx.t.toLowerCase():ex&&ex.start>now?"Starts "+fmtDay(ex.start)+": "+ex.title.toLowerCase():ex?"Day "+Math.min(ex.days,Math.round((d0(now)-d0(ex.start))/DAY)+1)+" of "+ex.days+": "+ex.title.toLowerCase():"One small change, tested for a week";
- var rv=ld("tmm-review",[]),last=rv.length?rv[rv.length-1]:null;$("lp-rev").textContent=last&&now-last.t<7*DAY?"Reviewed "+fmtDay(last.t):"Look back in two minutes, once a week"}
+/* ---------------- Today: a free place to note, a suggestion for this moment, your questions, what you have found, every part one tap away ---------------- */
+function plural(n,a,b){return n+" "+(n===1?a:b)}
+function cap1(t){return t?t.charAt(0).toUpperCase()+t.slice(1):t}
+function dayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function closed(k){var x=ld("tmm-nowx",null);return!!(x&&x.d===dayKey()&&Array.isArray(x.k)&&x.k.indexOf(k)>-1)}
+function close(k){var x=ld("tmm-nowx",null);if(!x||x.d!==dayKey()||!Array.isArray(x.k))x={d:dayKey(),k:[]};if(x.k.indexOf(k)<0)x.k.push(k);sv("tmm-nowx",x)}
+function lastActivity(){var t=0;S.all().forEach(function(x){if(x.t>t)t=x.t});S.good().forEach(function(x){if(x.t>t)t=x.t});return t}
+function count(){return S.all().length+S.good().length}
+function goTo(id,focusSel){var el=$(id);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});if(focusSel){var f=el.querySelector(focusSel);if(f)setTimeout(function(){f.focus({preventScroll:true})},450)}}
+function openQuick(q){var b=document.querySelector('#jq [data-q="'+q+'"]');if(b&&b.getAttribute("aria-expanded")!=="true")b.click();setTimeout(function(){goTo("jq-panel","textarea,input,button")},60)}
+
+/* one suggestion for this moment of the day. Only a suggestion: close it, and everything else is still right below */
+function suggestion(){var now=Date.now(),hr=new Date().getHours(),E=moments(),last=E.length?E[E.length-1].t:0,recent=now-last<3*3600e3;
+ var rv=ld("tmm-review",[]),lr=Array.isArray(rv)&&rv.length?rv[rv.length-1].t:0,dow=new Date().getDay();
+ var good=S.good().some(function(g){return d0(g.t)===d0(now)});
+ if(E.length>=5&&now-lr>=7*DAY&&(dow===0||dow===6||(lr&&now-lr>=9*DAY)))return{k:"week",s:"This week",t:"A good day to look back",p:"Two minutes: what helped this week, and one thing to change. No score.",b:"Look back",go:"#week"};
+ if(hr>=5&&hr<11&&!recent)return{k:"morning",s:"Good morning",t:"How do you feel as the day starts?",p:"One tap on the square below. A word, if you like.",b:"Note it",act:"ci"};
+ if(hr>=11&&hr<18&&!recent)return{k:"day",s:"Right now",t:"How are you, right now?",p:"One tap on the square below. Where you are and what you are doing, if you like.",b:"Note it",act:"ci"};
+ if(hr>=18&&hr<23&&!good)return{k:"eve",s:"This evening",t:"What went well today?",p:"Even something small. One tap keeps it.",b:"Keep a good moment",act:"good"};
+ if(hr>=23||hr<5)return{k:"night",s:"Still awake",t:"Thoughts going round?",p:"Write them out, sort them, and let them wait until tomorrow.",b:"Write it out",act:"wave"};
+ return null}
+function nowDraw(){var box=$("jh-now");if(!box)return;var g=suggestion();if(!g||closed(g.k)){box.hidden=true;box.innerHTML="";return}
+ box.hidden=false;box.innerHTML='<div><small>'+esc(g.s)+'</small><b>'+esc(g.t)+'</b><p>'+esc(g.p)+'</p>'+(g.go?'<a class="jl-btn" href="'+g.go+'">'+esc(g.b)+'</a>':'<button type="button" class="jl-btn" id="jh-go">'+esc(g.b)+'</button>')+'</div><button type="button" class="jh-x" id="jh-nx" aria-label="Not now">×</button>';
+ var go=$("jh-go");if(go)go.addEventListener("click",function(){if(g.act==="ci")goTo("jr-ci",".ci-pad");else openQuick(g.act)});
+ $("jh-nx").addEventListener("click",function(){close(g.k);nowDraw();var c=$("jq");var f=c&&c.querySelector("button,a");if(f)f.focus()})}
+
+/* back after a break: what was already found, never what was missed */
+function backDraw(){var box=$("jh-back");if(!box)return;var t=lastActivity(),n=count();
+ if(!t||n<3||Date.now()-t<7*DAY||closed("back")){box.hidden=true;box.innerHTML="";return}
+ var sg=H.mineSig()[0],days=Math.round((d0(Date.now())-d0(t))/DAY);
+ box.hidden=false;box.innerHTML='<div><small>Welcome back</small><b class="t">Nothing was lost while you were away.</b><p>Your last note was '+plural(days,"day","days")+' ago. '+(sg?'Last time, your notes showed this: <b>if '+esc(H.phr(sg.k,sg.v))+'</b>, your moments tend to be '+(sg.c.d>0?"more":"less")+' pleasant. ':'')+'Pick up anywhere you like.</p></div><button type="button" class="jh-x" id="jh-bx" aria-label="Close">×</button>';
+ $("jh-bx").addEventListener("click",function(){close("back");backDraw()})}
+
+/* your questions: optional, as many as you like. Each one gathers what your notes show, what helps most people, and your step */
+function qs(){var l=ld("tmm-qs",[]);return Array.isArray(l)?l.filter(function(x){return typeof x==="string"}):[]}
+var TRS=function(){return window.TMM_NEXT&&window.TMM_NEXT.troubles?window.TMM_NEXT.troubles():[]};
+var qOpen=false;
+function signal(sig,M){var p=sig.split(":"),a,b,lab;
+ if(p[0]==="ctx"){a=M.filter(function(x){return x.c[p[1]]===p[2]});b=M.filter(function(x){return x.c[p[1]]!==p[2]});lab=H.phr(p[1],p[2])}
+ else if(p[0]==="tag"){a=M.filter(function(x){return x.tg.indexOf(p[1])>-1});b=M.filter(function(x){return x.tg.indexOf(p[1])<0});lab=H.phr("tg",p[1])}
+ else if(p[0]==="map"){var mp=ld("tmm-map",[]),last=Array.isArray(mp)?mp.filter(function(x){return x&&x.v&&typeof x.v==="object"}).slice(-1)[0]:null,nd=NEEDS.filter(function(n){return n.id===p[1]})[0];
+  if(last&&nd&&typeof last.v[p[1]]==="number")return{cl:3,txt:'You scored <b>'+esc(nd.n.toLowerCase())+' '+last.v[p[1]]+' out of 10</b> on your needs map of '+fmtDay(last.d)+'.'};return null}
+ else return null;
+ var r=diff(a.map(function(x){return x.v}),b.map(function(x){return x.v}));if(!r||r.cl<0||a.length<4)return null;
+ return{cl:r.cl,txt:'When '+esc(lab)+', your moments are '+(r.cl===0?'about as pleasant as at other times':'<b>'+feel(r.d)+'</b> than at other times')+'<span class="jh-meta"><span class="jh-cl">'+(r.cl===2?"clear":r.cl===1?"a hint":"no clear difference")+'</span>'+plural(a.length,"moment","moments")+'</span>'}}
+function qDraw(){var box=$("jh-qs-box");if(!box)return;var all=TRS(),mine=qs(),M=moments(),cur=window.TMM_NEXT?window.TMM_NEXT.state().cur:null;
+ if(!all.length){box.innerHTML="";return}
+ var h='';
+ if(qOpen||!mine.length){h+=(mine.length||qOpen)?'':'<p class="jh-sub" style="margin:0 0 10px">Is there something you would like to understand? Pick any, or none. You can change them any time.</p>';
+  h+='<div class="jh-chips" role="group" aria-label="Questions you want to understand">'+all.map(function(t){return'<button type="button" data-qid="'+t.id+'" aria-pressed="'+(mine.indexOf(t.id)>-1)+'">'+esc(t.w)+'</button>'}).join("")+'</div>';
+  if(mine.length)h+='<p style="margin:0 0 14px"><button type="button" class="jh-more" id="jh-qdone">Done</button></p>'}
+ if(mine.length){h+='<div class="jh-qs">'+mine.map(function(id){var t=all.filter(function(x){return x.id===id})[0];if(!t)return"";
+   var found=(t.agree||[]).map(function(sg){return signal(sg,M)}).filter(Boolean).sort(function(a,b){return b.cl-a.cl}).slice(0,2);
+   var stepTxt=cur?'<a href="#try">Your step now: '+esc(cur.plan||cur.t)+' →</a>':'<a href="#try" data-qask="'+t.id+'">Find a small step for this →</a>';
+   return'<div class="jh-q"><h4>'+esc(t.w)+'</h4><dl><div><dt>In your notes</dt><dd>'+(found.length?found.map(function(f){return'<span class="jh-fl">'+f.txt+'</span>'}).join(""):(M.length?'Nothing to compare yet. Check-ins that say where you are and what you are doing fill this in.':'Your first check-in starts this.'))+'</dd></div>'+
+    '<div><dt>What helps most people</dt><dd>'+esc(cap1(t.s.t))+(t.s.door?' · <a href="door/'+esc(t.s.door)+'.html">the research</a>':'')+'</dd></div>'+
+    '<div><dt>Your step</dt><dd>'+stepTxt+'</dd></div></dl>'+(t.safe?'<p class="safe">'+esc(t.safe)+'</p>':'')+'</div>'}).join("")+'</div>';
+  if(!qOpen)h+='<p style="margin:0 0 6px"><button type="button" class="jh-more" id="jh-qedit">Change my questions</button></p>'}
+ box.innerHTML=h;
+ box.querySelectorAll("[data-qid]").forEach(function(b){b.addEventListener("click",function(){var l=qs(),id=b.dataset.qid,i=l.indexOf(id);if(i>-1)l.splice(i,1);else l.push(id);sv("tmm-qs",l);qOpen=true;qDraw();var nb=box.querySelector('[data-qid="'+id+'"]');if(nb)nb.focus()})});
+ var d=$("jh-qdone");if(d)d.addEventListener("click",function(){qOpen=false;qDraw();var f=box.querySelector(".jh-q h4");if(f){f.tabIndex=-1;f.focus()}});
+ var e=$("jh-qedit");if(e)e.addEventListener("click",function(){qOpen=true;qDraw();var f=box.querySelector("[data-qid]");if(f)f.focus()});
+ box.querySelectorAll("[data-qask]").forEach(function(a){a.addEventListener("click",function(){if(window.TMM_NEXT)window.TMM_NEXT.ask(a.dataset.qask)})})}
+
+/* what you have found: the clearest of your own if-then patterns, in plain words */
+function foundDraw(){var box=$("jh-found");if(!box)return;var M=moments();
+ if(M.length<10){box.innerHTML='<p class="jh-empty">'+(M.length?'After about ten check-ins that say where you are and what you are doing, what stands out for you appears here. You have '+M.length+'.':'What stands out for you appears here after about ten check-ins. Your first one is just above.')+'</p>';return}
+ var sg=H.mineSig().slice(0,3);
+ if(!sg.length){box.innerHTML='<p class="jh-empty">Nothing stands out yet. That is an answer too: so far, your moments feel much the same across places, people and times.</p>';return}
+ box.innerHTML='<ul class="jh-found">'+sg.map(function(o){var up=o.c.d>0;return'<li class="'+(up?"up":"dn")+'"><span class="ar" aria-hidden="true">'+(up?"↑":"↓")+'</span><span><b>If '+esc(H.phr(o.k,o.v))+'</b>, your moments tend to be '+(up?"more":"less")+' pleasant than usual.<span class="jh-meta"><span class="jh-cl">'+(o.c.cl===2?"clear":"a hint")+'</span>'+plural(o.c.n,"moment","moments")+'</span></span></li>'}).join("")+'</ul><p style="margin:10px 0 0"><a class="jh-more" href="#patterns">All your patterns →</a></p>'}
+
+/* every part of the journal, with what is new in it */
+function parts(){var M=moments(),now=Date.now(),ex=active(),sig=M.length>=10?H.mineSig():[],set=function(id,t){var e=$(id);if(e)e.textContent=t};
+ set("pt-space",M.length?plural(M.length,"moment","moments")+", by place, people and time":"When and where you feel better");
+ set("pt-patterns",M.length<10?(M.length?"From about ten check-ins ("+M.length+" so far)":"Your own if-then patterns"):sig.length?plural(sig.length,"pattern","patterns")+" so far":"Nothing stands out yet");
+ var nx=window.TMM_NEXT&&window.TMM_NEXT.state().cur;set("pt-try",nx?"Your step: "+(nx.plan||nx.t).toLowerCase():ex&&ex.start>now?"Starts "+fmtDay(ex.start)+": "+ex.title.toLowerCase():ex?"Day "+Math.min(ex.days,Math.round((d0(now)-d0(ex.start))/DAY)+1)+" of "+ex.days+": "+ex.title.toLowerCase():"One small change, tested for a week");
+ var rv=ld("tmm-review",[]),last=Array.isArray(rv)&&rv.length?rv[rv.length-1]:null;set("pt-week",last&&now-last.t<7*DAY?"Looked back "+fmtDay(last.t):"Look back in two minutes");
+ var mp=ld("tmm-map",[]),lm=Array.isArray(mp)?mp.filter(function(x){return x&&typeof x.d==="number"}).slice(-1)[0]:null;set("pt-needs",lm?"Last scored "+fmtDay(lm.d):"Your fourteen needs, scored by you");
+ set("pt-cycle",S.cyOn()?(S.starts().length?"On · "+plural(S.starts().length,"start","starts")+" noted":"On · add the day your last period began"):"Optional, off until you choose");
+ var mk=S.marks().length;set("pt-life",mk?plural(mk,"change","changes")+" marked":"Mark a change; read your older notes");
+ var n=S.all().length+S.others().length;set("pt-entries",n?plural(n,"entry","entries"):"Everything you keep, in one list");
+ set("pt-data","Back up, move or delete");}
+function home(){nowDraw();backDraw();qDraw();foundDraw();parts()}
 
 /* ---------------- experiments ---------------- */
 function exps(){var l=ld("tmm-exp",[]);return Array.isArray(l)?l.filter(function(x){return x&&typeof x==="object"&&typeof x.start==="number"}):[]}
@@ -206,13 +315,13 @@ function needsDraw(){var maps=vMaps(ld("tmm-map",[])),box=$("jl-needs");
 /* ---------------- edit an entry ---------------- */
 var tl=$("jr-tl");if(tl)tl.addEventListener("click",function(ev){var b=ev.target.closest("[data-edit]");if(!b)return;var id=b.dataset.edit,x=S.all().filter(function(e){return e.id===id})[0];if(!x)return;
  var li=b.closest("li"),c=JSON.parse(JSON.stringify(x.c||{}));
- var h='<div class="jr-ed"><div class="jl-f" style="margin:0"><label>Word</label><input data-f="w" maxlength="40" value="'+esc(x.w||"")+'"><label>Note</label><textarea data-f="note" maxlength="600">'+esc(x.note||"")+'</textarea></div>'+
-  T.ctx.map(function(r){return'<div class="ci-cx" data-k="'+r[0]+'"><span>'+esc(r[1])+'</span>'+r[2].map(function(o){return'<button type="button" data-v="'+o[0]+'" aria-pressed="'+(c[r[0]]===o[0])+'">'+esc(o[1])+'</button>'}).join("")+'</div>'}).join("")+
+ var mood=x.v!=null,h='<div class="jr-ed"><div class="jl-f" style="margin:0">'+(mood?'<label>Word</label><input data-f="w" maxlength="40" value="'+esc(x.w||"")+'">':'')+'<label>Note</label><textarea data-f="note" maxlength="2000">'+esc(x.note||"")+'</textarea></div>'+
+  (mood?T.ctx.map(function(r){return'<div class="ci-cx" data-k="'+r[0]+'"><span>'+esc(r[1])+'</span>'+r[2].map(function(o){return'<button type="button" data-v="'+o[0]+'" aria-pressed="'+(c[r[0]]===o[0])+'">'+esc(o[1])+'</button>'}).join("")+'</div>'}).join(""):"")+
   '<div class="row"><button type="button" class="jl-btn" data-ok="1">Save changes</button><button type="button" class="jl-btn ghost" data-no="1">Cancel</button></div></div>';
  li.innerHTML=h;li.querySelectorAll(".ci-cx").forEach(function(row){row.addEventListener("click",function(e){var bt=e.target.closest("button");if(!bt)return;var k=row.dataset.k,v=bt.dataset.v;if(c[k]===v)delete c[k];else c[k]=v;row.querySelectorAll("button").forEach(function(q){q.setAttribute("aria-pressed",c[k]===q.dataset.v)})})});
  li.querySelector("[data-no]").addEventListener("click",function(){S.update(id,{})});
- li.querySelector("[data-ok]").addEventListener("click",function(){S.update(id,{w:li.querySelector('[data-f=w]').value.trim(),note:li.querySelector('[data-f=note]').value.trim(),c:Object.keys(c).length?c:null})});
- li.querySelector('[data-f=w]').focus()});
+ li.querySelector("[data-ok]").addEventListener("click",function(){var nt=li.querySelector('[data-f=note]').value.trim();S.update(id,mood?{w:li.querySelector('[data-f=w]').value.trim(),note:nt,c:Object.keys(c).length?c:null}:{note:nt})});
+ li.querySelector(mood?'[data-f=w]':'[data-f=note]').focus()});
 
 /* ---------------- one part at a time: the tabs ---------------- */
 var TABS=["today","space","patterns","life","cycle","needs","try","week","entries","data"],links=[].slice.call(document.querySelectorAll(".jl-sub a"));
@@ -231,7 +340,7 @@ window.addEventListener("popstate",function(){fromHash(true)});
 fromHash(false);
 
 window.TMM_JR={result:result};
-function all(){loop();expDraw();weekDraw();needsDraw()}
+function all(){home();expDraw();weekDraw();needsDraw()}
 document.addEventListener("tmm-change",function(){clearTimeout(all.t);all.t=setTimeout(all,50)});
 all();
 })();</script>'''
@@ -243,22 +352,16 @@ def build():
          '<p><a class="hcta" href="#today" data-to="jr-ci">Note how you are now <span aria-hidden="true">&darr;</span></a></p>'
          '<p class="hmeta">No account · No streaks · It stays on this device</p></div>'
          f'<div class="art">{SB.art_journal()}</div></div>{{WAVE}}</section>\n')
-    loop = ('<div class="jl-loop">'
-            '<a href="#today"><small>1 · Note</small><b>Today</b><span id="lp-note"></span></a>'
-            '<a href="#space"><small>2 · See</small><b>Your space</b><span id="lp-see"></span></a>'
-            '<a href="#patterns"><small>3 · Understand</small><b>Patterns</b><span id="lp-und"></span></a>'
-            '<a href="#try"><small>4 · Next step</small><b>One change</b><span id="lp-try"></span></a>'
-            '<a href="#week"><small>5 · Review</small><b>Your week</b><span id="lp-rev"></span></a></div>'
-            '<p class="jl-cap">Each part feeds the next: your notes become your space, your space shows patterns, and patterns become one small step you test for a week. Start with today; the rest fills in as you go.</p>')
     sub = ('<nav class="jl-sub" aria-label="Parts of your journal"><div class="wrap">'
-           + "".join(f'<a href="#{i}"><i>{n}</i>{t}</a>' for i, n, t in (("today", "1", "Today"), ("space", "2", "Your space"), ("patterns", "3", "Patterns"), ("life", "", "Changes and notes"), ("cycle", "", "Your cycle"), ("needs", "", "Your needs"),
-                                                                         ("try", "4", "Next step"), ("week", "5", "Your week"), ("entries", "", "All entries"), ("data", "", "Your data")))
+           + "".join(f'<a href="#{i}">{t}</a>' for i, t in (("today", "Today"), ("space", "Your space"), ("patterns", "Patterns"), ("try", "Next step"), ("week", "Your week"),
+                                                              ("needs", "Your needs"), ("cycle", "Your cycle"), ("life", "Changes and notes"), ("entries", "All entries"), ("data", "Your data")))
            + '</div></nav>').replace('<a href="#cycle">', '<a href="#cycle" id="jl-tabcyc" hidden>')
-    today = (CB.QUICK_HTML + '<div class="jr-grid">'
+    today = ('<div class="jh-back" id="jh-back" role="status" hidden></div><div class="jh-now" id="jh-now" hidden></div>' + CB.QUICK_HTML + '<div class="jr-grid">'
              '<div class="jr-card rv" id="jr-ci"></div>'
              '<div style="display:grid;gap:22px">' + NS.MINI + '<div class="jr-card rv"><h3>Your plans</h3><p class="s">From your next step, your sessions and your weekly reviews. Tick them off when done.</p><ul class="jr-plans" id="jr-plans"></ul></div>'
              '<div class="jr-card rv"><h3>Ten minutes that help</h3><p class="s">A guided session that ends with one small plan.</p>'
-             '<div style="display:grid;gap:8px"><a class="ci-next soft" href="session/flat.html"><b style="font-size:1.15rem">When everything feels flat</b></a><a class="ci-next soft" href="session/tense.html"><b style="font-size:1.15rem">When your mind won\'t settle</b></a><a class="ci-next soft" href="session/lonely.html"><b style="font-size:1.15rem">When you feel alone</b></a></div></div></div></div>')
+             '<div style="display:grid;gap:8px"><a class="ci-next soft" href="session/flat.html"><b style="font-size:1.15rem">When everything feels flat</b></a><a class="ci-next soft" href="session/tense.html"><b style="font-size:1.15rem">When your mind won\'t settle</b></a><a class="ci-next soft" href="session/lonely.html"><b style="font-size:1.15rem">When you feel alone</b></a></div></div></div></div>'
+             + '<div class="jh-sec"><h3>What you are finding out</h3><p class="jh-sub">From your own notes. Nothing here is a diagnosis; it is what your moments show so far.</p><div id="jh-qs-box"></div><div id="jh-found"></div></div>''<nav class="jh-sec" aria-label="Every part of your journal"><h3>Your whole journal</h3><p class="jh-sub">Every part, one tap away. Use any of it, or none.</p><div class="jh-parts"><a href="#space"><b>Your space</b><span id="pt-space"></span></a><a href="#patterns"><b>Patterns</b><span id="pt-patterns"></span></a><a href="#try"><b>Next step</b><span id="pt-try"></span></a><a href="#week"><b>Your week</b><span id="pt-week"></span></a><a href="#needs"><b>Your needs</b><span id="pt-needs"></span></a><a href="#cycle"><b>Your cycle</b><span id="pt-cycle"></span></a><a href="#life"><b>Changes and notes</b><span id="pt-life"></span></a><a href="#entries"><b>All entries</b><span id="pt-entries"></span></a><a href="#data"><b>Your data</b><span id="pt-data"></span></a><a href="#why"><b>Why it works</b><span>What the research says, and the limits</span></a></div></nav>')
     space_inner = (f'<div class="hs" id="hs">{HB.CSS}'
                    '<div class="jl-card" id="hs-none" hidden><h3 style="margin-top:0">Your space appears as you check in</h3><p>Each moment you note becomes a dot here, placed by what was loudest (mind, body or spirit) and by the hour of the day. After a few check-ins you will see where and when you feel better.</p><p style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0"><a class="ci-next" href="#today">Note how you are now</a><button type="button" class="ci-next soft" data-src="ex">See a made-up example</button></p></div><div id="hs-body"><div class="hs-src" style="margin:0 0 6px"><button type="button" data-src="mine" aria-pressed="true">My moments (<span id="hs-nm">0</span>)</button><button type="button" data-src="ex" aria-pressed="false">A made-up example</button></div><p class="hs-ban" id="hs-ban"></p>'
                    '<div class="hs-grid"><div><svg class="hs-svg mk" id="hs-svg" viewBox="-34 -6 708 652" role="group" aria-label="Your moments among mind, body and spirit, around the clock of the day"></svg><div class="hs-f" id="hs-f"></div></div>'
@@ -300,15 +403,15 @@ def build():
               '<li><b>Nothing leaves this device.</b> Place is only a word you pick, never a location. No account, no server.</li></ul></div>'
               '<h3 style="margin:30px 0 12px;font-size:1.25rem">The five dimensions of your space, and what research says</h3>' + HB.dims())
     S2 = SB.sec
-    b = (f'{CSS}{NS.CSS}{CB.CSS}{LF.CSS}<section class="blk jl-top"><div class="wrap">{loop}</div></section>{sub}'
-         + S2(1, "Today", "How are you, right now? Then, if you like, where you are and what you are doing.", today, "blk", "today")
-         + S2(2, "Your space", "Mind, body and spirit inside the clock of the day. Place, people, time and choices are the filters.", space_inner, "blk tint", "space")
-         + S2(3, "Patterns", "Not “I am an anxious person”, but “if this, then that”. People are steady in their own if-then patterns, even when their averages look alike.", patterns, "blk", "patterns")
+    b = (f'{CSS}{NS.CSS}{CB.CSS}{LF.CSS}{sub}'
+         + S2("", "Today", "Note anything, any way you like. Nothing is required, and every part of your journal is one tap away below.", today, "blk", "today")
+         + S2("", "Your space", "Mind, body and spirit inside the clock of the day. Place, people, time and choices are the filters.", space_inner, "blk tint", "space")
+         + S2("", "Patterns", "Not “I am an anxious person”, but “if this, then that”. People are steady in their own if-then patterns, even when their averages look alike.", patterns, "blk", "patterns")
          + S2("", "Changes and notes", "Mark what changed, and let the journal read your older notes. Optional.", LF.html(), "blk", "life")
          + S2("", "Your cycle", "Your own dates, your own mood and body, cycle by cycle. Optional, and only on this device.", CB.CYCLE_HTML, "blk tint", "cycle")
          + S2("", "Your needs", "The fourteen needs on the map, as you scored them.", needs, "blk", "needs")
-         + S2(4, "Your next step", "From your own notes to one small change, with the research behind it, a real date, and a check after a week.", NS.HTML + '<div style="height:22px"></div>' + tryb, "blk", "try")
-         + S2(5, "Your week", "Two minutes, once a week: look back, keep one thing, change one thing.", week, "blk tint", "week")
+         + S2("", "Your next step", "From your own notes to one small change, with the research behind it, a real date, and a check after a week.", NS.HTML + '<div style="height:22px"></div>' + tryb, "blk", "try")
+         + S2("", "Your week", "Two minutes, once a week: look back, keep one thing, change one thing.", week, "blk tint", "week")
          + S2("", "All entries", "Check-ins, sessions, practices and your needs maps. Edit or delete any check-in.", entries, "blk", "entries")
          + S2("", "Your data", "Your journal lives only in this browser. Back it up, move it, or delete it.", data, "blk tint", "data")
          + S2("", "Why it works, and its limits", "", limits, "blk", "why")

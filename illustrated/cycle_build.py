@@ -34,6 +34,7 @@ CSS = r'''<style>
 .jq .jq-b i{font-style:normal;font-size:1.4rem;line-height:1;flex:none}
 .jq .jq-b b{display:block;font-size:.98rem}.jq .jq-b span{display:block;font-size:.8rem;color:#6B6350;line-height:1.3}
 .jq-more{font-size:.86rem;color:#6B6350;margin:6px 0 14px}
+.jq-link{all:unset;cursor:pointer;color:#8A6420;font-weight:700;text-decoration:underline}.jq-link:focus-visible{outline:3px solid #C79A3B;outline-offset:2px}
 .jq-more button{all:unset;cursor:pointer;color:#8A6420;font-weight:700;text-decoration:underline}
 .jq-panel{background:#FFFDF8;border:1px solid #E6DCC6;border-radius:22px;padding:18px 20px;margin:0 0 18px}
 .jq-panel h3{margin:0 0 4px;font-size:1.2rem}.jq-panel .sub{margin:0 0 12px;color:#6B6350;font-size:.92rem}
@@ -138,6 +139,7 @@ var cyOn=function(){return S.cyOn()};
 /* ================= the quick row on Today ================= */
 var open=null,wave={},qmsg="",cmsg="";
 function quick(){var h='',on=cyOn();
+ h+='<button type="button" class="jq-b" data-q="note" aria-expanded="'+(open==="note")+'"><i aria-hidden="true">✎</i><div><b>Just write</b><span>Anything on your mind. No questions asked.</span></div></button>';
  h+='<button type="button" class="jq-b" data-q="good" aria-expanded="'+(open==="good")+'"><i aria-hidden="true">✦</i><div><b>A good moment</b><span>One tap. Keep what went well.</span></div></button>';
  h+='<a class="jq-b" href="#life"><i aria-hidden="true">⟳</i><div><b>Something changed</b><span>A medicine, a move, a job: mark the day.</span></div></a>';
  h+='<button type="button" class="jq-b" data-q="wave" aria-expanded="'+(open==="wave")+'"><i aria-hidden="true">≈</i><div><b>Thoughts racing?</b><span>Get it out, sort it, one next step.</span></div></button>';
@@ -149,7 +151,14 @@ function quick(){var h='',on=cyOn();
   if(q==="start"){var r=S.addStart(Date.now());qmsg=r.ok?"Noted: your period started today. Your cycle days are in Your cycle.":(r.why==="same"||r.why==="near")?"You already marked a period starting "+fdl(r.t)+". If that date is wrong, fix it in Your cycle.":"Could not save that date.";quick();return}
   qmsg="";open=open===q?null:q;if(open==="wave")wave={step:1,text:"",kind:null};panel();quick()})})}
 function panel(){var box=$("jq-panel");if(!open){box.innerHTML="";return}
- if(open==="good")return goodPanel(box);if(open==="wave")return wavePanel(box)}
+ if(open==="note")return notePanel(box);if(open==="good")return goodPanel(box);if(open==="wave")return wavePanel(box)}
+/* just write: free text, no mood asked. Kept as a journal entry without a mood, so it never tilts the patterns; the notes reader can still read it */
+function notePanel(box){box.innerHTML='<div class="jq-panel"><h3>Just write</h3><p class="sub">Anything, in any language, as long or short as you like. It stays on this device; edit or delete it any time in All entries.</p><textarea id="jn-t" maxlength="2000" aria-label="Write anything"></textarea><div class="jq-row"><button type="button" class="jl-btn" id="jn-save">Keep it</button></div><div id="jn-out" role="status"></div></div>';
+ var ta=$("jn-t");ta.focus();
+ $("jn-save").addEventListener("click",function(){var t=ta.value.trim();if(!t){ta.focus();return}
+  var x=S.add({src:"note",title:"A note",note:t,v:null});
+  $("jn-out").innerHTML=crisisCard(t)+(x?'<p class="jq-ok">Kept. <a href="#entries">See it in All entries</a>, or <button type="button" class="jq-link" id="jn-feel">add how you feel</button>.</p>':'<p class="jq-ok">This browser is not keeping data, so it could not be saved.</p>');
+  if(x)ta.value="";var f=$("jn-feel");if(f)f.addEventListener("click",function(){var c=$("jr-ci");if(c){c.scrollIntoView({behavior:"smooth",block:"center"});var pd=c.querySelector(".ci-pad");if(pd)setTimeout(function(){pd.focus()},400)}})})}
 function goodPanel(box){var n=S.good().length,last=S.good().slice(-1)[0];
  box.innerHTML='<div class="jq-panel"><h3>A good moment</h3><p class="sub">Tap what it was. It is saved right away. '+(n?'You have kept '+plural(n,"moment","moments")+(last?', the last on '+fdl(last.t):"")+'.':"")+'</p>'+
   '<div class="jq-chips" role="group" aria-label="What was it">'+GOOD.map(function(g){return'<button type="button" data-k="'+g[0]+'">'+esc(g[1])+'</button>'}).join("")+'</div>'+
