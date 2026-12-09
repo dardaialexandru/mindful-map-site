@@ -295,14 +295,15 @@ function chainHtml(c,count){var r=c.res,n=NX.needs[c.need]||{n:""},h=(c.safe?'<d
  h+='<li><small>In seven days</small><p style="margin:0">Tap “I did it today” on the days you do it, and keep checking in on the other days too. After a week the journal compares them and asks you whether it helped. If it did not, it will not suggest it again for a while.</p></li></ol>';
  h+='<div class="nx-foot"><span>One change at a time.</span><span class="row">'+(c.said?'<button type="button" class="jl-btn ghost" data-back="1">Change my answer</button>':(count>1?'<button type="button" class="jl-btn ghost" id="nx-other">Show another</button>':'')+'<button type="button" class="jl-btn ghost" data-back="1">Back</button><button type="button" class="jl-btn ghost" id="nx-skip">Not now</button>')+'</span></div>';
  return h}
+function len(cur){var n=dd(cur.review,d0(cur.due));return n>0&&n<60?n:7}
 function doneToday(cur){var ex=exps().filter(function(x){return x.id===cur.exp})[0];if(!ex)return false;return(ex.did||[]).some(function(t){return d0(t)===d0(Date.now())})}
 function didBtn(cur){if(Date.now()<d0(cur.due))return'';var on=doneToday(cur);return'<button type="button" class="jl-btn'+(on?' ghost':'')+'" data-did="1" aria-pressed="'+on+'">'+(on?'Done today ✓ (tap to undo)':'I did it today')+'</button>'}
 function curHtml(cur){var now=Date.now(),ex=exps().filter(function(x){return x.id===cur.exp})[0],done=now>=cur.review||(ex&&ex.end);
  var h='<h3>Your step: '+esc(cur.plan||cur.t)+'</h3>';
  if(!done){var day=dd(now,cur.due)+1,n=ex?(ex.did||[]).length:0;
-  h+='<p class="nx-lede">'+(now<d0(cur.due)?'Your first time: <b>'+when(cur.due)+'</b>.':(now<cur.due?'Today, at '+new Date(cur.due).toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})+'. ':'')+'Day '+Math.max(1,Math.min(7,day))+' of 7'+(n?', done on '+pl(n,"day"):'')+'.')+' Check in on other days too: the comparison needs both.</p>';
+  h+='<p class="nx-lede">'+(now<d0(cur.due)?'Your first time: <b>'+when(cur.due)+'</b>.':(now<cur.due?'Today, at '+new Date(cur.due).toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})+'. ':'')+'Day '+Math.max(1,Math.min(len(cur),day))+' of '+len(cur)+(n?', done on '+pl(n,"day"):'')+'.')+' Check in on other days too: the comparison needs both.</p>';
   h+='<div class="nx-foot"><span class="row">'+didBtn(cur)+'<button type="button" class="jl-btn ghost" id="nx-cal">Add to my calendar</button>'+(cur.href?'<a class="jl-btn ghost" href="'+cur.href+'">Why it may help</a>':'')+'</span><button type="button" class="jl-btn ghost" id="nx-stop">Stop this step</button></div>';
- }else{h+='<p class="nx-lede">'+(now<cur.review?'You ended the experiment early.':'The week is over.')+' Look at the comparison in the experiment below, then say how it went: the journal learns from your answer.</p>'+
+ }else{h+='<p class="nx-lede">'+(now<cur.review?'You ended the experiment early.':'The week is over.')+' Look at how it went, just below, then say: the journal learns from your answer.</p>'+
   '<div class="nx-res"><button type="button" class="jl-btn" data-res="habit">It helped: keep it as a habit</button><button type="button" class="jl-btn ghost" data-res="yes">It helped, that is enough</button><button type="button" class="jl-btn ghost" data-res="unsure">Not sure</button><button type="button" class="jl-btn ghost" data-res="no">It did not help</button></div>'}
  return h}
 
@@ -320,7 +321,7 @@ function setHabit(id,fn){var s=st();(s.habits||[]).forEach(function(x){if(x.id==
 function draw(){var box=$("jl-nx"),mini=$("jl-nx-mini");if(!box&&!mini)return;var s=st(),saf=safety(),h="",m="",hb=habits();
  if(saf==="crisis"){h='<h3>Your small step</h3>'+supportHtml("crisis");m='<small>Your small step</small><b>Talking to someone comes first</b>';}
  else if(s.cur){h=curHtml(s.cur);if(saf==="heavy")h=h.replace(/(<\/h3>)/,'$1'+supportHtml("heavy"));var cu=s.cur,past=Date.now()>=cu.review;
-  m='<a class="nx-mini" href="#try"><small>Your step</small><b>'+esc(cu.plan||cu.t)+'</b><span>'+(past?'A week is over: did it help? →':(Date.now()<d0(cu.due)?'First time: '+when(cu.due):'Day '+Math.max(1,Math.min(7,dd(Date.now(),cu.due)+1))+' of 7'))+'</span></a>'+(past?'':'<div class="nx-mini-do">'+didBtn(cu)+'</div>');}
+  m='<a class="nx-mini" href="#try"><small>Your step</small><b>'+esc(cu.plan||cu.t)+'</b><span>'+(past?'A week is over: did it help? →':(Date.now()<d0(cu.due)?'First time: '+when(cu.due):'Day '+Math.max(1,Math.min(len(cu),dd(Date.now(),cu.due)+1))+' of '+len(cu)))+'</span></a>'+(past?'':'<div class="nx-mini-do">'+didBtn(cu)+'</div>');}
  else{var c=candidates(),L=c.list,cc=null;if(idx>=L.length)idx=0;
   h=(saf==="heavy"?supportHtml("heavy"):"");
   var sup=h,top=function(x){return sup?x.replace(/(<\/p>)/,'$1'+sup):x};
@@ -354,13 +355,13 @@ function wire(box){var c=box._c;
  var ti=$("nx-time");if(ti)ti.addEventListener("change",function(){if(ti.value)pick.time=ti.value});
  var other=$("nx-other");if(other)other.addEventListener("click",function(){idx++;draw()});
  var skip=$("nx-skip");if(skip)skip.addEventListener("click",function(){var s2=st();s2.skip[c.key]=Date.now();sv("tmm-next",s2);idx=0;setAsk(null,null);draw()});
- var go=$("nx-go");if(go&&c){var act=active();if(act){go.disabled=true;$("nx-msg").innerHTML='You already have an experiment running (“'+esc(act.title)+'”). Finish it first: one change at a time.'}
+ var go=$("nx-go");if(go&&c){var act=active();if(act){go.disabled=true;$("nx-msg").innerHTML='You already have a step running (“'+esc(act.title)+'”). Finish it first: one change at a time.'}
   go.addEventListener("click",function(){if(active())return;var cueId=pick.cue||"home",p=(pick.time||cueTime(cueId)).split(":"),due=new Date(addD(d0(Date.now()),pick.day));var hh=parseInt(p[0],10),mm=parseInt(p[1],10);due.setHours(isNaN(hh)?18:hh,isNaN(mm)?0:mm,0,0);due=due.getTime();
    if(due<Date.now()-5*60000){$("nx-msg").textContent="That time has passed today. Choose a later time, or tomorrow.";return}
    var r=c.res,pt=plan(c.step.t,cueId),eid="x"+Date.now().toString(36),l=exps();l.push({id:eid,title:pt,door:c.step.door||null,m:c.step.m||null,start:due,days:7,did:[],nx:c.key});sv("tmm-exp",l);
    S.addPlan({text:pt,when:"",due:due,src:"next",need:c.need,done:false});
    var s2=st();s2.cur={key:c.key,t:c.step.t,plan:pt,cue:cueId,need:c.need,exp:eid,due:due,review:addD(d0(due),7),start:Date.now(),href:r?r.href:null};s2.ask=null;sv("tmm-next",s2);ask={tr:null,en:null};
-   say("Started. It is in your plans and in the experiment below. Add it to your calendar so you do not have to remember it.");idx=0;
+   say("Started. It is in your plans, and how it goes shows just below. Add it to your calendar so you do not have to remember it.");idx=0;
    try{document.dispatchEvent(new CustomEvent("tmm-change"))}catch(e){}draw()})}
  var cal=$("nx-cal");if(cal)cal.addEventListener("click",function(){var cu=st().cur;if(!cu)return;var d=new Date(cu.due);T.ics(cu.plan||cu.t,"Your small step, from your journal.",("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2),location.origin+location.pathname+"#try",false,cu.due)});
  var stop=$("nx-stop");if(stop)stop.addEventListener("click",function(){if(stop.dataset.sure!=="1"){stop.dataset.sure="1";stop.textContent="Tap again to stop it";return}finish("stopped")});
@@ -380,7 +381,12 @@ function finish(res){var s=st(),cu=s.cur;if(!cu)return;s.hist.push({key:cu.key,t
  var msg={habit:full?"You already keep three habits, which is plenty. This one is noted as helpful.":"Kept as a habit. Tap “I did it today” when you do it; the journal checks in around week four and week ten.",yes:"Noted as helpful. The journal will look for the next step.",unsure:"Noted. Unsure is a fair answer after one week; you can try it again later.",no:"Noted. The journal will not suggest it again for a while, and looks for something else.",stopped:"Stopped. A new small step is below when you want one."}[res];
  say(msg);try{document.dispatchEvent(new CustomEvent("tmm-change"))}catch(e){}draw()}
 
-window.TMM_NEXT={draw:draw,state:st,troubles:function(){return NX.tr},ask:function(tr){if(!trouble(tr))return false;setAsk(tr,null);draw();return true}};
+/* a step you chose yourself, or one started before steps and experiments were one: it becomes your step, with its experiment */
+function adopt(ex){if(!ex||!ex.id)return false;var s=st();if(s.cur)return false;var due=ex.start;s.cur={key:"own:"+String(ex.title||"").slice(0,60),t:ex.title,plan:ex.title,cue:null,need:null,exp:ex.id,due:due,review:addD(d0(due),ex.days||7),start:Date.now(),href:ex.door?"door/"+ex.door+".html":null};sv("tmm-next",s);return true}
+function own(title,door,m,days){var s=st();if(s.cur||exps().some(function(x){return!x.end}))return false;var ex={id:"x"+Date.now().toString(36),title:title,door:door||null,m:m||null,start:Date.now(),days:days||7,did:[]},l=exps();l.push(ex);sv("tmm-exp",l);adopt(ex);
+ S.addPlan({text:title,when:"",due:Date.now(),src:"next",need:null,done:false});say("Started. It is in your plans, and how it goes shows just below.");try{document.dispatchEvent(new CustomEvent("tmm-change"))}catch(e){}draw();return true}
+(function(){var s=st(),a=exps().filter(function(x){return!x.end})[0];if(!s.cur&&a)adopt(a)})();
+window.TMM_NEXT={draw:draw,state:st,troubles:function(){return NX.tr},ask:function(tr){if(!trouble(tr))return false;setAsk(tr,null);draw();return true},own:own,finish:finish};
 document.addEventListener("tmm-change",function(){clearTimeout(draw.t);draw.t=setTimeout(draw,80)});
 draw();
 })();</script>'''

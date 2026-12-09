@@ -340,7 +340,11 @@ var DAY=864e5;function d0(t){var d=new Date(t);d.setHours(0,0,0,0);return d.getT
 function fmtD(t){return new Date(t).toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})}
 function fmtT(t){return new Date(t).toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})}
 var NAME={breathing:"Breathing",gratitude:"Three good things",mindfulness:"Five quiet minutes",kindness:"Kindness",exercise:"Movement",cbt:"Thought record","regular-sleep":"Sleep log","morning-light":"Morning light","wanted-touch":"Touch",nature:"Nature",music:"Music",reappraisal:"Seeing it differently"};
-function mkCheck(){T.checkin($("jr-ci"),{src:"journal",onSave:function(){draw()}})}
+/* what each question you follow is about, in check-in topics: those topics are offered first when you note */
+window.TMM_QTAGS={sleep:["sleep"],alone:["people"],postpone:["work","making"],worn:["work"],phone:["screens"],fights:["conflict","partner","family"],flat:["move","out"],worries:["money","health"],better:[]};
+function qHint(){try{var l=JSON.parse(localStorage.getItem("tmm-qs")||"[]"),o=[];if(!Array.isArray(l))return o;l.forEach(function(q){(window.TMM_QTAGS[q]||[]).forEach(function(t){if(o.indexOf(t)<0)o.push(t)})});return o}catch(e){return[]}}
+function mkCheck(){T.checkin($("jr-ci"),{src:"journal",hint:qHint,onSave:function(){draw()}})}
+window.TMM_CI={refresh:function(){var c=$("jr-ci"),d=c&&c.querySelector(".ci-dot");if(d&&d.hidden)mkCheck()}};
 var cyState=S.cyOn();mkCheck();
 document.addEventListener("tmm-change",function(){if(S.cyOn()!==cyState){cyState=S.cyOn();var h=$("jr-ci"),d=h.querySelector(".ci-dot");if(d&&d.hidden)mkCheck()}});
 function checkins(){return S.all().filter(function(x){return x.v!=null})}

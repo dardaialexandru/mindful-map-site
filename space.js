@@ -154,10 +154,11 @@
   var readQ = null;
   function loadReader(cb) { if (window.TMM_READ) { cb(); return } if (readQ) { readQ.push(cb); return } readQ = [cb]; var sc = document.createElement("script"); sc.src = root + "read.js"; sc.onload = function () { var q = readQ; readQ = null; q.forEach(function (f) { f() }) }; sc.onerror = function () { readQ = null }; document.head.appendChild(sc) }
   function cap(t) { t = String(t || ""); return t.charAt(0).toUpperCase() + t.slice(1) }
-  function tagBtn(t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="false">' + esc(t[1]) + '</button>' }
+  function tagBtn(t) { var h = tagBtn.hint && tagBtn.hint.indexOf(t[0]) > -1; return '<button type="button" data-t="' + t[0] + '" aria-pressed="false"' + (h ? ' class="ci-fol" title="About what you follow"' : '') + '>' + esc(t[1]) + '</button>' }
+  function tagSplit(hint) { var main = TAGS.slice(0, TAGS_SHOWN), rest = TAGS.slice(TAGS_SHOWN); hint = hint || []; var up = rest.filter(function (t) { return hint.indexOf(t[0]) > -1 }); return [up.concat(main), rest.filter(function (t) { return hint.indexOf(t[0]) < 0 })] }
   /* ---------- the check-in: a pad (how pleasant x how much energy), then the precise word ---------- */
   function checkin(host, opt) {
-    opt = opt || {}; var st = { v: null, e: null, w: "", tags: [], ct: [], sy: [], note: "", c: {} };
+    opt = opt || {}; var HT = []; try { HT = (opt.hint && opt.hint()) || [] } catch (e) { } tagBtn.hint = HT; var TS = tagSplit(HT); var st = { v: null, e: null, w: "", tags: [], ct: [], sy: [], note: "", c: {} };
     var full = !opt.compact;
     host.classList.add("ci");
     host.innerHTML =
@@ -173,8 +174,8 @@
         '<div class="ci-cx" data-k="bl" role="group" aria-label="Bleeding today"><span>Bleeding today</span>' + BL.map(function (o) { return '<button type="button" data-v="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + '</button>' }).join("") + '</div>' +
         '<div class="ci-cx ci-sy" role="group" aria-label="Symptoms"><span>Symptoms</span>' + SY.map(function (o) { return '<button type="button" data-s="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + '</button>' }).join("") + '</div></div>' : '') +
       (full ? '<div class="ci-step ci-s3" hidden><p class="ci-q2">What is it about? <small>Optional. Pick any, or write below and tap what I notice.</small></p><div class="ci-tags" role="group" aria-label="What it is about">' +
-        TAGS.slice(0, TAGS_SHOWN).map(tagBtn).join("") + '<button type="button" class="ci-moreb" aria-expanded="false">More topics ▾</button></div>' +
-        '<div class="ci-tags ci-tagsmore" role="group" aria-label="More topics" hidden>' + TAGS.slice(TAGS_SHOWN).map(tagBtn).join("") + '</div>' +
+        TS[0].map(tagBtn).join("") + '<button type="button" class="ci-moreb" aria-expanded="false">More topics ▾</button></div>' +
+        '<div class="ci-tags ci-tagsmore" role="group" aria-label="More topics" hidden>' + TS[1].map(tagBtn).join("") + '</div>' +
         '<textarea class="ci-note" rows="2" maxlength="2000" placeholder="A note, if you want: what happened, what helped. Any language." aria-label="A note"></textarea>' +
         '<div class="ci-sug" aria-live="polite"></div>' +
         '<div class="ci-ownt"><input type="text" class="ci-ot" maxlength="24" placeholder="Your own tag: a name, a hobby, anything" aria-label="Your own tag"><button type="button" class="ci-oadd">Add</button></div><div class="ci-ochips"></div></div>' : '') +

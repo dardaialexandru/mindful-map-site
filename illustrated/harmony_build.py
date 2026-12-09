@@ -134,7 +134,7 @@ button.ci-next{font:inherit;cursor:pointer}
 .hs-mo{font-size:.92rem}.hs-mo b{font-family:var(--serif);font-size:1.15rem}
 
 .hs-lead{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.65rem);line-height:1.3;margin:6px 0 18px;max-width:44ch;color:var(--ink)}
-.hs-lead .up{color:#7A5414}.hs-lead .dn{color:#45507A}
+.hs-lead .up{color:#7A5414}.hs-lead .hs-exl{color:#8A7A5A;font-style:italic}.hs-lead .dn{color:#45507A}
 .hs-day{background:#FFFDF8;border:1px solid #E6DCC6;border-radius:24px;padding:18px 18px 12px;margin:0 0 20px;box-shadow:0 14px 34px rgba(46,42,34,.06)}
 .hs-dh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:0 0 10px}
 .hs-dh h3{margin:0;font-size:1.3rem}
@@ -260,8 +260,8 @@ function lead(){var box=$("hs-lead");if(!box)return;
  if(M.length<6){box.innerHTML=M.length?esc("Your first "+M.length+" moment"+(M.length>1?"s are":" is")+" here. What stands out appears after about ten that say where you are and what you are doing."):"";return}
  var c=[];["p","w","d","ch","l","dp","wk"].forEach(function(k){vals(k).forEach(function(v){var f={};f[k]=v;var r=compare(slice(f));if(r&&r.cl>=1&&r.n<M.length)c.push({k:k,v:v,c:r})})});
  var up=c.filter(function(o){return o.c.d>0}).sort(function(a,b){return b.c.z-a.c.z}).slice(0,2),dn=c.filter(function(o){return o.c.d<0}).sort(function(a,b){return a.c.z-b.c.z}).slice(0,2);
- if(!up.length&&!dn.length){box.innerHTML="Nothing stands out clearly yet: so far your moments feel much the same across places, people and times.";return}
- box.innerHTML=(up.length?'<span class="up">You tend to feel better when '+esc(joinP(up))+'.</span> ':'')+(dn.length?'<span class="dn">'+(up.length?"Harder":"It tends to be harder")+' when '+esc(joinP(dn))+'.</span>':'')}
+ if(!up.length&&!dn.length){box.innerHTML=(src==="ex"?"In this made-up example: ":"")+"Nothing stands out clearly yet: so far your moments feel much the same across places, people and times.";return}
+ var pre=src==="ex"?'<span class="hs-exl">In this made-up example: </span>':"";box.innerHTML=pre+(up.length?'<span class="up">You tend to feel better when '+esc(joinP(up))+'.</span> ':'')+(dn.length?'<span class="dn">'+(up.length?"Harder":"It tends to be harder")+' when '+esc(joinP(dn))+'.</span>':'')}
 /* mind, body, spirit: the size of each circle is how often that layer was loudest; how those moments felt is in the rows beside it */
 function trio(){var withL=M.filter(function(x){return x.c.l&&x.c.l!=="calm"}),tot=withL.length;if(!tot)return"";var C={mind:[66,66],body:[122,66],spirit:[94,112]},h='<svg class="hs-trio" viewBox="0 0 188 176" aria-hidden="true">';
  ["mind","body","spirit"].forEach(function(l){var sub=withL.filter(function(x){return x.c.l===l}),r=16+38*Math.sqrt(sub.length/tot),c=C[l];
@@ -313,7 +313,7 @@ function pick(i){sel=sel===i?null:i;mark();panel();if(innerWidth<=980&&sel!=null
 /* ---------- your if-then signature ---------- */
 function sigList(){var out=[];DM().forEach(function(d){var k=d[0];var vals={};M.forEach(function(x){if(k==="tg")x.tg.forEach(function(t){vals[t]=1});else if(k==="ct")x.ct.forEach(function(t){vals[t]=1});else if(x.c[k])vals[x.c[k]]=1});Object.keys(vals).forEach(function(v){var f={};f[k]=v;var c=compare(slice(f));if(c&&c.cl>=1&&c.n<M.length)out.push({k:k,v:v,c:c})})});
  out.sort(function(a,b){return Math.abs(b.c.z)-Math.abs(a.c.z)});return out}
-function sig(){var out=sigList();var up=out.filter(function(o){return o.c.d>0}).slice(0,4),dn=out.filter(function(o){return o.c.d<0}).slice(0,4),box=$("hs-sig");
+function sig(){var more0=$("hs-more");if(!$("hs-sig")){if(more0)more0.hidden=false;return}var out=sigList();var up=out.filter(function(o){return o.c.d>0}).slice(0,4),dn=out.filter(function(o){return o.c.d<0}).slice(0,4),box=$("hs-sig");
  var more=$("hs-more");if(more)more.hidden=M.length<10;
  if(M.length<10){box.innerHTML='<p class="hs-empty" style="font-size:1rem">Your patterns appear after about ten check-ins that say where and what. You have <b>'+M.length+'</b>.</p><p style="margin:12px 0 0"><a class="ci-next" href="#today" style="display:inline-block">Note how you are now</a></p>';return}
  if(!up.length&&!dn.length){box.innerHTML='<p class="hs-empty">Nothing stands out yet. That is an answer too: so far, your moments feel much the same across places and times.</p>';return}

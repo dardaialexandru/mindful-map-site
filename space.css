@@ -19,6 +19,7 @@
 .ci-words button{font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;border:1.5px solid var(--line);border-left:7px solid var(--wc);background:#fff;color:var(--ink);border-radius:12px;padding:8px 13px}
 .ci-words button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);border-left-color:var(--wc);color:#fff}
 .ci-tags button{font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;border:1.5px dashed var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px}
+.ci-tags button.ci-fol{border-style:solid;border-color:#C79A3B;box-shadow:0 0 0 2px #F3E7C9}
 .ci-tags button[aria-pressed=true]{border-style:solid;border-color:var(--gold);background:var(--gold-tint,#F3E7C9)}
 .ci-own input,.ci-note{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;color:var(--ink);margin-top:8px}
 .ci-own input{max-width:260px}.ci-note{resize:vertical;min-height:3em;margin-top:10px}

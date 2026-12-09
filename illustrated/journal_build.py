@@ -72,9 +72,6 @@ CSS = r'''<style>
 .jh-q dt{font:700 .66rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A6420}
 .jh-q dd{margin:3px 0 0;font-size:.92rem;line-height:1.45}
 .jh-q .safe{margin:12px 0 0;font-size:.84rem;color:#6B6350}
-.jh-found{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.jh-found li{background:#FFFDF8;border:1px solid #E6DCC6;border-radius:16px;padding:12px 15px;font-size:.95rem;line-height:1.45;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
-.jh-found .ar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:#C79A3B}.jh-found .dn .ar{background:#7F8DAE}
 .jh-fl{display:block}.jh-fl+.jh-fl{margin-top:8px}.jh-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px;font-size:.8rem;color:#8A7A5A}
 .jh-cl{display:inline-block;font:700 .66rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:999px;background:#EFE6D2;color:#6B5426}
 .jh-empty{background:#FFFDF8;border:1px dashed #D9CCB0;border-radius:16px;padding:14px 16px;font-size:.93rem;color:#5C5545;margin:0}
@@ -92,6 +89,13 @@ CSS = r'''<style>
 .jl-sub .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
 .jl-sub a{flex:none;text-decoration:none;color:#4A4336;font:700 .84rem/1 var(--sans);padding:8px 12px;border-radius:999px}
 .jl-sub a:hover,.jl-sub a.on{background:#2E2A22;color:#fff}
+.jl-sep{flex:none;align-self:center;font:700 .66rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#A89878;padding:0 4px 0 14px;margin-left:6px;border-left:1px solid #E2D5B6}
+.jl-sub a.jl-2nd{font-weight:600;color:#6B6350}
+.jl-next{margin:34px 0 0;text-align:right}.jl-next a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#2E2A22;color:#fff;font:700 .95rem/1 var(--sans);text-decoration:none}.jl-next a:hover{background:#4A443A}.jl-next a:focus-visible{outline:3px solid #C79A3B;outline-offset:2px}
+@media(max-width:600px){.sh h2{padding-right:52px}}
+.jh-follow{margin:0 0 14px}.jh-fl1{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.95rem}.jh-fq{display:inline-block;font-weight:700;background:#F3E7C9;border-radius:999px;padding:5px 11px;font-size:.88rem}.jh-mut{color:#6B6350}
+.jl-stepw{background:#FBF3E0;border:1px solid #E5D2A6;border-radius:18px;padding:14px 16px;margin:14px 0 0}.jl-stepw b.t{font-family:var(--serif);font-size:1.2rem;display:block}.jh-new{margin:18px 0 0;font-size:.95rem}.jh-new:empty{display:none}
+.jh-main a{background:#FBF3E0;border-color:#E5D2A6}.jh-qwrap{margin:0 0 22px}
 .jl-sub a i{font-style:normal;color:#C79A3B;margin-right:5px}
 main section[hidden]{display:none!important}
 .jl-sub a.on i{color:#F4CB62}
@@ -200,44 +204,52 @@ function signal(sig,M){var p=sig.split(":"),a,b,lab;
  else return null;
  var r=diff(a.map(function(x){return x.v}),b.map(function(x){return x.v}));if(!r||r.cl<0||a.length<4)return null;
  return{cl:r.cl,txt:'When '+esc(lab)+', your moments are '+(r.cl===0?'about the same as at other times':'<b>'+feel(r.d)+'</b> than at other times')+'<span class="jh-meta"><span class="jh-cl">'+(r.cl===2?"clear":r.cl===1?"possible":"no clear difference")+'</span>'+plural(a.length,"moment","moments")+'</span>'}}
+function qTitle(id){var t=TRS().filter(function(x){return x.id===id})[0];return t?t.w:""}
+function chipsHtml(){var mine=qs();return'<div class="jh-chips" role="group" aria-label="Questions you want to understand">'+TRS().map(function(t){return'<button type="button" data-qid="'+t.id+'" aria-pressed="'+(mine.indexOf(t.id)>-1)+'">'+esc(t.w)+'</button>'}).join("")+'</div>'}
+function wireChips(box,redraw){box.querySelectorAll("[data-qid]").forEach(function(b){b.addEventListener("click",function(){var l=qs(),id=b.dataset.qid,i=l.indexOf(id);if(i>-1)l.splice(i,1);else l.push(id);sv("tmm-qs",l);
+ if(window.TMM_CI)window.TMM_CI.refresh();redraw();followDraw();qDraw();var nb=box.querySelector('[data-qid="'+id+'"]');if(nb)nb.focus()})})}
+/* Today: what you follow, in one line; change it right here */
+var fOpen=false;
+function followDraw(){var box=$("jh-follow");if(!box||!TRS().length)return;var mine=qs();
+ var h='<p class="jh-fl1"><span class="jh-k" style="display:inline;margin:0 8px 0 0">You follow</span>'+(mine.length?mine.map(function(id){return'<b class="jh-fq">'+esc(qTitle(id))+'</b>'}).join(" "):'<span class="jh-mut">nothing in particular. Pick a question if you want your notes to answer it.</span>')+
+  ' <button type="button" class="jh-more" id="jh-fch" aria-expanded="'+fOpen+'">'+(fOpen?"Done":mine.length?"Change":"Choose a question")+'</button></p>';
+ if(fOpen)h+=chipsHtml()+'<p class="jh-sub" style="margin:-4px 0 0">Optional. What you follow is offered first when you note, and answered in What your notes show.</p>';
+ box.innerHTML=h;$("jh-fch").addEventListener("click",function(){fOpen=!fOpen;followDraw();var b=$("jh-fch");if(b)b.focus()});if(fOpen)wireChips(box,followDraw)}
+/* What your notes show: one card per question you follow */
+var qOpen=false;
 function qDraw(){var box=$("jh-qs-box");if(!box)return;var all=TRS(),mine=qs(),M=moments(),cur=window.TMM_NEXT?window.TMM_NEXT.state().cur:null;
  if(!all.length){box.innerHTML="";return}
  var h='';
- if(qOpen||!mine.length){h+=(mine.length||qOpen)?'':'<p class="jh-sub" style="margin:0 0 10px">Is there something you would like to understand? Pick any, or none. You can change them any time.</p>';
-  h+='<div class="jh-chips" role="group" aria-label="Questions you want to understand">'+all.map(function(t){return'<button type="button" data-qid="'+t.id+'" aria-pressed="'+(mine.indexOf(t.id)>-1)+'">'+esc(t.w)+'</button>'}).join("")+'</div>';
-  if(mine.length)h+='<p style="margin:0 0 14px"><button type="button" class="jh-more" id="jh-qdone">Done</button></p>'}
+ if(!mine.length&&!qOpen){box.innerHTML='<p class="jh-sub" style="margin:0">Want your notes to answer something specific, like <i>why do I sleep badly?</i> <button type="button" class="jh-more" id="jh-qedit">Choose a question</button></p>';$("jh-qedit").addEventListener("click",function(){qOpen=true;qDraw();var f=box.querySelector("[data-qid]");if(f)f.focus()});return}
+ h+='<h3 style="margin:0 0 10px;font-size:1.3rem">What you wanted to understand</h3>';
+ if(qOpen)h+=chipsHtml()+'<p style="margin:0 0 14px"><button type="button" class="jh-more" id="jh-qdone">Done</button></p>';
  if(mine.length){h+='<div class="jh-qs">'+mine.map(function(id){var t=all.filter(function(x){return x.id===id})[0];if(!t)return"";
-   var found=(t.agree||[]).map(function(sg){return signal(sg,M)}).filter(Boolean).sort(function(a,b){return b.cl-a.cl}).slice(0,2);
+   var sigs=(t.agree||[]).slice();((window.TMM_QTAGS||{})[id]||[]).forEach(function(g){if(sigs.indexOf("tag:"+g)<0)sigs.push("tag:"+g)});
+   var found=sigs.map(function(sg){return signal(sg,M)}).filter(Boolean).sort(function(a,b){return b.cl-a.cl}).slice(0,2);
    var stepTxt=cur?'<a href="#try">Your step now: '+esc(cur.plan||cur.t)+' →</a>':'<a href="#try" data-qask="'+t.id+'">Find a small step for this →</a>';
-   return'<div class="jh-q"><h4>'+esc(t.w)+'</h4><dl><div><dt>In your notes</dt><dd>'+(found.length?found.map(function(f){return'<span class="jh-fl">'+f.txt+'</span>'}).join(""):(M.length?'Nothing to compare yet. Check-ins that say where you are and what you are doing fill this in.':'Your first check-in starts this.'))+'</dd></div>'+
+   return'<div class="jh-q"><h4>'+esc(t.w)+'</h4><dl><div><dt>In your notes</dt><dd>'+(found.length?found.map(function(f){return'<span class="jh-fl">'+f.txt+'</span>'}).join(""):(M.length?'Nothing to compare yet. Check-ins that say where you are, what you are doing and what it is about fill this in.':'Your first check-in starts this.'))+'</dd></div>'+
     '<div><dt>What helps most people</dt><dd>'+esc(cap1(t.s.t))+(t.s.door?' · <a href="door/'+esc(t.s.door)+'.html">the research</a>':'')+'</dd></div>'+
     '<div><dt>Your step</dt><dd>'+stepTxt+'</dd></div></dl>'+(t.safe?'<p class="safe">'+esc(t.safe)+'</p>':'')+'</div>'}).join("")+'</div>';
-  if(!qOpen)h+='<p style="margin:0 0 6px"><button type="button" class="jh-more" id="jh-qedit">Change my questions</button></p>'}
- box.innerHTML=h;
- box.querySelectorAll("[data-qid]").forEach(function(b){b.addEventListener("click",function(){var l=qs(),id=b.dataset.qid,i=l.indexOf(id);if(i>-1)l.splice(i,1);else l.push(id);sv("tmm-qs",l);qOpen=true;qDraw();var nb=box.querySelector('[data-qid="'+id+'"]');if(nb)nb.focus()})});
- var d=$("jh-qdone");if(d)d.addEventListener("click",function(){qOpen=false;qDraw();var f=box.querySelector(".jh-q h4");if(f){f.tabIndex=-1;f.focus()}});
+  if(!qOpen)h+='<p style="margin:0"><button type="button" class="jh-more" id="jh-qedit">Change my questions</button></p>'}
+ box.innerHTML=h;wireChips(box,qDraw);
+ var d=$("jh-qdone");if(d)d.addEventListener("click",function(){qOpen=false;qDraw();var f=box.querySelector(".jh-q h4")||box.querySelector("button");if(f){if(f.tagName==="H4")f.tabIndex=-1;f.focus()}});
  var e=$("jh-qedit");if(e)e.addEventListener("click",function(){qOpen=true;qDraw();var f=box.querySelector("[data-qid]");if(f)f.focus()});
  box.querySelectorAll("[data-qask]").forEach(function(a){a.addEventListener("click",function(){if(window.TMM_NEXT)window.TMM_NEXT.ask(a.dataset.qask)})})}
 
-/* what you have found: the clearest of your own if-then patterns, in plain words */
-function foundDraw(){var box=$("jh-found");if(!box)return;var M=moments();
- if(M.length<10){box.innerHTML='<p class="jh-empty">'+(M.length?'After about ten check-ins that say where you are and what you are doing, what stands out for you appears here. You have '+M.length+'.':'What stands out for you appears here after about ten check-ins. Your first one is just above.')+'</p>';return}
- var sg=H.mineSig().slice(0,3);
- if(!sg.length){box.innerHTML='<p class="jh-empty">Nothing stands out yet. That is an answer too: so far, your moments feel much the same across places, people and times.</p>';return}
- box.innerHTML='<ul class="jh-found">'+sg.map(function(o){var up=o.c.d>0;return'<li class="'+(up?"up":"dn")+'"><span class="ar" aria-hidden="true">'+(up?"↑":"↓")+'</span><span><b>If '+esc(H.phr(o.k,o.v))+'</b>, your moments tend to be '+(up?"better":"harder")+' than usual.<span class="jh-meta"><span class="jh-cl">'+(o.c.cl===2?"clear":"possible")+'</span>'+plural(o.c.n,"moment","moments")+'</span></span></li>'}).join("")+'</ul><p style="margin:10px 0 0"><a class="jh-more" href="#patterns">Everything that affects you →</a></p>'}
-
 /* every part of the journal, with what is new in it */
+function lastSeen(){var t=ld("tmm-seen",0);return typeof t==="number"?t:0}
+function newDraw(){var box=$("jh-new");if(!box)return;var seen=lastSeen(),n=S.all().filter(function(x){return x.t>seen}).length+S.good().filter(function(x){return x.t>seen}).length;
+ box.innerHTML=!n?"":seen?plural(n,"new note","new notes")+' since you last looked at what they show. <a href="#space">See what they show →</a>':'You have '+plural(n,"note","notes")+'. <a href="#space">See what they show →</a>'}
 function parts(){var M=moments(),now=Date.now(),ex=active(),sig=M.length>=10?H.mineSig():[],set=function(id,t){var e=$(id);if(e)e.textContent=t};
- set("pt-space",M.length?plural(M.length,"moment","moments")+", by place, people and time":"When and where you feel better");
- set("pt-patterns",M.length<10?(M.length?"From about ten check-ins ("+M.length+" so far)":"Your own if-then patterns"):sig.length?plural(sig.length,"pattern","patterns")+" so far":"Nothing stands out yet");
- var nx=window.TMM_NEXT&&window.TMM_NEXT.state().cur;set("pt-try",nx?"Your step: "+(nx.plan||nx.t).toLowerCase():ex&&ex.start>now?"Starts "+fmtDay(ex.start)+": "+ex.title.toLowerCase():ex?"Day "+Math.min(ex.days,Math.round((d0(now)-d0(ex.start))/DAY)+1)+" of "+ex.days+": "+ex.title.toLowerCase():"One small change, tested for a week");
- var rv=ld("tmm-review",[]),last=Array.isArray(rv)&&rv.length?rv[rv.length-1]:null;set("pt-week",last&&now-last.t<7*DAY?"Looked back "+fmtDay(last.t):"Look back in two minutes");
+ set("pt-space",M.length<10?(M.length?plural(M.length,"moment","moments")+"; patterns from about ten":"When, where and with whom you feel better"):sig.length?plural(sig.length,"clear or possible pattern","clear or possible patterns"):"Nothing stands out yet");
+ var nx=window.TMM_NEXT&&window.TMM_NEXT.state().cur;set("pt-try",nx?(now>=nx.review?"The week is over: say how it went":"Running: "+(nx.plan||nx.t).toLowerCase()):"One small change, tested for a week");
+ var rv=ld("tmm-review",[]),last=Array.isArray(rv)&&rv.length?rv[rv.length-1]:null;set("pt-week",last&&now-last.t<7*DAY?"Looked back "+fmtDay(last.t):"Two minutes, once a week");
  var mp=ld("tmm-map",[]),lm=Array.isArray(mp)?mp.filter(function(x){return x&&typeof x.d==="number"}).slice(-1)[0]:null;set("pt-needs",lm?"Last scored "+fmtDay(lm.d):"Your fourteen needs, scored by you");
  set("pt-cycle",S.cyOn()?(S.starts().length?"On · "+plural(S.starts().length,"start","starts")+" noted":"On · add the day your last period began"):"Optional, off until you choose");
  var mk=S.marks().length;set("pt-life",mk?plural(mk,"change","changes")+" marked":"Mark a change; read your older notes");
  var n=S.all().length+S.others().length;set("pt-entries",n?plural(n,"entry","entries"):"Everything you keep, in one list");
- set("pt-data","Back up, move or delete");}
-function home(){nowDraw();backDraw();qDraw();foundDraw();parts()}
+ set("pt-data","Back up, reminder, delete");newDraw()}
+function home(){nowDraw();backDraw();followDraw();qDraw();parts()}
 
 /* ---------------- experiments ---------------- */
 function exps(){var l=ld("tmm-exp",[]);return Array.isArray(l)?l.filter(function(x){return x&&typeof x==="object"&&typeof x.start==="number"}):[]}
@@ -256,30 +268,36 @@ function resText(r){var h="";
  if(r.bef)h+='<p style="margin:0">These days against the two weeks before: <b>'+feel(r.bef.d)+'</b>.'+H.clar(r.bef)+'</p>';
  return h}
 function expDraw(){var box=$("jl-exp"),ex=active(),now=Date.now();
- if(ex){var st=d0(ex.start),did=didDays(ex),h='<h3>'+esc(ex.title)+'</h3>'+(ex.door?'<p class="jl-cap" style="margin:0 0 6px">From <a href="door/'+ex.door+'.html">'+esc(DN[ex.door]||ex.door)+'</a>.</p>':"");
-  h+='<div class="jl-days" aria-label="Days of the experiment">';for(var i=0;i<ex.days;i++){var t=addD(st,i),c=did[t]?"did":"";if(t>d0(now))c+=" fut";if(t===d0(now))c+=" tdy";
+ if(ex){var st=d0(ex.start),did=didDays(ex),h='<h3>How it is going</h3><p class="jl-cap" style="margin:0 0 8px">'+esc(ex.title)+(ex.door?' · from <a href="door/'+ex.door+'.html">'+esc(DN[ex.door]||ex.door)+'</a>':"")+'</p>';
+  h+='<div class="jl-days" aria-label="Days of this step">';for(var i=0;i<ex.days;i++){var t=addD(st,i),c=did[t]?"did":"";if(t>d0(now))c+=" fut";if(t===d0(now))c+=" tdy";
    h+='<div class="'+c+'">'+new Date(t).toLocaleDateString(undefined,{weekday:"short"})+'<b>'+(did[t]?"✓":new Date(t).getDate())+'</b></div>'}h+='</div>';
-  var td=!!did[d0(now)],manual=(ex.did||[]).some(function(t){return d0(t)===d0(now)});
-  h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="jl-btn" id="ex-did"'+((td&&!manual)||d0(now)<st?" disabled":"")+'>'+(d0(now)<st?"Starts "+fmtDay(st):manual?"Undo today":td?"Counted today ✓":"I did it today")+'</button><button type="button" class="jl-btn ghost" id="ex-end">End and keep the result</button></div>';
   if(ex.m)h+='<p class="jl-cap">Days also count by themselves when a check-in says '+Object.keys(ex.m).map(function(k){return"“"+esc(H.lab(k,ex.m[k]))+"”"}).join(" and ")+'.</p>';
-  h+='<div class="jl-res">'+resText(result(ex))+'</div><p class="jl-cap">Check in on days you do it and on days you do not: the comparison needs both. One week is short; if it seems to help, try another week.</p>';
+  h+='<div class="jl-res">'+resText(result(ex))+'</div><p class="jl-cap">Tick the days you do it in Your step, above. Check in on days you do it and on days you do not: the comparison needs both. One week is short; if it seems to help, try another week.</p>';
   box.innerHTML=h;
-  $("ex-did").addEventListener("click",function(){var l=(ex.did||[]).filter(function(t){return d0(t)!==d0(Date.now())});if(!manual)l.push(Date.now());setExp(ex.id,{did:l});all()});
-  $("ex-end").addEventListener("click",function(){var b=$("ex-end");if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap again to end it";return}var r=result(ex);setExp(ex.id,{end:Date.now(),res:{days:r.days,inn:r.inn,bef:r.bef,n:r.n}});all()});
-  if(d0(now)>=addD(st,ex.days)){box.insertAdjacentHTML("afterbegin",'<p class="jl-res" style="background:#E4EBDC;margin:0 0 12px"><b>The week is over.</b> Read the result below, then end it to keep it in your history.</p>')}
  }else{var sig=H.mineSig().filter(function(o){return o.c.d>0&&["p","w","d","l"].indexOf(o.k)>-1}).slice(0,3);
-  var h='<h3>Try one change for a week</h3><p class="jl-cap" style="margin:0 0 4px">Pick one. Each day you do it, tick it. The journal then compares your check-ins on days you did it with days you did not.</p><ul class="jl-pre">';
+  var h='<h3>Or choose a step yourself</h3><p class="jl-cap" style="margin:0 0 4px">Pick one, or write your own. It becomes your step: tick the days you do it, and the journal compares your check-ins on those days with the others.</p><ul class="jl-pre">';
   sig.forEach(function(o){var m={};m[o.k]=o.v;h+='<li><button type="button" data-t="'+esc("More moments when "+H.phr(o.k,o.v))+'" data-m=\''+JSON.stringify(m)+'\'><span class="tag you">From your notes</span>More moments when '+esc(H.phr(o.k,o.v))+'</button></li>'});
   PRE.forEach(function(p,i){h+='<li><button type="button" data-i="'+i+'"><span class="tag">'+(p[0]?esc(DN[p[0]]||""):"Everyday")+'</span>'+esc(p[1])+'</button></li>'});
   h+='</ul><div class="jl-f"><label for="ex-own">Or your own</label><input id="ex-own" maxlength="80" placeholder="For example: lunch away from my desk"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="jl-btn" id="ex-go">Start this for 7 days</button><label class="jl-cap" style="margin:0"><input type="checkbox" id="ex-14"> Two weeks instead</label></div></div>';
   box.innerHTML=h;
-  var start=function(title,door,m){var l=exps();l.push({id:"x"+Date.now().toString(36),title:title,door:door||null,m:m||null,start:Date.now(),days:$("ex-14")&&$("ex-14").checked?14:7,did:[]});sv("tmm-exp",l);all();$("try").scrollIntoView({behavior:"smooth",block:"start"})};
+  var start=function(title,door,m){var ok=window.TMM_NEXT&&window.TMM_NEXT.own(title,door,m,$("ex-14")&&$("ex-14").checked?14:7);all();if(ok){var nx=$("jl-nx");if(nx)nx.scrollIntoView({behavior:"smooth",block:"start"})}};
   box.querySelectorAll(".jl-pre button").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.i!=null){var p=PRE[+b.dataset.i];start(p[1],p[0],p[2])}else start(b.dataset.t,null,JSON.parse(b.dataset.m))})});
   $("ex-go").addEventListener("click",function(){var t=$("ex-own").value.trim();if(!t){$("ex-own").focus();return}start(t)})}
  var past=exps().filter(function(x){return x.end}).reverse(),hb=$("jl-exh");
- hb.innerHTML=past.length?'<ul class="jl-hist">'+past.map(function(x){var r=x.res||{};return'<li><b>'+esc(x.title)+'</b><small>'+fmtDay(x.start)+' – '+fmtDay(x.end)+' · done on '+(r.days||0)+' day'+(r.days===1?"":"s")+'</small>'+(r.inn?'<span>Days you did it felt <b>'+feel(r.inn.d)+'</b>.'+H.clar(r.inn)+'</span>':'<span>Not enough check-ins to compare.</span>')+'</li>'}).join("")+'</ul>':'<p class="jl-empty">Your finished experiments will be listed here, with what you found.</p>'}
+ hb.innerHTML=past.length?'<ul class="jl-hist">'+past.map(function(x){var r=x.res||{};return'<li><b>'+esc(x.title)+'</b><small>'+fmtDay(x.start)+' – '+fmtDay(x.end)+' · done on '+(r.days||0)+' day'+(r.days===1?"":"s")+'</small>'+(r.inn?'<span>Days you did it felt <b>'+feel(r.inn.d)+'</b>.'+H.clar(r.inn)+'</span>':'<span>Not enough check-ins to compare.</span>')+'</li>'}).join("")+'</ul>':'<p class="jl-empty">The steps you finish will be listed here, with what you found.</p>'}
 
 /* ---------------- your week ---------------- */
+/* the step, seen from the week: how it went, and what you do next. Deciding here closes the loop */
+function stepBlock(){var NX=window.TMM_NEXT,s=NX?NX.state():null,cu=s&&s.cur,now=Date.now(),h='<div class="jl-stepw"><p class="jh-k" style="margin:0 0 6px">Your step this week</p>';
+ if(cu){var ex=exps().filter(function(x){return x.id===cu.exp})[0],r=ex?result(ex):null,due=now>=cu.review;
+  h+='<b class="t">'+esc(cu.plan||cu.t)+'</b>'+(r?'<p style="margin:6px 0 0">Done on '+plural(r.days,"day","days")+' so far.</p>'+resText(r):'');
+  if(due)h+='<p style="margin:10px 0 6px"><b>The week is over. What next?</b></p><div class="nx-res"><button type="button" class="jl-btn" data-wres="habit">It helped: keep it as a habit</button><button type="button" class="jl-btn ghost" data-wres="unsure">Not sure</button><button type="button" class="jl-btn ghost" data-wres="no">It did not help: try another</button></div>';
+  else h+='<p style="margin:8px 0 0"><a href="#try">Tick today, or see the details →</a></p>'}
+ else{var last=s&&s.hist&&s.hist.length?s.hist[s.hist.length-1]:null;
+  if(last&&now-last.t<8*DAY)h+='<b class="t">'+esc(last.title||"Your last step")+'</b><p style="margin:6px 0 0">You said: '+esc({yes:"it helped",unsure:"not sure",no:"it did not help",stopped:"you stopped it"}[last.res]||last.res)+'. <a href="#try">Choose your next step →</a></p>';
+  else h+='<p style="margin:0">No step running. One small change, tested for a week, is how your notes turn into something you can feel. <a href="#try">Choose a small step →</a></p>'}
+ return h+'</div>'}
+
 function weekDraw(){var M=moments(),now=Date.now(),a=M.filter(function(x){return x.t>now-7*DAY}),b=M.filter(function(x){return x.t<=now-7*DAY&&x.t>now-14*DAY}),box=$("jl-week");
  if(!a.length){box.innerHTML='<p class="jl-empty">Your weekly look back appears after your first check-in. Come back here once a week: it takes two minutes.</p>';return}
  var pa=a.filter(function(x){return x.v>.05}).length,pb=b.filter(function(x){return x.v>.05}).length,days={};a.forEach(function(x){days[d0(x.t)]=1});
@@ -290,14 +308,15 @@ function weekDraw(){var M=moments(),now=Date.now(),a=M.filter(function(x){return
  var gm=S.good().filter(function(g){return g.t>now-7*DAY}).length;h+='<p class="jl-cap" style="margin:-4px 0 12px">Good moments you kept this week: <b>'+gm+'</b>.</p>';
  var hi=a.slice().sort(function(x,y){return y.v-x.v})[0],lo=a.slice().sort(function(x,y){return x.v-y.v})[0];
  var ctx=function(x){var c=x.c,p=[];["p","w","d"].forEach(function(k){if(c[k])p.push(H.lab(k,c[k]).toLowerCase())});return p.length?" · "+esc(p.join(", ")):""};
- h+='<div class="jl-2"><div class="jl-mo"><small>Brightest moment</small><b>'+esc(hi.w||"A moment")+'</b> · '+fmtDay(hi.t)+ctx(hi)+'</div>'+(lo.v<0?'<div class="jl-mo"><small>Heaviest moment</small><b>'+esc(lo.w||"A moment")+'</b> · '+fmtDay(lo.t)+ctx(lo)+'</div>':'<div class="jl-mo"><small>Heaviest moment</small>None of your check-ins this week felt unpleasant.</div>')+'</div>';
+ h+='<div class="jl-2"><div class="jl-mo"><small>Best moment</small><b>'+esc(hi.w||"A moment")+'</b> · '+fmtDay(hi.t)+ctx(hi)+'</div>'+(lo.v<0?'<div class="jl-mo"><small>Hardest moment</small><b>'+esc(lo.w||"A moment")+'</b> · '+fmtDay(lo.t)+ctx(lo)+'</div>':'<div class="jl-mo"><small>Hardest moment</small>None of your check-ins this week felt unpleasant.</div>')+'</div>';
  var by={};a.forEach(function(x){["p","w","d"].forEach(function(k){if(x.c[k]){var key=k+":"+x.c[k];(by[key]=by[key]||[]).push(x.v)}})});
  var best=Object.keys(by).filter(function(k){return by[k].length>=2}).sort(function(p,q){return mean(by[q])-mean(by[p])});
- if(best.length>1)h+='<p style="margin:4px 0 0">This week, your brighter check-ins came most with <b>'+esc(H.lab.apply(null,best[0].split(":")))+'</b>, and the heavier ones with <b>'+esc(H.lab.apply(null,best[best.length-1].split(":")))+'</b>.</p>';
- var ex=active();if(ex)h+='<p style="margin:8px 0 0">Your experiment: <b>'+esc(ex.title)+'</b>, done on '+Object.keys(didDays(ex)).length+' day(s) so far. <a href="#try">See it →</a></p>';
+ if(best.length>1)h+='<p style="margin:4px 0 0">This week, your better check-ins came most with <b>'+esc(H.lab.apply(null,best[0].split(":")))+'</b>, and the harder ones with <b>'+esc(H.lab.apply(null,best[best.length-1].split(":")))+'</b>.</p>';
+ h+=stepBlock();
  h+='<div class="jl-f" style="margin-top:16px"><label for="rv-keep">One thing to keep</label><input id="rv-keep" maxlength="140" placeholder="What went well, that you want more of"><label for="rv-chg">One thing to change next week</label><input id="rv-chg" maxlength="140" placeholder="Small and concrete is best"><label class="jl-cap" style="margin:0"><input type="checkbox" id="rv-plan" checked> Add the change to my plans</label><div><button type="button" class="jl-btn" id="rv-save">Save this week’s review</button> <span class="jl-cap" id="rv-msg" role="status"></span></div></div>';
  var rv=ld("tmm-review",[]).slice(-4).reverse();if(rv.length)h+='<p class="k" style="font:700 .7rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#6F8C67;margin:18px 0 6px">Your last reviews</p><ul class="jl-hist">'+rv.map(function(r){return'<li><small>'+fmtDay(r.t)+'</small>'+(r.keep?'Keep: <b>'+esc(r.keep)+'</b><br>':"")+(r.change?'Change: <b>'+esc(r.change)+'</b>':"")+'</li>'}).join("")+'</ul>';
  box.innerHTML=h;
+ box.querySelectorAll("[data-wres]").forEach(function(b){b.addEventListener("click",function(){var r=b.dataset.wres;if(window.TMM_NEXT)window.TMM_NEXT.finish(r);all();if(r!=="unsure"){try{history.pushState(null,"","#try")}catch(x){}tab("try","always")}})});
  $("rv-save").addEventListener("click",function(){var k=$("rv-keep").value.trim(),c=$("rv-chg").value.trim();if(!k&&!c){$("rv-msg").textContent="Write at least one line.";return}
   var l=ld("tmm-review",[]);l.push({id:"r"+Date.now().toString(36),t:Date.now(),keep:k,change:c});sv("tmm-review",l.slice(-104));if(c&&$("rv-plan").checked)S.addPlan({text:c,when:"next week",src:"review",done:false});
   all();$("rv-msg").textContent="Saved."})}
@@ -324,13 +343,15 @@ var tl=$("jr-tl");if(tl)tl.addEventListener("click",function(ev){var b=ev.target
  li.querySelector(mood?'[data-f=w]':'[data-f=note]').focus()});
 
 /* ---------------- one part at a time: the tabs ---------------- */
-var TABS=["today","space","patterns","life","cycle","needs","try","week","entries","data"],links=[].slice.call(document.querySelectorAll(".jl-sub a"));
-var ALIAS={experiments:"try",experiment:"try",next:"try",step:"try",review:"week",plans:"today",checkin:"today",harmony:"space",calendar:"space",signature:"patterns",map:"needs",backup:"data",privacy:"data",good:"patterns",timeline:"entries"};
-function tab(id,scroll){if(ALIAS[id])id=ALIAS[id];if(id==="why")id="data";if(TABS.indexOf(id)<0)id="today";
+var TABS=["today","space","try","week","needs","cycle","life","entries","data"],links=[].slice.call(document.querySelectorAll(".jl-sub a"));
+var ALIAS={experiments:"try",experiment:"try",next:"try",step:"try",review:"week",plans:"today",checkin:"today",harmony:"space",calendar:"space",signature:"space",map:"needs",backup:"data",privacy:"data",good:"space",patterns:"space",see:"space",notes:"space",timeline:"entries"};
+var SUB={patterns:"jl-affects",signature:"jl-affects",good:"jl-good"};
+function tab(id,scroll){var want=id;if(ALIAS[id])id=ALIAS[id];if(id==="why")id="data";if(TABS.indexOf(id)<0)id="today";
  TABS.concat(["why"]).forEach(function(t){var el=$(t);if(el)el.hidden=!(t===id||(id==="data"&&t==="why"))});
  links.forEach(function(a){var on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  [].forEach.call(document.querySelectorAll("#"+id+" .rv"),function(e){e.classList.add("in")});
- if(id==="space"&&H)setTimeout(H.load,0);
+ if(id==="space"){if(H)setTimeout(H.load,0);setTimeout(function(){sv("tmm-seen",Date.now());newDraw()},1500)}
+ if(SUB[want]&&$(SUB[want]))setTimeout(function(){$(SUB[want]).scrollIntoView({behavior:"smooth",block:"start"})},scroll?450:120);
  if(scroll){var bar=document.querySelector(".jl-sub");if(bar){var y=bar.getBoundingClientRect().top+scrollY;if(scrollY>y||scroll==="always")scrollTo({top:Math.max(0,y-4),behavior:"smooth"})}}}
 function fromHash(sc){var h=decodeURIComponent(location.hash.slice(1));tab(h||"today",sc)}
 window.addEventListener("hashchange",function(){fromHash("always")});
@@ -353,19 +374,22 @@ def build():
          '<p class="hmeta">No account · No streaks · It stays on this device</p></div>'
          f'<div class="art">{SB.art_journal()}</div></div>{{WAVE}}</section>\n')
     sub = ('<nav class="jl-sub" aria-label="Parts of your journal"><div class="wrap">'
-           + "".join(f'<a href="#{i}">{t}</a>' for i, t in (("today", "Today"), ("space", "When you feel better"), ("patterns", "What affects you"), ("try", "Try a small step"), ("week", "Weekly look back"),
-                                                              ("needs", "Your needs"), ("cycle", "Menstrual cycle"), ("life", "Life changes"), ("entries", "All entries"), ("data", "Backup and settings")))
-           + '</div></nav>').replace('<a href="#cycle">', '<a href="#cycle" id="jl-tabcyc" hidden>')
-    today = ('<div class="jh-back" id="jh-back" role="status" hidden></div><div class="jh-now" id="jh-now" hidden></div>' + CB.QUICK_HTML + '<div class="jr-grid">'
+           + "".join(f'<a href="#{i}"><i>{n}</i>{t}</a>' for i, n, t in (("today", "1", "Today"), ("space", "2", "What your notes show"), ("try", "3", "Your step"), ("week", "4", "Weekly look back")))
+           + '<span class="jl-sep" aria-hidden="true">More</span>'
+           + "".join(f'<a class="jl-2nd" href="#{i}">{t}</a>' for i, t in (("needs", "Your needs"), ("cycle", "Menstrual cycle"), ("life", "Life changes"), ("entries", "All entries"), ("data", "Backup and settings")))
+           + '</div></nav>').replace('<a class="jl-2nd" href="#cycle">', '<a class="jl-2nd" href="#cycle" id="jl-tabcyc" hidden>')
+    today = ('<div class="jh-back" id="jh-back" role="status" hidden></div><div class="jh-now" id="jh-now" hidden></div><div class="jh-follow" id="jh-follow"></div>' + CB.QUICK_HTML + '<div class="jr-grid">'
              '<div class="jr-card rv" id="jr-ci"></div>'
-             '<div style="display:grid;gap:22px">' + NS.MINI + '<div class="jr-card rv"><h3>Your plans</h3><p class="s">From your next step, your sessions and your weekly reviews. Tick them off when done.</p><ul class="jr-plans" id="jr-plans"></ul></div>'
+             '<div style="display:grid;gap:22px">' + NS.MINI + '<div class="jr-card rv"><h3>Your plans</h3><p class="s">From your step, your sessions and your weekly look back. Tick them off when done.</p><ul class="jr-plans" id="jr-plans"></ul></div>'
              '<div class="jr-card rv"><h3>Guided 10-minute sessions</h3><p class="s">A guided session that ends with one small plan.</p>'
              '<div style="display:grid;gap:8px"><a class="ci-next soft" href="session/flat.html"><b style="font-size:1.15rem">When everything feels flat</b></a><a class="ci-next soft" href="session/tense.html"><b style="font-size:1.15rem">When your mind won\'t settle</b></a><a class="ci-next soft" href="session/lonely.html"><b style="font-size:1.15rem">When you feel alone</b></a></div></div></div></div>'
-             + '<div class="jh-sec"><h3>What your notes show</h3><p class="jh-sub">From your own notes. Nothing here is a diagnosis; it is what your moments show so far.</p><div id="jh-qs-box"></div><div id="jh-found"></div></div>''<nav class="jh-sec" aria-label="Every part of your journal"><h3>Everything in your journal</h3><p class="jh-sub">Every part, one tap away. Use any of it, or none.</p><div class="jh-parts"><a href="#space"><b>When you feel better</b><span id="pt-space"></span></a><a href="#patterns"><b>What affects you</b><span id="pt-patterns"></span></a><a href="#try"><b>Try a small step</b><span id="pt-try"></span></a><a href="#week"><b>Weekly look back</b><span id="pt-week"></span></a><a href="#needs"><b>Your needs</b><span id="pt-needs"></span></a><a href="#cycle"><b>Menstrual cycle</b><span id="pt-cycle"></span></a><a href="#life"><b>Life changes</b><span id="pt-life"></span></a><a href="#entries"><b>All entries</b><span id="pt-entries"></span></a><a href="#data"><b>Backup and settings</b><span id="pt-data"></span></a><a href="#why"><b>The research and its limits</b><span>What studies show, and what they cannot</span></a></div></nav>')
+             + '<p class="jh-new" id="jh-new"></p>'
+             '<nav class="jh-sec" aria-label="Every part of your journal"><h3>Your journal, step by step</h3><p class="jh-sub">You note here. Then you see what your notes show, try one small step, and look back once a week. Jump to any part, any time.</p><div class="jh-parts jh-main"><a class="main" href="#space"><b>2 · What your notes show</b><span id="pt-space"></span></a><a class="main" href="#try"><b>3 · Your step</b><span id="pt-try"></span></a><a class="main" href="#week"><b>4 · Weekly look back</b><span id="pt-week"></span></a></div>'
+             '<h4 class="jh-k" style="margin:20px 0 8px">More</h4><div class="jh-parts"><a href="#needs"><b>Your needs</b><span id="pt-needs"></span></a><a href="#cycle"><b>Menstrual cycle</b><span id="pt-cycle"></span></a><a href="#life"><b>Life changes</b><span id="pt-life"></span></a><a href="#entries"><b>All entries</b><span id="pt-entries"></span></a><a href="#data"><b>Backup and settings</b><span id="pt-data"></span></a><a href="#why"><b>The research and its limits</b><span>What studies show, and what they cannot</span></a></div></nav>'
+             '<p class="jl-next"><a href="#space">Next: what your notes show →</a></p>')
     space_inner = (f'<div class="hs" id="hs">{HB.CSS}'
                    '<div class="jl-card" id="hs-none" hidden><h3 style="margin-top:0">This fills in as you check in</h3><p>Each moment you note becomes a dot in your day, and every place, person and activity gets a row that shows whether those moments feel better or harder than your usual. After a few check-ins you will see where, when and with whom you feel better.</p><p style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0"><a class="ci-next" href="#today">Note how you are now</a><button type="button" class="ci-next soft" data-src="ex">See a made-up example</button></p></div><div id="hs-body"><div class="hs-src" style="margin:0 0 6px"><button type="button" data-src="mine" aria-pressed="true">My moments (<span id="hs-nm">0</span>)</button><button type="button" data-src="ex" aria-pressed="false">A made-up example</button></div><p class="hs-ban" id="hs-ban"></p>'
-                   '<p class="hs-lead" id="hs-lead" aria-live="polite"></p>'
-                   '<div class="hs-day" id="hs-day"><div class="hs-dh"><h3>Your day</h3><div class="hs-dk"><span><i class="d"></i>A moment: higher is more pleasant, bigger is more energy</span><span><i class="l1"></i>Your usual</span><span id="hs-lgt" hidden><i class="l2"></i>The moments you picked</span></div></div>'
+                                      '<div class="hs-day" id="hs-day"><div class="hs-dh"><h3>Your day</h3><div class="hs-dk"><span><i class="d"></i>A moment: higher is more pleasant, bigger is more energy</span><span><i class="l1"></i>Your usual</span><span id="hs-lgt" hidden><i class="l2"></i>The moments you picked</span></div></div>'
                    '<svg class="hs-svg" id="hs-svg" role="img" aria-label="Your moments across the hours of the day"></svg></div>'
                    '<div class="hs-grid2"><div class="hs-f" id="hs-f"></div><aside class="hs-p hs-card" id="hs-p" aria-live="polite"></aside></div><div class="hs-bar" id="hs-bar" role="status" hidden></div>'
                    '<div id="hs-home" hidden><h3>How to read it</h3>'
@@ -377,13 +401,13 @@ def build():
                    '<div class="jr-grid"><div class="jr-card rv"><div class="jr-cal" id="jr-cal"></div><div class="jr-legend"><span><i style="background:#D9A53A"></i>Pleasant, more energy</span><span><i style="background:#6FA07E"></i>Pleasant, calmer</span><span><i style="background:#C9674A"></i>Unpleasant, more energy</span><span><i style="background:#5B6FA6"></i>Unpleasant, low energy</span></div><p class="sp-small" id="jr-calc" style="margin:8px 0 0"></p></div>'
                    '<div style="display:grid;gap:22px"><div class="jr-card rv"><h3>The last two weeks</h3><p class="s">How your check-ins were spread.</p><div class="jr-q" id="jr-mix"></div></div>'
                    '<div class="jr-card rv"><h3>Your words</h3><p class="s" id="jr-wn"></p><div class="jr-wc" id="jr-wc"></div><p class="jr-cav">People who name their feelings more precisely tend to cope better. More varied words is a good sign, not a score.</p></div></div></div></div></div>')
-    patterns = ('<div class="jl-card rv" id="hs-sig"></div><div id="hs-more"><p class="jl-cap">A pattern is called clear only when it stands out from your own usual by about twice its own noise, over at least four moments. Tap one to see those moments in your day.</p>'
-                '<h3 style="margin:30px 0 8px;font-size:1.25rem">What came after hard moments</h3><div class="jl-card rv" id="hs-ch"></div>'
+    patterns = ('<div id="jl-affects"><h3 style="margin:40px 0 4px;font-size:1.45rem">What affects you</h3><p class="jl-cap" style="margin:0 0 4px">Not “I am an anxious person”, but “if this, then that”: people are steady in their own if-then patterns, even when their averages look alike. A difference is called clear only when it stands out from your own usual by about twice its own noise, over at least four moments.</p><div id="hs-more">'
+                '<h3 style="margin:26px 0 8px;font-size:1.25rem">What came after hard moments</h3><div class="jl-card rv" id="hs-ch"></div>'
                 '<p class="jl-cap">In a study of 28,000 people, a bad mood tended to lead to something pleasant next, and a good mood to useful but harder tasks. Knowing your own version helps you choose on purpose.</p>'
-                '<h3 style="margin:30px 0 8px;font-size:1.25rem">Each day of the week, hour by hour</h3><div class="jl-card rv hs-wk" id="hs-wk"></div></div>' + CB.GOOD_HTML)
+                '<h3 style="margin:30px 0 8px;font-size:1.25rem">Each day of the week, hour by hour</h3><div class="jl-card rv hs-wk" id="hs-wk"></div></div>' + CB.GOOD_HTML + '</div>')
     needs = '<div class="jl-card rv" id="jl-needs"></div>'
-    tryb = ('<div class="jl-2"><div class="jl-card rv" id="jl-exp"></div><div><div class="jl-card rv"><h3>Your past experiments</h3><div id="jl-exh"></div></div>'
-            '<div class="jl-card rv" style="margin-top:22px"><h3>Why experiments</h3><p class="jl-cap" style="margin:0">A pattern in your notes can come from many things at once. Trying one change on purpose, and comparing the days you did it with the days you did not, is the fairest test you can run on yourself. It is still not proof: a week is short, and a good week brings good days on its own.</p></div></div></div>')
+    tryb = ('<div class="jl-2"><div class="jl-card rv" id="jl-exp"></div><div><div class="jl-card rv"><h3>Steps you tried</h3><div id="jl-exh"></div></div>'
+            '<div class="jl-card rv" style="margin-top:22px"><h3>Why test a step</h3><p class="jl-cap" style="margin:0">A pattern in your notes can come from many things at once. Trying one change on purpose, and comparing the days you did it with the days you did not, is the fairest test you can run on yourself. It is still not proof: a week is short, and a good week brings good days on its own.</p></div></div></div>')
     week = '<div class="jl-card rv" id="jl-week"></div>' + CB.SHARE_HTML
     entries = '<div style="max-width:860px"><ul class="jr-tl" id="jr-tl"></ul></div>'
     data = (CB.DATA_HTML + '<div class="jr-card rv" style="max-width:860px"><div class="jr-tools"><button type="button" class="sp-btn" id="jr-exp">Download a backup</button>'
@@ -406,14 +430,13 @@ def build():
               '<h3 style="margin:30px 0 12px;font-size:1.25rem">The five things your notes look at, and what research says</h3>' + HB.dims())
     S2 = SB.sec
     b = (f'{CSS}{NS.CSS}{CB.CSS}{LF.CSS}{sub}'
-         + S2("", "Today", "Note anything, any way you like. Nothing is required, and every part of your journal is one tap away below.", today, "blk", "today")
-         + S2("", "When you feel better", "When, where and with whom you feel better, from your own moments.", space_inner, "blk tint", "space")
-         + S2("", "What affects you", "Not “I am an anxious person”, but “if this, then that”. People are steady in their own if-then patterns, even when their averages look alike.", patterns, "blk", "patterns")
-         + S2("", "Life changes", "Mark what changed, and let the journal read your older notes. Optional.", LF.html(), "blk", "life")
-         + S2("", "Menstrual cycle", "Your own dates, your own mood and body, cycle by cycle. Optional, and only on this device.", CB.CYCLE_HTML, "blk tint", "cycle")
+         + S2(1, "Today", "Note anything, any way you like. Nothing is required.", today, "blk", "today")
+         + S2(2, "What your notes show", "When, where and with whom you feel better, and what affects you, from your own moments.", '<p class="hs-lead" id="hs-lead" aria-live="polite"></p><div id="jh-qs-box" class="jh-qwrap"></div>' + space_inner + patterns + '<p class="jl-next"><a href="#try">Next: try a small step for this →</a></p>', "blk tint", "space")
+         + S2(3, "Your step", "One small change at a time, tested for a week: with the research behind it and a fair comparison of your own days.", NS.HTML + '<div style="height:22px"></div>' + tryb + '<p class="jl-next"><a href="#week">Next: look back at your week →</a></p>', "blk", "try")
+         + S2(4, "Weekly look back", "Two minutes, once a week: what went well, how your step went, and what you do next.", week + '<p class="jl-next"><a href="#today">Back to today →</a></p>', "blk tint", "week")
          + S2("", "Your needs", "The fourteen needs on the map, as you scored them.", needs, "blk", "needs")
-         + S2("", "Try a small step", "From your own notes to one small change, with the research behind it, a real date, and a check after a week.", NS.HTML + '<div style="height:22px"></div>' + tryb, "blk", "try")
-         + S2("", "Weekly look back", "Two minutes, once a week: look back, keep one thing, change one thing.", week, "blk tint", "week")
+         + S2("", "Menstrual cycle", "Your own dates, your own mood and body, cycle by cycle. Optional, and only on this device.", CB.CYCLE_HTML, "blk tint", "cycle")
+         + S2("", "Life changes", "Mark what changed, and let the journal read your older notes. Optional.", LF.html(), "blk", "life")
          + S2("", "All entries", "Check-ins, sessions, practices and your needs maps. Edit or delete any check-in.", entries, "blk", "entries")
          + S2("", "Backup and settings", "Your journal lives only in this browser. Back it up, move it, or delete it.", data, "blk tint", "data")
          + S2("", "The research and its limits", "", limits, "blk", "why")
