@@ -49,6 +49,9 @@ CSS = r'''<style>
 .jq-opt{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;background:#fff;border:1.5px solid #E1D6BE;border-radius:14px;padding:11px 14px}
 .jq-opt:hover{border-color:#C79A3B;background:#FBF3DC}.jq-opt b{display:block}.jq-opt span{display:block;font-size:.84rem;color:#6B6350;margin-top:2px}
 .jq-ok{background:#E4EBDC;border-radius:12px;padding:10px 13px;margin:12px 0 0;font-size:.93rem}
+.jq-sav{margin:10px 0 0}
+.jq-savp{background:#FBF5E8;border:1px solid #E8DCC2;border-radius:14px;padding:13px 15px;margin:0;font-family:var(--serif);font-size:1.08rem;line-height:1.4}
+.jq-savp span{display:block;font:700 .66rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A6420;margin:0 0 6px}
 .jq-fine{font-size:.82rem;color:#6B6350;margin:10px 0 0}
 .jq-step{display:inline-block;font:700 .66rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A6420;margin:0 0 6px}
 .cy-big{font-family:var(--serif);font-size:2.6rem;line-height:1;margin:2px 0 4px}
@@ -152,7 +155,10 @@ function goodPanel(box){var n=S.good().length,last=S.good().slice(-1)[0];
   '<div class="jq-chips" role="group" aria-label="What was it">'+GOOD.map(function(g){return'<button type="button" data-k="'+g[0]+'">'+esc(g[1])+'</button>'}).join("")+'</div>'+
   '<div class="jq-row"><input type="text" id="jg-own" maxlength="120" placeholder="Or in your own words" aria-label="Your own words"><button type="button" class="jl-btn" id="jg-save">Keep it</button></div><div id="jg-out" role="status"></div>'+
   '<p class="jq-fine">Why this? Noticing what went well is a small, tested habit; its effects in trials are modest, so treat it as a gentle practice, not a cure. Over time your good moments show what brings them.</p></div>';
- var done=function(label,txt){if(txt&&T.crisis(txt)){$("jg-out").innerHTML=T.helpCard("")+'<p class="jq-ok">That does not sound like a good moment, so it was not kept here. Please read the box above.</p>';return}var g=S.addGood({k:label||"",w:txt||""});$("jg-out").innerHTML=(txt?crisisCard(txt):"")+(g?'<p class="jq-ok">Kept. Another one? Tap again, or <a href="#patterns">see what your good moments have in common</a>.</p>':'<p class="jq-ok">This browser is not keeping data, so it could not be saved.</p>')};
+ var done=function(label,txt){if(txt&&T.crisis(txt)){$("jg-out").innerHTML=T.helpCard("")+'<p class="jq-ok">That does not sound like a good moment, so it was not kept here. Please read the box above.</p>';return}var g=S.addGood({k:label||"",w:txt||""});$("jg-out").innerHTML=(txt?crisisCard(txt):"")+(g?'<p class="jq-ok">Kept. Another one? Tap again, or <a href="#patterns">see what your good moments have in common</a>.</p><div class="jq-sav" id="jg-sav"><button type="button" class="jl-btn ghost" id="jg-savb">Stay with it for thirty seconds</button></div>':'<p class="jq-ok">This browser is not keeping data, so it could not be saved.</p>');
+  var sb=$("jg-savb");if(sb)sb.addEventListener("click",function(){var box2=$("jg-sav"),steps=["Picture it again: where you were, who was there, what you could see and hear.","What exactly made it good? One detail is enough.","Who could you tell about it today? Telling someone keeps it longer."],i=0;
+   var show=function(){box2.innerHTML='<p class="jq-savp"><span>'+(i+1)+' of 3</span>'+steps[i]+'</p><div class="jq-row"><button type="button" class="jl-btn" id="jg-savn">'+(i<2?"Next":"Done")+'</button></div>';
+    $("jg-savn").addEventListener("click",function(){i++;if(i<3)show();else box2.innerHTML='<p class="jq-ok">Done. Lingering on good moments like this, often, is a small practice that trials support.</p>'})};show()})};
  box.querySelectorAll(".jq-chips button").forEach(function(b){b.addEventListener("click",function(){done(b.dataset.k,"")})});
  $("jg-save").addEventListener("click",function(){var t=$("jg-own").value.trim();if(!t){$("jg-own").focus();return}done("",t);$("jg-own").value=""})}
 

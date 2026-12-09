@@ -118,7 +118,9 @@
           var nx = load(k, {}) || {}, hs = {}; nx.hist = nx.hist || []; nx.skip = nx.skip || {};
           nx.hist.forEach(function (x) { hs[x.key + "|" + x.t] = 1 }); (inc.hist || []).forEach(function (x) { if (!hs[x.key + "|" + x.t]) { nx.hist.push(x); n++ } });
           nx.hist.sort(function (a, b) { return a.t - b.t }); for (var sk in (inc.skip || {})) if (!nx.skip[sk] || nx.skip[sk] < inc.skip[sk]) nx.skip[sk] = inc.skip[sk];
-          if (!nx.cur && inc.cur) nx.cur = inc.cur; save(k, nx); return;
+          if (!nx.cur && inc.cur) nx.cur = inc.cur;
+          nx.habits = nx.habits || []; var hid = {}; nx.habits.forEach(function (x) { hid[x.id] = 1 }); (inc.habits || []).forEach(function (x) { if (x && x.id && !hid[x.id]) { nx.habits.push(x); n++ } });
+          save(k, nx); return;
         }
         if (Array.isArray(inc) && Array.isArray(load(k, null) || [])) {   /* every list (check-ins, plans, experiments, logs, maps...): merge, keep both */
           var cur = load(k, []);
