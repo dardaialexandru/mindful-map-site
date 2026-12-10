@@ -151,6 +151,12 @@ button.ci-next{font:inherit;cursor:pointer}
 .hs-ctl{display:flex;flex-wrap:wrap;gap:6px}
 .hs-ctl button{all:unset;cursor:pointer;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #E0D4BA;background:#FFFDF8;font:700 .8rem var(--sans);color:#5E4416;display:inline-flex;align-items:center;gap:6px}
 .hs-ctl button:hover{background:#F6EDDA}.hs-ctl button:focus-visible{outline:3px solid #C79A3B;outline-offset:2px}.hs-ctl button[aria-pressed="true"]{background:#2E2A22;color:#fff;border-color:#2E2A22}
+.hs-3d{border-radius:16px;overflow:hidden;background:radial-gradient(110% 80% at 50% 30%,#FFFFFF 0,#F8F4EC 55%,#EFE7D8 100%);min-height:440px}
+.hs-no3d{margin:0;padding:120px 24px;text-align:center;color:#8A7A5A;font-size:.95rem}
+.hs-pcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 2px 0}.hs-pcs[hidden]{display:none}.hs-pcl{font:700 .66rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#A07A30;margin-right:4px}
+.hs-pc{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #E3D6BB;background:#FFFDF8;font:700 .8rem var(--sans);color:#3A342A}
+.hs-pc i{width:9px;height:9px;border-radius:50%}.hs-pc[aria-pressed=true]{background:#2B2720;color:#fff;border-color:#2B2720}.hs-pc:focus-visible{outline:3px solid #C79A3B;outline-offset:2px}
+.hs-pc .sr,.hs-key .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hs-say{font-size:.98rem;line-height:1.5;margin:10px 4px 8px;color:#3A342A}
 .hs-key{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 4px 2px;font-size:.78rem;color:#6B6350}
 .hs-key span{display:inline-flex;align-items:center;gap:5px}.hs-key svg{width:15px;height:15px;flex:none}
@@ -239,117 +245,39 @@ function vals(k){return k==="dp"?DP.map(function(p){return p[0]}):k==="cy"?["per
 /* the usual line: a soft average across the hours of the day, drawn only where there are moments enough to say something */
 function smooth(L){var out=[];for(var h=0;h<=24.001;h+=.5){var w=0,s=0;L.forEach(function(m){var d=Math.abs(m.h-h);d=Math.min(d,24-d);var k=Math.exp(-d*d/5.12);w+=k;s+=k*m.v});out.push(w>=1.2?[h,s/w]:null)}return out}
 function path(pts,X,Y){var d="",pen=false;pts.forEach(function(p){if(!p){pen=false;return}d+=(pen?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1);pen=true});return d}
-/* ---------- your landscape: the check-in square as ground, hills where your moments gather, and a symbol for every place, person,
-   activity and time, standing where you usually feel when it is part of the moment. The picture is for finding your way; the reading
-   is in the panel beside it, as in the tree: tap a symbol and the panel opens with what those moments say.
-   Why so: 3D views are good for an overall sense of a space and poor for reading exact amounts, so exact amounts are never asked of it. */
-var GN=40,LK=["l","p","w","d","ch","dp"],L3={yaw:-.72,pitch:.95,base:1,cur:null,tgt:null,from:null,t0:0,sy:[],hov:null,foc:-1,flat:false,dpr:1,raf:0,anim:null,seen:false};
-var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-function dens(list){var N=GN+1,g=new Float32Array(N*N),n=list.length;if(!n)return g;var bw=Math.max(.2,.44/Math.pow(n,.2)),k=1/(2*bw*bw);
- for(var j=0;j<N;j++){var y=-1+2*j/GN;for(var i=0;i<N;i++){var x=-1+2*i/GN,s=0;for(var q=0;q<n;q++){var dx=x-list[q].v,dy=y-list[q].e;s+=Math.exp(-(dx*dx+dy*dy)*k)}g[j*N+i]=s/n}}return g}
-function gmax(g){var m=0;for(var i=0;i<g.length;i++)if(g[i]>m)m=g[i];return m||1}
-function hv(g,i,j){return Math.min(.95,g[j*(GN+1)+i]/L3.base*.6)}
-function hAt(g,x,z){var fx=(x+1)/2*GN,fz=(z+1)/2*GN,i=Math.max(0,Math.min(GN-1,Math.floor(fx))),j=Math.max(0,Math.min(GN-1,Math.floor(fz))),u=fx-i,w=fz-j;
- return(hv(g,i,j)*(1-u)+hv(g,i+1,j)*u)*(1-w)+(hv(g,i,j+1)*(1-u)+hv(g,i+1,j+1)*u)*w}
-function P(x,y,z){var c=Math.cos(L3.yaw),s=Math.sin(L3.yaw),X=x*c-z*s,Z=x*s+z*c,cp=Math.cos(L3.pitch),sp=Math.sin(L3.pitch),Y=y*cp+Z*sp,D=Z*cp-y*sp,f=1/(1+D*.09);return[L3.cx+X*L3.s*f,L3.cy-Y*L3.s*f,D]}
-function rgb(c){var m=String(c).match(/\d+/g)||[200,190,170];return[+m[0],+m[1],+m[2]]}
-var VC=null;function vcol(){if(VC)return VC;VC=[];for(var j=0;j<=GN;j++)for(var i=0;i<=GN;i++)VC.push(rgb(T.colourOf(-1+2*i/GN,-1+2*j/GN)));return VC}
-function symbols(){var out=[];if(M.length<3)return out;LK.forEach(function(k){vals(k).forEach(function(v){var f={};f[k]=v;var s=slice(f);if(s.length<3||s.length===M.length)return;
-  var x=mean(s.map(function(m){return m.v})),z=mean(s.map(function(m){return m.e}));out.push({k:k,v:v,n:s.length,x:x,z:z,tx:x,tz:z,c:compare(s)})})});
- out.sort(function(a,b){return b.n-a.n});out=out.slice(0,16);
- /* a symbol's distance from the flag is stretched so differences can be seen: what counts is the direction and which stand farther, not the exact spot */
- var ux=mean(M.map(function(m){return m.v})),uz=mean(M.map(function(m){return m.e})),ds=out.map(function(s){return Math.hypot(s.x-ux,s.z-uz)}).sort(function(a,b){return a-b}),md=Math.max(.03,ds[Math.floor(ds.length/2)]||.03),k=Math.min(8,.55/md);
- out.forEach(function(s){var dx=(s.x-ux)*k,dz=(s.z-uz)*k,f=1;if(dx>0)f=Math.min(f,(.9-ux)/dx);if(dx<0)f=Math.min(f,(-.9-ux)/dx);if(dz>0)f=Math.min(f,(.9-uz)/dz);if(dz<0)f=Math.min(f,(-.9-uz)/dz);f=Math.max(0,f);s.x=ux+dx*f;s.z=uz+dz*f});
- for(var it=0;it<30;it++)for(var a=0;a<out.length;a++)for(var b=a+1;b<out.length;b++){var A=out[a],B=out[b],dx=B.x-A.x,dz=B.z-A.z,d=Math.sqrt(dx*dx+dz*dz)||.001,m=.2;if(d<m){var p=(m-d)/2/d;A.x-=dx*p;A.z-=dz*p;B.x+=dx*p;B.z+=dz*p}}
- out.forEach(function(s){s.x=Math.max(-.9,Math.min(.9,s.x));s.z=Math.max(-.9,Math.min(.9,s.z))});return out}
-var KNAME={l:"Mind, body or spirit",p:"Where",w:"With whom",d:"Doing",ch:"Your choice or not",dp:"Time of day"};
-function glyph(c,k,x,y,r,fill,on){c.save();c.lineWidth=2*L3.dpr;c.strokeStyle="#FFFDF8";c.fillStyle=fill;c.beginPath();
- if(k==="p"){c.moveTo(x,y-r*1.05);c.lineTo(x+r,y-r*.15);c.lineTo(x+r*.8,y+r*.85);c.lineTo(x-r*.8,y+r*.85);c.lineTo(x-r,y-r*.15);c.closePath()}
- else if(k==="d"){var q=r*.92,rr=r*.32;c.moveTo(x-q+rr,y-q);c.arcTo(x+q,y-q,x+q,y+q,rr);c.arcTo(x+q,y+q,x-q,y+q,rr);c.arcTo(x-q,y+q,x-q,y-q,rr);c.arcTo(x-q,y-q,x+q,y-q,rr);c.closePath()}
- else if(k==="ch"){c.moveTo(x-r*.9,y-r);c.lineTo(x+r,y-r*.25);c.lineTo(x-r*.9,y+r*.5);c.closePath()}
- else if(k==="dp"){for(var a=0;a<16;a++){var ang=a*Math.PI/8,rad=a%2?r*.72:r*1.08;c[a?"lineTo":"moveTo"](x+Math.cos(ang)*rad,y+Math.sin(ang)*rad)}c.closePath()}
- else if(k==="l"){var g=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r*1.1);g.addColorStop(0,"#fff");g.addColorStop(.35,fill);g.addColorStop(1,fill);c.fillStyle=g;c.arc(x,y,r,0,7)}
- else{c.arc(x,y,r,0,7)}
- c.fill();c.stroke();
- if(k==="w"){c.fillStyle="#FFFDF8";c.beginPath();c.arc(x,y-r*.28,r*.27,0,7);c.fill();c.beginPath();c.arc(x,y+r*.55,r*.48,Math.PI,0);c.fill()}
- if(on){c.lineWidth=3*L3.dpr;c.strokeStyle="#2E2A22";c.beginPath();c.arc(x,y,r*1.55,0,7);c.stroke()}
- c.restore()}
-function pill(c,txt,x,y,dark){c.save();c.font="600 "+(12*L3.dpr)+"px "+getComputedStyle(document.body).fontFamily;var w=c.measureText(txt).width+16*L3.dpr,h=22*L3.dpr;x=Math.max(w/2+2,Math.min(L3.W*L3.dpr-w/2-2,x));
- c.fillStyle=dark?"#2E2A22":"rgba(255,253,248,.94)";c.strokeStyle="rgba(138,122,90,.35)";c.lineWidth=1;c.beginPath();if(c.roundRect)c.roundRect(x-w/2,y-h/2,w,h,h/2);else c.rect(x-w/2,y-h/2,w,h);c.fill();if(!dark)c.stroke();
- c.fillStyle=dark?"#fff":"#2E2A22";c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y+.5);c.restore()}
-function render(){var cv=$("hs-land");if(!cv||!cv.getContext)return;var c=cv.getContext("2d");if(!c)return;var dpr=L3.dpr,W=L3.W*dpr,H=L3.H*dpr;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
- var g=L3.cur||new Float32Array((GN+1)*(GN+1)),V=vcol(),N=GN+1,lx=-.42,ly=.8,lz=-.43,ll=Math.sqrt(lx*lx+ly*ly+lz*lz);lx/=ll;ly/=ll;lz/=ll;
- /* the paper slab under the ground */
- var cr=[[-1,-1],[1,-1],[1,1],[-1,1]],th=-.09;c.save();c.shadowColor="rgba(60,44,20,.22)";c.shadowBlur=22*dpr;c.shadowOffsetY=8*dpr;c.fillStyle="rgba(60,44,20,.12)";c.beginPath();cr.forEach(function(p,i){var q=P(p[0]*1.04,th-.05,p[1]*1.04);c[i?"lineTo":"moveTo"](q[0],q[1]+10*dpr)});c.fill();c.restore();
- for(var e=0;e<4;e++){var a=cr[e],b=cr[(e+1)%4],p1=P(a[0],0,a[1]),p2=P(b[0],0,b[1]),p3=P(b[0],th,b[1]),p4=P(a[0],th,a[1]);c.fillStyle=e%2?"#E9DCBF":"#F1E6CE";c.beginPath();c.moveTo(p1[0],p1[1]);c.lineTo(p2[0],p2[1]);c.lineTo(p3[0],p3[1]);c.lineTo(p4[0],p4[1]);c.closePath();c.fill()}
- var items=[],LV=[.07,.16,.27,.4,.55,.72];
- for(var j=0;j<GN;j++)for(var i=0;i<GN;i++){var h00=hv(g,i,j),h10=hv(g,i+1,j),h11=hv(g,i+1,j+1),h01=hv(g,i,j+1),x0=-1+2*i/GN,x1=-1+2*(i+1)/GN,z0=-1+2*j/GN,z1=-1+2*(j+1)/GN;
-  var q=[P(x0,h00,z0),P(x1,h10,z0),P(x1,h11,z1),P(x0,h01,z1)];items.push({D:(q[0][2]+q[1][2]+q[2][2]+q[3][2])/4,t:0,q:q,i:i,j:j,h:[h00,h10,h11,h01],x:[x0,x1],z:[z0,z1]})}
- L3.sy.forEach(function(s,n){var hh=hAt(g,s.x,s.z),b=P(s.x,hh,s.z);items.push({D:b[2]-.02,t:1,s:s,n:n,b:b})});
- var U=L3.usual;if(U){var uh=hAt(g,U.x,U.z),ub=P(U.x,uh,U.z);items.push({D:ub[2]-.02,t:2,b:ub})}
- items.sort(function(a,b){return b.D-a.D});
- var step=2/GN,lw=Math.max(.6,dpr*.6);L3.hit=[];
- items.forEach(function(it){if(it.t===0){var i=it.i,j=it.j,hh=it.h,q=it.q,cs=[V[j*N+i],V[j*N+i+1],V[(j+1)*N+i+1],V[(j+1)*N+i]],m=(hh[0]+hh[1]+hh[2]+hh[3])/4;
-   var dx=((hh[1]-hh[0])+(hh[2]-hh[3]))/2/step,dz=((hh[3]-hh[0])+(hh[2]-hh[1]))/2/step,nl=Math.sqrt(dx*dx+1+dz*dz),lam=Math.max(.72,Math.min(1.08,.8+.3*((-dx*lx+ly-dz*lz)/nl)));
-   var el=Math.min(1,m/.6),col=[0,1,2].map(function(k){var q=(cs[0][k]+cs[1][k]+cs[2][k]+cs[3][k])/4,v=[250,245,232][k]*.7+q*.3;v=v*(1-el*.75)+[201,158,82][k]*el*.75;return Math.max(0,Math.min(255,Math.round(v*lam)))});
-   var fs="rgb("+col.join(",")+")";c.fillStyle=fs;c.strokeStyle=fs;c.lineWidth=lw;c.beginPath();c.moveTo(q[0][0],q[0][1]);c.lineTo(q[1][0],q[1][1]);c.lineTo(q[2][0],q[2][1]);c.lineTo(q[3][0],q[3][1]);c.closePath();c.fill();c.stroke();
-   /* the lines of a map: equal height, like a walker's map of hills */
-   c.strokeStyle="rgba(110,78,24,.32)";c.lineWidth=dpr*.9;LV.forEach(function(L){var pts=[],E=[[0,1],[1,2],[2,3],[3,0]],W3=[[it.x[0],it.z[0]],[it.x[1],it.z[0]],[it.x[1],it.z[1]],[it.x[0],it.z[1]]];
-    E.forEach(function(e){var a=hh[e[0]],b=hh[e[1]];if((a<L)!==(b<L)){var u=(L-a)/(b-a),A=W3[e[0]],B=W3[e[1]];pts.push(P(A[0]+(B[0]-A[0])*u,L,A[1]+(B[1]-A[1])*u))}});
-    for(var k=0;k+1<pts.length;k+=2){c.beginPath();c.moveTo(pts[k][0],pts[k][1]);c.lineTo(pts[k+1][0],pts[k+1][1]);c.stroke()}})}
-  else if(it.t===2){var b=it.b,top=b[1]-50*dpr;c.strokeStyle="#7A5414";c.lineWidth=2.4*dpr;c.beginPath();c.moveTo(b[0],b[1]);c.lineTo(b[0],top);c.stroke();c.fillStyle="#E0A82E";c.strokeStyle="#FFFDF8";c.lineWidth=1.5*dpr;c.beginPath();c.moveTo(b[0],top);c.lineTo(b[0]+20*dpr,top+7*dpr);c.lineTo(b[0],top+14*dpr);c.closePath();c.fill();c.stroke();
-   c.fillStyle="rgba(60,44,20,.25)";c.beginPath();c.ellipse(b[0],b[1],5*dpr,2*dpr,0,0,7);c.fill();L3.hit.push({x:b[0]+5*dpr,y:top+5*dpr,r:14*dpr,u:1});L3.ub=[b[0],top]}
-  else{var s=it.s,b=it.b,on=s.k in flt&&flt[s.k]===s.v,big=Math.max(8,Math.min(13,6+Math.sqrt(s.n)*1.1))*dpr,top=b[1]-(26*dpr+big),dim=Object.keys(flt).length&&!on;
-   c.globalAlpha=dim?.45:1;c.fillStyle="rgba(60,44,20,.28)";c.beginPath();c.ellipse(b[0],b[1],5*dpr,2*dpr,0,0,7);c.fill();c.strokeStyle="rgba(46,42,34,.55)";c.lineWidth=1.4*dpr;c.beginPath();c.moveTo(b[0],b[1]);c.lineTo(b[0],top+big);c.stroke();
-   var fill=s.k==="l"?(LCOL[s.v]||"#B8892B"):T.colourOf(s.tx,s.tz);glyph(c,s.k,b[0],top,big*(on?1.18:1),fill,on||L3.foc===it.n);c.globalAlpha=1;L3.hit.push({x:b[0],y:top,r:big+8*dpr,s:s,n:it.n});s._p=[b[0],top,big]}});
- /* how the moments you picked sit against your usual: an arrow over the ground */
- var keys=Object.keys(flt);if(keys.length===1&&U){var S1=L3.sy.filter(function(s){return s.k===keys[0]&&s.v===flt[keys[0]]})[0];if(S1&&(Math.abs(S1.x-U.x)>.04||Math.abs(S1.z-U.z)>.04)){var pts=[];for(var k=0;k<=16;k++){var u=k/16,x=U.x+(S1.x-U.x)*u,z=U.z+(S1.z-U.z)*u;pts.push(P(x,hAt(g,x,z)+.015,z))}
-   c.save();c.strokeStyle="#2E2A22";c.lineWidth=2.4*dpr;c.setLineDash([6*dpr,5*dpr]);c.beginPath();pts.forEach(function(p,i){c[i?"lineTo":"moveTo"](p[0],p[1])});c.stroke();c.setLineDash([]);
-   var a=pts[pts.length-2],z2=pts[pts.length-1],ang=Math.atan2(z2[1]-a[1],z2[0]-a[0]);c.fillStyle="#2E2A22";c.beginPath();c.moveTo(z2[0],z2[1]);c.lineTo(z2[0]-11*dpr*Math.cos(ang-.45),z2[1]-11*dpr*Math.sin(ang-.45));c.lineTo(z2[0]-11*dpr*Math.cos(ang+.45),z2[1]-11*dpr*Math.sin(ang+.45));c.closePath();c.fill();c.restore()}}
- /* the edges of the ground, in the words of the check-in square */
- c.save();c.font="700 "+(10.5*dpr)+"px "+getComputedStyle(document.body).fontFamily;c.fillStyle="#8A7A5A";c.textAlign="center";c.textBaseline="middle";
-  [[1,1,"Pleasant","more energy"],[1,-1,"Pleasant","calmer"],[-1,1,"Unpleasant","more energy"],[-1,-1,"Unpleasant","calmer"]].forEach(function(l){var p=P(l[0]*1.13,0,l[1]*1.13),hw=c.measureText(l[2].toUpperCase()).width/2+4*dpr;p[0]=Math.max(hw,Math.min(W-hw,p[0]));var hid=(L3.hit||[]).some(function(q){return Math.abs(q.x-p[0])<hw+q.r&&Math.abs(q.y-p[1])<q.r+16*dpr});c.globalAlpha=hid?.3:1;c.fillText(l[2].toUpperCase(),p[0],p[1]-6*dpr);c.font="600 "+(10.5*dpr)+"px "+getComputedStyle(document.body).fontFamily;c.fillText(l[3],p[0],p[1]+7*dpr);c.font="700 "+(10.5*dpr)+"px "+getComputedStyle(document.body).fontFamily});c.globalAlpha=1;c.restore();
- /* names: the one you picked or point at, and the four you note most */
- var lab2=[];L3.sy.forEach(function(s,n){if(!s._p)return;var on=s.k in flt&&flt[s.k]===s.v;if(on||L3.hov===n||L3.foc===n||(n<3&&!keys.length))lab2.push([s,on||L3.hov===n||L3.foc===n])});
- lab2.forEach(function(o){pill(c,lab(o[0].k,o[0].v)+(o[1]?" · "+o[0].n:""),o[0]._p[0],o[0]._p[1]-o[0]._p[2]-16*dpr,o[1])});
- if(L3.hov==="u"&&L3.ub)pill(c,"Your usual",L3.ub[0],L3.ub[1]-18*dpr,true)}
-function size(){var cv=$("hs-land");if(!cv)return false;var W=Math.max(280,Math.round(cv.parentNode.clientWidth||700)),narrow=W<600,H=narrow?Math.round(Math.min(380,W*.95)):Math.round(Math.min(500,W*.66));
- if(W===L3.W&&H===L3.H)return false;L3.W=W;L3.H=H;L3.dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*L3.dpr;cv.height=H*L3.dpr;cv.style.height=H+"px";
- fit();return true}
-function fit(){var sp=Math.sin(L3.pitch),cp=Math.cos(L3.pitch),r=1.42-.3*Math.max(0,Math.min(1,(L3.pitch-1.2)/.37)),top=r*sp+.62*cp+.42,bot=-r*sp-.12*cp-.34,W=L3.W*L3.dpr,H=L3.H*L3.dpr;L3.s=Math.min(W*.94/(r*2.25),H*.96/(top-bot));L3.cx=W/2;L3.cy=H*.02+top*L3.s+(H*.96-(top-bot)*L3.s)/2}
-function tween(to,ms,done){var from={yaw:L3.yaw,pitch:L3.pitch},t0=performance.now();if(RM)ms=1;cancelAnimationFrame(L3.anim);
- (function f(t){var u=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-u,3);if("yaw"in to)L3.yaw=from.yaw+(to.yaw-from.yaw)*e;if("pitch"in to){L3.pitch=from.pitch+(to.pitch-from.pitch)*e;fit()}render();if(u<1)L3.anim=requestAnimationFrame(f);else if(done)done()})(t0)}
-function morph(){if(!L3.tgt)return;var from=L3.cur?L3.cur.slice():new Float32Array(L3.tgt.length),to=L3.tgt,t0=performance.now(),ms=RM?1:520;cancelAnimationFrame(L3.raf);if(!L3.cur)L3.cur=new Float32Array(to.length);
- (function f(t){var u=Math.min(1,(t-t0)/ms),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;for(var i=0;i<to.length;i++)L3.cur[i]=from[i]+(to[i]-from[i])*e;render();if(u<1)L3.raf=requestAnimationFrame(f)})(t0)}
-/* draw: everything that depends on whose moments these are */
-function draw(){var cv=$("hs-land");if(!cv)return;size();var all=dens(M);L3.allG=all;L3.base=gmax(all);L3.sy=symbols();L3.usual=M.length?{x:mean(M.map(function(m){return m.v})),z:mean(M.map(function(m){return m.e}))}:null;
- L3.cur=null;L3.foc=-1;cv.setAttribute("aria-label","Your landscape: "+M.length+" moments. Hills rise where your moments gather on the check-in square. "+L3.sy.length+" symbols for places, people, activities and times. Use the left and right arrow keys to move between them, Enter to open one. The list below says the same in words.");mark()}
+/* ---------- your landscape: a paper model drawn by land3d.js, loaded only when this part comes into view.
+   On it: at most six places, people or activities (the things you can choose) whose moments sit clearly apart
+   from your usual, each at the true average of its moments. The rest stays in the list. ---------- */
+var L3D=null,L3L=false,L3W=false,PIECES=[],RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function pieces(){var out=[];if(M.length<6)return out;var E=function(m){return m.e==null?0:m.e},ux=mean(M.map(function(m){return m.v})),uz=mean(M.map(E)),
+ sdv=Math.sqrt(mean(M.map(function(m){return(m.v-ux)*(m.v-ux)})))||.3,sde=Math.sqrt(mean(M.map(function(m){return(E(m)-uz)*(E(m)-uz)})))||.3;
+ ["p","w","d"].forEach(function(k){vals(k).forEach(function(v){var f={};f[k]=v;var s=slice(f);if(s.length<4||s.length===M.length)return;var x=mean(s.map(function(m){return m.v})),z=mean(s.map(E)),zv=(x-ux)/(sdv/Math.sqrt(s.length)),ze=(z-uz)/(sde/Math.sqrt(s.length));
+  if(Math.max(Math.abs(zv),Math.abs(ze))>=1.5)out.push({k:k,v:v,n:s.length,x:x,z:z,dv:x-ux,zv:zv,label:lab(k,v)})})});
+ out.sort(function(a,b){return Math.abs(b.zv)-Math.abs(a.zv)});return out.slice(0,6)}
+function need3d(cb){if(window.TMM3D){cb();return}document.addEventListener("tmm3d-ready",cb,{once:true});if(L3L)return;L3L=true;var s=document.createElement("script");s.src="land3d.js?v=1";s.async=true;s.onerror=no3d;document.head.appendChild(s)}
+function no3d(){var b=$("hs-3d");if(b)b.innerHTML='<p class="hs-no3d">This browser cannot draw the 3D view. The list below shows the same, place by place.</p>'}
+function go3d(){var box=$("hs-3d");if(!box)return;if(!window.TMM3D||!TMM3D.ok()){no3d();return}
+ var o={moments:M,pieces:PIECES,onPick:pickPiece,label:"Your landscape: a paper model of the check-in square. More layers where more of your moments were. "+(PIECES.length?"Pieces: "+PIECES.map(function(p){return p.label+(p.dv>=0?", better than usual":", harder than usual")}).join("; ")+".":"")};
+ if(L3D)L3D.data(o);else{L3D=TMM3D.mount(box,o);if(!L3D){no3d();return}}mark()}
+function draw(){var box=$("hs-3d");if(!box)return;PIECES=pieces();pcs();
+ if(M.length<3){if(L3D){L3D.destroy();L3D=null}box.innerHTML='<p class="hs-no3d">Your landscape appears after a few check-ins.</p>';say();return}
+ if(L3D||L3W){if(window.TMM3D)go3d();return}
+ L3W=true;if(!box.querySelector("canvas"))box.innerHTML='<p class="hs-no3d">Loading your landscape…</p>';
+ if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();need3d(go3d)}},{rootMargin:"300px"});io.observe(box)}else need3d(go3d)}
+function pcs(){var row=$("hs-pcs");if(!row)return;var k1=Object.keys(flt);row.hidden=!PIECES.length;
+ row.innerHTML=PIECES.length?'<span class="hs-pcl">On the map</span>'+PIECES.map(function(p,i){var on=k1.length===1&&flt[p.k]===p.v;return'<button type="button" class="hs-pc" data-i="'+i+'" aria-pressed="'+on+'"><i style="background:'+(p.dv>=0?"#D9A53A":"#5B6A96")+'"></i>'+esc(p.label)+'<span class="sr">'+(p.dv>=0?", better than your usual":", harder than your usual")+'</span></button>'}).join(""):"";
+ row.querySelectorAll("[data-i]").forEach(function(b){b.addEventListener("click",function(){var p=PIECES[+b.dataset.i];pickPiece(b.getAttribute("aria-pressed")==="true"?null:{k:p.k,v:p.v})})})}
+function pickPiece(p){if(!p){clearAll();return}flt={};flt[p.k]=p.v;sel=null;chips();mark();panel();if(innerWidth<=980){var q=$("hs-p");if(q)q.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"})}}
 function say(){var box=$("hs-say");if(!box)return;var keys=Object.keys(flt);
- if(M.length<3){box.textContent="The ground rises as your moments gather. A few check-ins with a place or a person bring the first symbols.";return}
- var qn={hp:0,lp:0,hu:0,lu:0};M.forEach(function(m){qn[T.quad(m.v,m.e)]++});var top=Object.keys(qn).sort(function(a,b){return qn[b]-qn[a]})[0];
- if(!keys.length){box.innerHTML="Your highest ground is <b>"+esc(T.QN[top].toLowerCase())+"</b>: that is where most of your moments sit. "+(L3.sy.length?"Each symbol leans away from the gold flag the way those moments lean. Tap one to open it.":"Note where you are and with whom, and symbols will appear.");return}
- var sub=slice(flt);if(sub.length<3){box.textContent="Too few of these moments to shape the ground yet ("+sub.length+").";return}
- var dv=mean(sub.map(function(m){return m.v}))-L3.usual.x,de=mean(sub.map(function(m){return m.e}))-L3.usual.z,w=[];if(dv>.12)w.push("more pleasant");else if(dv<-.12)w.push("less pleasant");if(de>.12)w.push("more energy");else if(de<-.12)w.push("calmer");
- var t=keys.map(function(k){return lab(k,flt[k])}).join(" and ");box.innerHTML="The ground now shows only <b>"+esc(t)+"</b> ("+sub.length+" moments). "+(w.length?"Compared with your usual (the gold flag), they sit toward <b>"+esc(w.join(" and "))+"</b>.":"They sit about where your usual does (the gold flag).")}
-function mark(){var any=Object.keys(flt).length>0,hs=$("hs");if(!hs)return;hs.classList.toggle("f",any||sel!=null);
- if($("hs-land")&&L3.allG){var sub=any?M.filter(isOn):M;L3.tgt=any&&sub.length>=3?dens(sub):L3.allG;if(any&&sub.length>=3){var b=gmax(L3.tgt);if(b>L3.base*1.6){var r=L3.base*1.6/b;L3.tgt=L3.tgt.map(function(v){return v*r})}}morph();say()}
- var lg=$("hs-lgt");if(lg)lg.hidden=!any;bar()}
-function hitAt(ev){var cv=$("hs-land"),r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)*L3.dpr,y=(ev.clientY-r.top)*L3.dpr,best=null,bd=1e9;(L3.hit||[]).forEach(function(h){var d=Math.hypot(h.x-x,h.y-y);if(d<h.r&&d<bd){bd=d;best=h}});return best}
-function choose(s){if(!s){clearAll();return}if(s.k in flt&&flt[s.k]===s.v&&Object.keys(flt).length===1){clearAll();return}flt={};flt[s.k]=s.v;sel=null;chips();mark();panel();if(innerWidth<=980){var p=$("hs-p");if(p)p.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"})}}
-function wireLand(){var cv=$("hs-land");if(!cv||cv.dataset.w)return;cv.dataset.w=1;var dn=null;
- cv.addEventListener("pointerdown",function(e){dn={x:e.clientX,y:e.clientY,yaw:L3.yaw,pitch:L3.pitch,m:false,t:e.pointerType};cancelAnimationFrame(L3.anim)});
- window.addEventListener("pointermove",function(e){if(dn){var dx=e.clientX-dn.x,dy=e.clientY-dn.y;if(Math.abs(dx)+Math.abs(dy)>5)dn.m=true;if(dn.m){L3.yaw=dn.yaw+dx*.008;if(dn.t==="mouse"&&!L3.flat)L3.pitch=Math.max(.38,Math.min(1.5,dn.pitch+dy*.005));fit();render()}return}
-  if(e.target!==cv)return;var h=hitAt(e),v=h?(h.u?"u":h.n):null;cv.style.cursor=h?"pointer":"grab";if(v!==L3.hov){L3.hov=v;render()}});
- window.addEventListener("pointerup",function(e){if(!dn)return;var m=dn.m;dn=null;if(m||e.target!==cv)return;var h=hitAt(e);if(h)h.u?clearAll():choose(h.s)});
- cv.addEventListener("pointerleave",function(){if(L3.hov!=null){L3.hov=null;render()}});
- cv.addEventListener("keydown",function(e){var n=L3.sy.length;if(!n)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();L3.foc=((L3.foc<0?(e.key==="ArrowRight"?-1:0):L3.foc)+(e.key==="ArrowRight"?1:n-1))%n;render();var s=L3.sy[L3.foc],st=$("hs-land-st");if(st)st.textContent=lab(s.k,s.v)+", "+s.n+" moments. Enter to open."}
-  else if(e.key==="Enter"&&L3.foc>=0){e.preventDefault();choose(L3.sy[L3.foc])}else if(e.key==="Escape"){clearAll()}});
- cv.addEventListener("blur",function(){if(L3.foc>=0){L3.foc=-1;render()}});
- document.querySelectorAll("[data-land]").forEach(function(b){b.addEventListener("click",function(){var a=b.dataset.land;
-  if(a==="l")tween({yaw:L3.yaw+Math.PI/4},450);else if(a==="r")tween({yaw:L3.yaw-Math.PI/4},450);
-  else if(a==="top"){L3.flat=!L3.flat;b.setAttribute("aria-pressed",L3.flat);b.textContent=L3.flat?"View in 3D":"View from above";tween(L3.flat?{yaw:0,pitch:Math.PI/2-.001}:{yaw:-.72,pitch:.95},650)}})});
- if("IntersectionObserver"in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!L3.seen){L3.seen=true;o.disconnect();if(!RM){var y=L3.yaw;L3.yaw=y+.9;tween({yaw:y},1600)}}},{threshold:.35}).observe(cv)}
-
+ if(M.length<3){box.textContent="";return}
+ var qn={hp:0,lp:0,hu:0,lu:0};M.forEach(function(m){qn[T.quad(m.v,m.e==null?0:m.e)]++});var top=Object.keys(qn).sort(function(a,b){return qn[b]-qn[a]})[0];
+ if(!keys.length){box.innerHTML="Your highest ground is <b>"+esc(T.QN[top].toLowerCase())+"</b>: most of your moments were there."+(PIECES.length?" Tap a piece, or a name above, to rebuild the paper from those moments only.":" When a place, a person or something you do makes a clear difference, it will stand on the map.");return}
+ var sub=slice(flt);if(sub.length<3){box.textContent="Too few of these moments to shape the paper yet ("+sub.length+").";return}
+ var ux=mean(M.map(function(m){return m.v})),uz=mean(M.map(function(m){return m.e||0})),dv=mean(sub.map(function(m){return m.v}))-ux,de=mean(sub.map(function(m){return m.e||0}))-uz,w=[];if(dv>.08)w.push("more pleasant");else if(dv<-.08)w.push("less pleasant");if(de>.08)w.push("more energy");else if(de<-.08)w.push("calmer");
+ var t=keys.map(function(k){return lab(k,flt[k])}).join(" and ");box.innerHTML="The paper now shows only <b>"+esc(t)+"</b> ("+sub.length+" moments). "+(w.length?"Compared with your usual, the gold flag, they lean toward <b>"+esc(w.join(" and "))+"</b>.":"They sit about where your usual does, by the gold flag.")}
+function mark(){var keys=Object.keys(flt),any=keys.length>0,hs=$("hs");if(!hs)return;hs.classList.toggle("f",any||sel!=null);
+ if(L3D){var act=keys.length===1?PIECES.filter(function(p){return p.k===keys[0]&&p.v===flt[keys[0]]})[0]:null;L3D.show(any?M.filter(isOn):null,act?{k:act.k,v:act.v}:null)}
+ say();pcs();var lg=$("hs-lgt");if(lg)lg.hidden=!any;bar()}
 function moLabel(m){var d=new Date(m.t),s=d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})+", "+d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"});return(m.w?m.w+", ":"")+s}
 /* the answer first, in one sentence */
 function joinP(l){return l.map(function(o){return phr(o.k,o.v)}).join(l.length>1?" or when ":"")}
@@ -435,9 +363,8 @@ function choices(){var box=$("hs-ch"),pairs=[];for(var i=0;i+1<M.length;i++){var
 /* ---------- wiring ---------- */
 document.querySelectorAll("[data-src]").forEach(function(b){b.addEventListener("click",function(){src=b.dataset.src;load()})});
 document.addEventListener("tmm-change",function(){src="mine";setTimeout(load,40)});
-window.addEventListener("resize",function(){clearTimeout(draw.r);draw.r=setTimeout(function(){if(size())render()},150)});
-window.HS={land:function(){var cv=$("hs-land"),r=cv?cv.getBoundingClientRect():null;return{n:L3.sy.length,reshaped:L3.tgt!==L3.allG,pos:L3.sy.map(function(s){return s._p&&r?[r.left+s._p[0]/L3.dpr,r.top+s._p[1]/L3.dpr]:null}),names:L3.sy.map(function(s){return lab(s.k,s.v)}),w:L3.W}},load:load,lab:lab,phr:phr,has:has,norm:norm,DP:DP,mean:mean,clar:clar,mineSig:function(){var k=M,ks=src;M=mine();var r=M.length>=10?sigList():[];M=k;return r},filter:function(k,v){if(src!=="mine"){src="mine";load()}flt={};flt[k]=v;sel=null;if(MAIN.indexOf(k)<0)more=true;if(location.hash!=="#space"){hold=true;try{history.pushState(null,"","#space")}catch(x){}window.dispatchEvent(new HashChangeEvent("hashchange"))}chips();mark();panel()}};
-wireLand();load();
+window.HS={land:function(){return L3D?L3D.state():{pieces:PIECES.map(function(p){return{k:p.k,v:p.v,label:p.label}})}},load:load,lab:lab,phr:phr,has:has,norm:norm,DP:DP,mean:mean,clar:clar,mineSig:function(){var k=M,ks=src;M=mine();var r=M.length>=10?sigList():[];M=k;return r},filter:function(k,v){if(src!=="mine"){src="mine";load()}flt={};flt[k]=v;sel=null;if(MAIN.indexOf(k)<0)more=true;if(location.hash!=="#space"){hold=true;try{history.pushState(null,"","#space")}catch(x){}window.dispatchEvent(new HashChangeEvent("hashchange"))}chips();mark();panel()}};
+load();
 })();</script>'''
 
 
