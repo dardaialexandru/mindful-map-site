@@ -12,7 +12,7 @@ PARTS = [("The map", [("The tree: everything in one picture", "tree.html"), ("Ho
          ("4 · What helps", [("What helps: twelve practices", "doors.html"), ("The calm check: viral tricks vs evidence", "calm-check.html")]),
          ("Roots", [("What you were given", "background.html"), ("Life around you", "life.html"), ("Soul", "soul.html")]),
          ("Your journal", [("Today", "journal.html#today"), ("When you feel better", "journal.html#space"), ("What affects you", "journal.html#patterns"), ("Life changes", "journal.html#life"), ("Menstrual cycle", "cycle.html"), ("Try a small step", "journal.html#try"), ("Weekly look back", "journal.html#week"), ("Score your needs", "your-map.html"), ("Ten-minute sessions", "sessions.html"), ("A guided reflection", "guide.html")]),
-         ("About", [("How we know", "how-we-know.html"), ("Search in your own words", "search.html"), ("Privacy", "privacy.html"), ("Get help now", "help.html")])]
+         ("About", [("About The Mindful Map", "about.html"), ("How we know", "how-we-know.html"), ("Search in your own words", "search.html"), ("Privacy", "privacy.html"), ("Get help now", "help.html")])]
 
 
 def section(path):

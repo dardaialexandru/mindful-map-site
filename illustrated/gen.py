@@ -229,7 +229,7 @@ def header(root, cur=""):
 def footer(root):
     return ((SB.replace('@ROOT@', root) if LIVE else '') + f'<footer><div class="wrap"><div><p style="margin-bottom:12px">{lockup(30, False)}</p><p>Everything here is general information from published research. It does not replace a doctor or a therapist. '
             f'Effects found in research are usually small or medium. Nothing here is a cure.</p></div>'
-            f'<p><a href="{root}index.html#how">How we know</a> · {(f'<a href="{root}connections.html">Mind and body</a> · <a href="{root}background.html">Background</a> · ') if LIVE else ""}<a href="{root}help.html">Get help now</a> · <a href="{root}privacy.html">Privacy</a></p></div></footer>')
+            f'<p><a href="{root}index.html#how">How we know</a> · {(f'<a href="{root}connections.html">Mind and body</a> · <a href="{root}background.html">Background</a> · ') if LIVE else ""}<a href="{root}help.html">Get help now</a> · <a href="{root}about.html">About</a> · <a href="{root}privacy.html">Privacy</a></p></div></footer>')
 
 
 SB = """<!--SB--><section class="sbar" aria-labelledby="sbt"><div class="wrap"><div class="sbox">
