@@ -151,6 +151,7 @@ button.ci-next{font:inherit;cursor:pointer}
 .hs-ctl{display:flex;flex-wrap:wrap;gap:6px}
 .hs-ctl button{all:unset;cursor:pointer;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #E0D4BA;background:#FFFDF8;font:700 .8rem var(--sans);color:#5E4416;display:inline-flex;align-items:center;gap:6px}
 .hs-ctl button:hover{background:#F6EDDA}.hs-ctl button:focus-visible{outline:3px solid #C79A3B;outline-offset:2px}.hs-ctl button[aria-pressed="true"]{background:#2E2A22;color:#fff;border-color:#2E2A22}
+.hs-3d.hs-solar{background:none;min-height:0;overflow:visible;border-radius:0}
 .hs-3d{border-radius:16px;overflow:hidden;background:radial-gradient(110% 80% at 50% 30%,#FFFFFF 0,#F8F4EC 55%,#EFE7D8 100%);min-height:440px}
 .hs-no3d{margin:0;padding:120px 24px;text-align:center;color:#8A7A5A;font-size:.95rem}
 .hs-pcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 2px 0}.hs-pcs[hidden]{display:none}.hs-pcl{font:700 .66rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#A07A30;margin-right:4px}
@@ -245,25 +246,20 @@ function vals(k){return k==="dp"?DP.map(function(p){return p[0]}):k==="cy"?["per
 /* the usual line: a soft average across the hours of the day, drawn only where there are moments enough to say something */
 function smooth(L){var out=[];for(var h=0;h<=24.001;h+=.5){var w=0,s=0;L.forEach(function(m){var d=Math.abs(m.h-h);d=Math.min(d,24-d);var k=Math.exp(-d*d/5.12);w+=k;s+=k*m.v});out.push(w>=1.2?[h,s/w]:null)}return out}
 function path(pts,X,Y){var d="",pen=false;pts.forEach(function(p){if(!p){pen=false;return}d+=(pen?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1);pen=true});return d}
-/* ---------- your landscape: a paper model drawn by land3d.js, loaded only when this part comes into view.
+/* ---------- your inner solar system: drawn by solar.js, loaded only when this part comes into view.
    On it: at most six places, people or activities (the things you can choose) whose moments sit clearly apart
    from your usual, each at the true average of its moments. The rest stays in the list. ---------- */
-var L3D=null,L3L=false,L3W=false,PIECES=[],RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-function pieces(){var out=[];if(M.length<6)return out;var E=function(m){return m.e==null?0:m.e},ux=mean(M.map(function(m){return m.v})),uz=mean(M.map(E)),
- sdv=Math.sqrt(mean(M.map(function(m){return(m.v-ux)*(m.v-ux)})))||.3,sde=Math.sqrt(mean(M.map(function(m){return(E(m)-uz)*(E(m)-uz)})))||.3;
- ["p","w","d"].forEach(function(k){vals(k).forEach(function(v){var f={};f[k]=v;var s=slice(f);if(s.length<4||s.length===M.length)return;var x=mean(s.map(function(m){return m.v})),z=mean(s.map(E)),zv=(x-ux)/(sdv/Math.sqrt(s.length)),ze=(z-uz)/(sde/Math.sqrt(s.length));
-  if(Math.max(Math.abs(zv),Math.abs(ze))>=1.5)out.push({k:k,v:v,n:s.length,x:x,z:z,dv:x-ux,zv:zv,label:lab(k,v)})})});
- out.sort(function(a,b){return Math.abs(b.zv)-Math.abs(a.zv)});return out.slice(0,6)}
-function need3d(cb){if(window.TMM3D){cb();return}document.addEventListener("tmm3d-ready",cb,{once:true});if(L3L)return;L3L=true;var s=document.createElement("script");s.src="land3d.js?v=1";s.async=true;s.onerror=no3d;document.head.appendChild(s)}
+var SOL=null,SOLL=false,SOLW=false,PIECES=[],RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function pieces(){return[]}
+function needSol(cb){if(window.TMMSolar){cb();return}document.addEventListener("tmm-solar-ready",cb,{once:true});if(SOLL)return;SOLL=true;var s=document.createElement("script");s.src="solar.js?v=1";s.async=true;s.onerror=no3d;document.head.appendChild(s)}
 function no3d(){var b=$("hs-3d");if(b)b.innerHTML='<p class="hs-no3d">This browser cannot draw the 3D view. The list below shows the same, place by place.</p>'}
-function go3d(){var box=$("hs-3d");if(!box)return;if(!window.TMM3D||!TMM3D.ok()){no3d();return}
- var o={moments:M,pieces:PIECES,onPick:pickPiece,label:"Your landscape: a paper model of the check-in square. More layers where more of your moments were. "+(PIECES.length?"Pieces: "+PIECES.map(function(p){return p.label+(p.dv>=0?", better than usual":", harder than usual")}).join("; ")+".":"")};
- if(L3D)L3D.data(o);else{L3D=TMM3D.mount(box,o);if(!L3D){no3d();return}}mark()}
-function draw(){var box=$("hs-3d");if(!box)return;PIECES=pieces();pcs();
- if(M.length<3){if(L3D){L3D.destroy();L3D=null}box.innerHTML='<p class="hs-no3d">Your landscape appears after a few check-ins.</p>';say();return}
- if(L3D||L3W){if(window.TMM3D)go3d();return}
- L3W=true;if(!box.querySelector("canvas"))box.innerHTML='<p class="hs-no3d">Loading your landscape…</p>';
- if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();need3d(go3d)}},{rootMargin:"300px"});io.observe(box)}else need3d(go3d)}
+function solData(){var raw=src==="ex"?M:S.all().filter(function(x){return x.v!=null&&x.t});return{moments:raw,plans:src==="ex"?[]:S.plans(),good:src==="ex"?[]:S.good()}}
+function goSol(){var box=$("hs-3d");if(!box)return;if(!window.TMMSolar||!TMMSolar.ok()){no3d();return}if(SOL){SOL.destroy();SOL=null}SOL=TMMSolar.mount(box,solData());mark()}
+function draw(){var box=$("hs-3d");if(!box)return;PIECES=[];pcs();
+ if(M.length<3){if(SOL){SOL.destroy();SOL=null}box.innerHTML='<p class="hs-no3d">Your solar system appears after a few check-ins.</p>';say();return}
+ if(SOL||SOLW){if(window.TMMSolar)goSol();return}
+ SOLW=true;box.innerHTML='<p class="hs-no3d">Loading your solar system…</p>';
+ if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();needSol(goSol)}},{rootMargin:"300px"});io.observe(box)}else needSol(goSol)}
 function pcs(){var row=$("hs-pcs");if(!row)return;var k1=Object.keys(flt);row.hidden=!PIECES.length;
  row.innerHTML=PIECES.length?'<span class="hs-pcl">On the map</span>'+PIECES.map(function(p,i){var on=k1.length===1&&flt[p.k]===p.v;return'<button type="button" class="hs-pc" data-i="'+i+'" aria-pressed="'+on+'"><i style="background:'+(p.dv>=0?"#D9A53A":"#5B6A96")+'"></i>'+esc(p.label)+'<span class="sr">'+(p.dv>=0?", better than your usual":", harder than your usual")+'</span></button>'}).join(""):"";
  row.querySelectorAll("[data-i]").forEach(function(b){b.addEventListener("click",function(){var p=PIECES[+b.dataset.i];pickPiece(b.getAttribute("aria-pressed")==="true"?null:{k:p.k,v:p.v})})})}
@@ -276,7 +272,7 @@ function say(){var box=$("hs-say");if(!box)return;var keys=Object.keys(flt);
  var ux=mean(M.map(function(m){return m.v})),uz=mean(M.map(function(m){return m.e||0})),dv=mean(sub.map(function(m){return m.v}))-ux,de=mean(sub.map(function(m){return m.e||0}))-uz,w=[];if(dv>.08)w.push("more pleasant");else if(dv<-.08)w.push("less pleasant");if(de>.08)w.push("more energy");else if(de<-.08)w.push("calmer");
  var t=keys.map(function(k){return lab(k,flt[k])}).join(" and ");box.innerHTML="The paper now shows only <b>"+esc(t)+"</b> ("+sub.length+" moments). "+(w.length?"Compared with your usual, the gold flag, they lean toward <b>"+esc(w.join(" and "))+"</b>.":"They sit about where your usual does, by the gold flag.")}
 function mark(){var keys=Object.keys(flt),any=keys.length>0,hs=$("hs");if(!hs)return;hs.classList.toggle("f",any||sel!=null);
- if(L3D){var act=keys.length===1?PIECES.filter(function(p){return p.k===keys[0]&&p.v===flt[keys[0]]})[0]:null;L3D.show(any?M.filter(isOn):null,act?{k:act.k,v:act.v}:null)}
+ if(SOL){SOL.show(any?new Set(M.filter(isOn).map(function(m){return m.id||+new Date(m.t)})):null)}
  say();pcs();var lg=$("hs-lgt");if(lg)lg.hidden=!any;bar()}
 function moLabel(m){var d=new Date(m.t),s=d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})+", "+d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"});return(m.w?m.w+", ":"")+s}
 /* the answer first, in one sentence */

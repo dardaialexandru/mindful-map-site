@@ -122,3 +122,12 @@ textarea.sp-in{resize:vertical;min-height:5em}.sp-in:focus{outline:0;border-colo
 .ci-ochips button{font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;border:1.5px dashed var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 11px}
 .ci-ochips button.on{border-style:solid;border-color:#5E7F5A;background:#E4EBDC}
 .ci-sug button:focus-visible,.ci-ochips button:focus-visible,.ci-oadd:focus-visible,.ci-moreb:focus-visible{outline:3px solid #C79A3B;outline-offset:2px}
+
+.ci-from{display:grid;gap:4px;margin-top:10px}
+.ci-from>span{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft,#6B6350)}
+.ci-from>span small,.ci-acc>span small{text-transform:none;letter-spacing:0;font-weight:600}
+.ci-fromr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.ci-fromr b{font-size:.84rem;font-weight:600}.ci-fromr input{width:100%;accent-color:#5E7F5A;min-height:36px}
+.ci-frs{margin:0;font-size:.84rem;color:var(--soft,#6B6350);text-align:center}
+.ci-acc{margin-top:10px}
+@media(max-width:420px){.ci-fromr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ci-fromr input{grid-column:1/-1;grid-row:1}.ci-fromr b:last-child{text-align:right}}

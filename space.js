@@ -169,7 +169,10 @@
       '<div class="ci-step ci-s2" hidden><p class="ci-q2">Which word fits best? <small>A precise word helps more than a general one.</small></p><div class="ci-words" role="group" aria-label="Words"></div>' +
       '<div class="ci-own"><input type="text" class="ci-ownw" maxlength="40" placeholder="Or your own word" aria-label="Your own word"></div></div>' +
       '<div class="ci-step ci-sx" hidden><p class="ci-q2">Where are you, and what are you doing? <small>Optional, one tap each. It builds <a href="' + root + 'journal.html#space">your space in the journal</a>.</small></p>' +
-        CTX.map(function (r) { return '<div class="ci-cx" data-k="' + r[0] + '" role="group" aria-label="' + esc(r[1]) + '"><span>' + esc(r[1]) + '</span>' + r[2].map(function (o) { return '<button type="button" data-v="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + '</button>' }).join("") + '</div>' }).join("") + '</div>' +
+        CTX.map(function (r) { return '<div class="ci-cx" data-k="' + r[0] + '" role="group" aria-label="' + esc(r[1]) + '"><span>' + esc(r[1]) + '</span>' + r[2].map(function (o) { return '<button type="button" data-v="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + '</button>' }).join("") + '</div>' }).join("") +
+        '<div class="ci-from" role="group" aria-label="Where did it start? Optional"><span>Where did it start? <small>Optional. Move it only if you can tell.</small></span><div class="ci-fromr"><b>In my thoughts</b><input type="range" class="ci-fr" min="-10" max="10" value="0" aria-label="Where did it start: left is in your thoughts, right is in your body, the middle is both"><b>In my body</b></div><p class="ci-frs" aria-live="polite">Not set</p></div>' +
+        '<div class="ci-cx ci-acc" data-k="acc" role="group" aria-label="Can you let this be? Optional" hidden><span>Can you let this be, for now? <small>Optional</small></span><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="partly" aria-pressed="false">Partly</button><button type="button" data-v="no" aria-pressed="false">Not yet</button></div>' +
+        '</div>' +
       (full && S.cyOn() ? '<div class="ci-step ci-sc" hidden><p class="ci-q2">Your body today <small>Optional. Your cycle days come from the dates your periods started.</small></p>' +
         '<div class="ci-cx" data-k="bl" role="group" aria-label="Bleeding today"><span>Bleeding today</span>' + BL.map(function (o) { return '<button type="button" data-v="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + '</button>' }).join("") + '</div>' +
         '<div class="ci-cx ci-sy" role="group" aria-label="Symptoms"><span>Symptoms</span>' + SY.map(function (o) { return '<button type="button" data-s="' + o[0] + '" aria-pressed="false">' + esc(o[1]) + '</button>' }).join("") + '</div></div>' : '') +
@@ -190,6 +193,7 @@
       words(); host.querySelector(".ci-s2").hidden = false; host.querySelector(".ci-act").hidden = false;
       var s3 = host.querySelector(".ci-s3"); if (s3) s3.hidden = false;
       var sx = host.querySelector(".ci-sx"); if (sx) sx.hidden = false;
+      var ac = host.querySelector(".ci-acc"); if (ac) { ac.hidden = !(st.v < -0.2); if (ac.hidden && st.c.acc) { delete st.c.acc; ac.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false") }) } }
       var sc = host.querySelector(".ci-sc"); if (sc) sc.hidden = false;
       if (opt.onPlace) opt.onPlace(st);
     }
@@ -212,6 +216,8 @@
     re.addEventListener("input", function () { place(st.v == null ? 0 : st.v, re.value / 10, true) });
     host.querySelector(".ci-words").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; st.w = b.getAttribute("data-w"); host.querySelector(".ci-ownw").value = ""; words(); if (opt.onWord) opt.onWord(st) });
     host.querySelector(".ci-ownw").addEventListener("input", function (ev) { st.w = ev.target.value.trim().toLowerCase(); words() });
+    var fr = host.querySelector(".ci-fr"), frs = host.querySelector(".ci-frs");
+    if (fr) fr.addEventListener("input", function () { var x = +fr.value / 10; st.c.from = +x.toFixed(1); frs.textContent = x <= -0.5 ? "Mostly in your thoughts" : x < -0.15 ? "More in your thoughts" : x <= 0.15 ? "In both at once" : x < 0.5 ? "More in your body" : "Mostly in your body" });
     host.querySelectorAll(".ci-cx").forEach(function (row) { row.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; var k = row.getAttribute("data-k"), v = b.getAttribute("data-v"); if (!k) return; var on = st.c[k] !== v;
       if (on) st.c[k] = v; else delete st.c[k]; row.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", on && x === b) }) }) });
     var syb = host.querySelector(".ci-sy");
