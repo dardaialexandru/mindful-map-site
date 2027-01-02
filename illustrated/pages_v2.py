@@ -586,7 +586,7 @@ def build_privacy():
               '<div class="pv-tile rv"><small>Cookies</small><b>None</b><span>This website does not set cookies.</span></div>'
               '<div class="pv-tile rv"><small>Trackers</small><b>None</b><span>No analytics or advertising trackers.</span></div>'
               '<div class="pv-tile rv"><small>Your notes and maps</small><b>Stay with you</b><span>Your journal, sessions, practice logs, Your map and search stay in your browser.</span></div>'
-              '<div class="pv-tile rv"><small>Email</small><b>Only if you sign up</b><span>Used to send the map and a weekly email. Unsubscribe any time.</span></div></div>')
+              '<div class="pv-tile rv"><small>Email</small><b>Only if you sign up</b><span>Used only for emails about new tools and guides, at most one a week. Unsubscribe any time.</span></div></div>')
     b = sec(1, "At a glance", E(upd), glance)
     b += sec(2, "In full", "Plain words, section by section.", f'<div class="pv-cards" style="max-width:860px">{body}</div>', "blk tint")
     h = hero("PRIVACY", "Privacy", "What we collect and why, what stays only in your browser, and the rights you have over your data.", art_privacy(), ("No cookies", "No trackers"))

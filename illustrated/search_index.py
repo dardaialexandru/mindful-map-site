@@ -8,10 +8,21 @@ KIND = {"need": "Need", "feel": "Feeling", "emotion": "Emotion", "mindbody": "Bo
 IGNORE = ['<div class="sp" id="sp"', '<div class="jr-card rv" id="jr-ci"', '<section class="sbar"', '<section class="xmap"', '<section class="blk src"', '<section class="blk tool"', '<nav class="bnav"']
 
 
+def early():
+    """Pages still in early access (see illustrated/updates.py) stay out of the site search."""
+    import json, datetime
+    try:
+        today = datetime.date.today().isoformat()
+        return {i["path"] for i in json.load(open("updates.json", encoding="utf-8")) if i["public_from"] > today}
+    except FileNotFoundError:
+        return set()
+
+
 def pages():
-    out = [f for f in glob.glob("*.html") if f not in SKIP]
+    skip = SKIP | early()
+    out = [f for f in glob.glob("*.html") if f not in skip]
     for d in KIND:
-        out += glob.glob(d + "/*.html")
+        out += [f for f in glob.glob(d + "/*.html") if f not in skip]
     return sorted(out)
 
 

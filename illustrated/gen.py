@@ -233,12 +233,12 @@ def footer(root):
 
 
 SB = """<!--SB--><section class="sbar" aria-labelledby="sbt"><div class="wrap"><div class="sbox">
-<div id="sbform"><h2 id="sbt">Want to hear when the map grows?</h2>
-<p>A free map of the needs and a short weekly email. You do not need to subscribe to read anything here.</p>
+<div id="sbform"><h2 id="sbt">Be the first to see what is new</h2>
+<p>New tools and guides reach subscribers a week before everyone else, and you vote on what we research next. At most one email a week, only when there is something useful. You do not need to subscribe to read anything here.</p>
 <form id="sbf" novalidate><label class="f" for="sbe">Your email</label>
 <input type="email" id="sbe" autocomplete="email" inputmode="email" placeholder="you@example.com">
-<label class="consent" for="sbc"><input type="checkbox" id="sbc"><span>I agree to receive the Harmony Map and a weekly email at this address. I can unsubscribe in any email. <a href="@ROOT@privacy.html">Privacy</a></span></label>
-<p class="err" id="sberr" role="alert"></p><button class="btn main" type="submit">Send me the map</button></form></div>
+<label class="consent" for="sbc"><input type="checkbox" id="sbc"><span>I agree to receive emails about new tools and guides on The Mindful Map, with early access and a vote on the next topic. I can unsubscribe in any email. <a href="@ROOT@privacy.html">Privacy</a></span></label>
+<p class="err" id="sberr" role="alert"></p><button class="btn main" type="submit">Get early access</button></form></div>
 <div id="sbdone" hidden><h2>Check your inbox</h2><p>Please confirm your email. If it is not there in a few minutes, look in spam.</p></div>
 </div></div></section>
 <style>.sbar{padding:34px 0 8px}.sbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;max-width:700px}.sbox h2{font-size:1.7rem;margin:0 0 6px}.sbox p{margin:0 0 12px}.sbox input[type=email]{display:block;width:100%;max-width:380px;margin:4px 0 12px;padding:11px 12px;font:inherit;border:1px solid var(--line);border-radius:10px;background:#fff}.sbox .consent{display:flex;gap:10px;font-size:.9rem;margin-bottom:8px}.sbox .err{color:#9a2f2f;min-height:1.2em;font-size:.9rem}</style>
@@ -517,8 +517,8 @@ index_body = header("", "") + f"""
 
 <div class="ov" id="ov" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
 <div id="mform">
-<p class="eyebrow">Before you continue</p>
-<h2 id="mt">Want to hear when the map grows?</h2>
+<p class="eyebrow">Optional</p>
+<h2 id="mt">Be the first to see what is new</h2>
 <p>We will write to you when there is something new on the map. You do not need to subscribe to read anything here.</p>
 <form id="sub" novalidate>
 <label class="f" for="em">Your email</label>
@@ -540,10 +540,9 @@ index_body = header("", "") + f"""
 
 if LIVE:
     index_body = (index_body
-        .replace("Want to hear when the map grows?", "Get the free Harmony Map")
-        .replace("We will write to you when there is something new on the map. You do not need to subscribe to read anything here.", "A short guide to find your way back to calm, plus one short email a week. Optional, and you can leave at any time. You do not need to subscribe to read anything here.")
-        .replace("I agree that The Mindful Map may use my email to send me updates. I can unsubscribe at any time with one click.", "I agree to receive the Harmony Map and a weekly email at this address. I can unsubscribe in any email.")
-        .replace('<button class="btn main" type="submit">Subscribe</button>', '<button class="btn main" type="submit">Send me the map</button>')
+        .replace("We will write to you when there is something new on the map. You do not need to subscribe to read anything here.", "New tools and guides reach subscribers a week before everyone else, and you vote on what we research next. At most one email a week. You do not need to subscribe to read anything here.")
+        .replace("I agree that The Mindful Map may use my email to send me updates. I can unsubscribe at any time with one click.", "I agree to receive emails about new tools and guides on The Mindful Map, with early access and a vote on the next topic. I can unsubscribe in any email.")
+        .replace('<button class="btn main" type="submit">Subscribe</button>', '<button class="btn main" type="submit">Get early access</button>')
         .replace('We say what we do not know.</p></div>\n</div></div></section>', 'We say what we do not know.</p></div>\n</div>\n<p class="lede" style="margin-top:22px">Popular ideas that did not hold up when tested again are left off the map, for example habits forming in 21 days, willpower running out like a battery, and \u201cpower poses\u201d. <a href="how-we-know.html"><b>More on how we choose what goes on the map</b></a>.</p></div></section>')
         .replace("Only your email is stored, by our email provider in the EU, and only if you subscribe.", "Only your email is stored, by our email provider in the EU (with a backup copy at our website host), and only if you subscribe."))
 
@@ -855,7 +854,7 @@ if LIVE:
 <h2>What stays in your browser</h2>
 <p>Who you are and your life stage, if you choose them, are stored only in your browser on your own device. They are never sent to us. The same is true of your journal (with your notes, the questions you choose to follow, your steps, experiments and habits, the suggestions you closed for the day, when you last looked at what your notes show, and the reminder times you pick), the plans and answers from the ten-minute sessions, the practice logs on the Things to try pages and the maps you save on Your map: what you write and the scores you save stay in this browser, and you can delete them at any time. To offer “continue where you left off”, the browser also remembers the last page you read; “Delete my journal” removes that too. A backup you download from your journal is a file on your own device; we never see it. A calendar reminder you add is a file your own calendar app opens. The search page reads what you type only inside your browser: it is not sent to us or to anyone else, and it is not saved. Your words appear in the page address after a # sign, a part that browsers never send to a server, though it stays in your own browsing history.</p>
 <h2>What we collect and why</h2>
-<p>If you subscribe, through the optional popup or the sign-up box at the bottom of the pages, we collect your email address, only to send you your free map (the Harmony Map), our weekly email about body, mind and spirit, and occasional recommendations. The legal basis is your consent, which you give by submitting the form. We do not ask for any other personal data.</p>
+<p>If you subscribe, through the optional popup or the sign-up box at the bottom of the pages, we collect your email address, only to send you emails about new tools and guides on the map, with early access to new pages and a vote on what we research next, at most one email a week. If you subscribed before December 2026, you also received the Harmony Map. The legal basis is your consent, which you give by submitting the form. We do not ask for any other personal data.</p>
 <h2>Who processes it</h2>
 <p>MailerLite, our email service and data processor, stores your address and sends our emails. Its data is held in the European Union, and transfers outside it are covered by standard contractual clauses. Netlify, our website host, keeps a backup copy of form submissions. We do not sell your data.</p>
 <h2>How long we keep it</h2>
